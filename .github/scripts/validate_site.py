@@ -20,7 +20,7 @@ for p in cat["products"]:
         fail("catalog image not absolute: %s" % p["sku"])
 
 # 3. JSON-LD parses everywhere; homepage has all 5 products with canonical offer URLs
-pages = ["index.html", "404.html"] + sorted(glob.glob("products/*.html"))
+pages = ["index.html", "404.html", "gifts/index.html"] + sorted(glob.glob("products/*.html"))
 by_sku = {p["sku"]: p for p in cat["products"]}
 home = {}
 for page in pages:

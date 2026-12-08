@@ -2690,3 +2690,23 @@ body.no-scroll {
   }
 }
 
+.gifts-page .suite-feature {
+  margin-top: 0;
+}
+
+.gifts-page .suite-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.08;
+  margin: 0.4rem 0 0.8rem;
+}
+
+@media (max-width: 768px) {
+  .gifts-page .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.9rem;
+  }
+}
+
