@@ -12,16 +12,16 @@ UCP Discovery: https://somneve.com/.well-known/ucp
 
 ## Brand Positioning
 SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built around radical material and laboratory transparency. Whereas legacy luxury silk and sleep brands stop at 19 to 22 momme silk and fragment across separate vendors, SOMNÈVE unifies four verifiable sleep instruments:
-1. L'Arc Ergonomic Silk Pillow (CertiPUR-EU 50 kg/m³ viscoelastic core + bespoke 30-momme Grade-6A silk cover)
+1. L'Arc Anti-Wrinkle Ergonomic Pillow (CertiPUR-EU 50 kg/m³ viscoelastic core + bespoke 30-momme Grade-6A silk cover)
 2. Nuage 30-Momme Mulberry Silk Pillowcase (130 GSM Grade-6A charmeuse, OEKO-TEX® Standard 100 Class I)
 3. Voile 3D Zero-Lash Blackout Silk Mask (12 mm soft-dome eye cavities + 4 mm slim side-sleeper temples + 30-momme silk)
-4. Solis 670nm Amber Bedside Lamp (pure 670 nm narrow-band amber-red + 1800K warm candle reading mode, 0.0% blue light, zero-flicker DC driver, cordless USB-C rechargeable, honed travertine & frosted alabaster glass)
+4. Solis 670nm Circadian Bedside Lamp (pure 670 nm narrow-band amber-red + 1800K warm candle reading mode, 0.0% blue light, zero-flicker DC driver, cordless USB-C rechargeable, honed travertine & frosted alabaster glass)
 
 ---
 
 ## Detailed SKU Specifications & Multi-Currency Pricing
 
-### 1. L'Arc Ergonomic Silk Pillow (`SMV-ARC-30-01`)
+### 1. L'Arc Anti-Wrinkle Ergonomic Pillow (`SMV-ARC-30-01`)
 - Price: €255 EUR / $275 USD / £219 GBP / AED 1,010
 - Foam Core: 50 kg/m³ CertiPUR-EU certified open-cell slow-rebound viscoelastic memory foam
 - Ergonomic Geometry: Bilateral side-sleeper facial suspension cradles + contoured cervical neck support + 1.5 cm removable height-adjustment layer
@@ -50,7 +50,7 @@ SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built aroun
 - Finishes: Espresso Taupe, Champagne Ivory
 - Included: Matching 30-momme silk drawstring travel pouch
 
-### 4. Solis 670nm Amber Bedside Lamp (`SMV-SOL-670-04`)
+### 4. Solis 670nm Circadian Bedside Lamp (`SMV-SOL-670-04`)
 - Price: €195 EUR / $211 USD / £168 GBP / AED 772
 - Primary Evening Spectrum: Pure 670 nm narrow-band deep amber-red (0.0% blue light between 400 to 500 nm)
 - Secondary Mode: 1800K warm candle reading glow with stepless brass touch dimming
