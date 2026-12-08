@@ -54,7 +54,7 @@ window.SOMNEVE_SHOPIFY_CONFIG = {
   }
 };
 
-window.createShopifyCheckout = async function createShopifyCheckout(bagItems, currencyCode) {
+window.createShopifyCheckout = async function createShopifyCheckout(bagItems, currencyCode, extras) {
   const cfg = window.SOMNEVE_SHOPIFY_CONFIG;
   if (!cfg.enabled) return { mode: "reservation", checkoutUrl: null };
 
@@ -70,6 +70,21 @@ window.createShopifyCheckout = async function createShopifyCheckout(bagItems, cu
     return { merchandiseId, quantity: item.qty };
   });
   const countryCode = { EUR: "PT", USD: "US", GBP: "GB", CAD: "CA", AED: "AE" }[currencyCode] || "PT";
+  const input = { lines, buyerIdentity: { countryCode } };
+  const gift = extras || {};
+  const giftNote = String(gift.giftNote || "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, 250);
+  const attributes = [];
+  const noteParts = [];
+  if (gift.giftWrap) {
+    attributes.push({ key: "gift_wrap", value: "yes" });
+    noteParts.push("Gift wrap: yes");
+  }
+  if (giftNote) {
+    attributes.push({ key: "gift_note", value: giftNote });
+    noteParts.push("Gift note: " + giftNote);
+  }
+  if (attributes.length) input.attributes = attributes;
+  if (noteParts.length) input.note = noteParts.join(". ");
   const response = await fetch(`https://${cfg.storeDomain}/api/${cfg.apiVersion}/graphql.json`, {
     method: "POST",
     headers: {
@@ -84,7 +99,7 @@ window.createShopifyCheckout = async function createShopifyCheckout(bagItems, cu
           warnings { message }
         }
       }`,
-      variables: { input: { lines, buyerIdentity: { countryCode } } }
+      variables: { input }
     })
   });
   if (!response.ok) throw new Error("Shopify checkout is temporarily unavailable.");
