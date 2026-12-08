@@ -10,8 +10,12 @@ const CURRENCIES = {
   AED: { symbol: "AED ", rate: 3.96 }
 };
 
-const IS_PDP = window.location.pathname.includes("/products/");
-const ASSET_PREFIX = IS_PDP ? "../" : "";
+// PDP detection works whether the page is served at /products/<slug>.html or /<slug>.
+const PDP_SLUGS = ["larc-pillow", "nuage-pillowcase", "voile-mask", "solis-lamp", "complete-suite"];
+const IS_PDP = window.location.pathname.includes("/products/") ||
+  PDP_SLUGS.includes(window.location.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/, ""));
+// Root-absolute so assets resolve identically at any depth.
+const ASSET_PREFIX = "/";
 
 const PRODUCTS = [
   {
@@ -288,7 +292,7 @@ function renderConcierge() {
         <div class="protocol-item">
           <img src="${resolveImg(product.image)}" alt="${product.name}" />
           <div>
-            <div class="protocol-item-name"><a href="products/${product.slug}">${product.name}</a></div>
+            <div class="protocol-item-name"><a href="/products/${product.slug}">${product.name}</a></div>
             <div class="protocol-item-why">${why}</div>
           </div>
           <div class="protocol-item-price">${formatPrice(product.priceEur)}</div>
@@ -451,7 +455,7 @@ function openSpecModal(productId) {
         .join("")}
     </dl>
     <div style="margin-top:1.5rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-      <a href="${IS_PDP ? p.slug : `products/${p.slug}`}" class="btn btn-outline btn-sm">Open Full Product Page</a>
+      <a href="/products/${p.slug}" class="btn btn-outline btn-sm">Open Full Product Page</a>
       <button type="button" class="btn btn-primary btn-sm" id="modal-add-btn">Add to Bag — ${formatPrice(p.priceEur)}</button>
     </div>
   `;
