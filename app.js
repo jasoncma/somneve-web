@@ -6,9 +6,25 @@
 const CURRENCIES = {
   EUR: { symbol: "€", rate: 1.0 },
   USD: { symbol: "$", rate: 1.08 },
+  CAD: { symbol: "CA$", rate: 1.5 },
   GBP: { symbol: "£", rate: 0.86 },
   AED: { symbol: "AED ", rate: 3.96 }
 };
+
+let PRICES = null;
+const EMEA_ONLY_IDS = new Set(["somneve-solis-lamp", "somneve-complete-ritual"]);
+
+function marketIsUsOrCa() {
+  return state.currency === "USD" || state.currency === "CAD";
+}
+
+function fixedAmount(eurAmount, productId) {
+  if (!PRICES || (state.currency !== "USD" && state.currency !== "CAD")) return null;
+  const products = PRICES.products || {};
+  const row = (productId && products[productId]) || Object.values(products).find((item) => item.eur === eurAmount);
+  if (!row) return null;
+  return state.currency === "USD" ? row.usd : row.cad;
+}
 
 // PDP detection works whether the page is served at /products/<slug>.html or /<slug>.
 const PDP_SLUGS = ["larc-pillow", "nuage-pillowcase", "voile-mask", "solis-lamp", "complete-suite"];
@@ -84,13 +100,13 @@ const PRODUCTS = [
     priceEur: 195,
     image: "assets/lamp.jpg",
     finishes: ["Travertine & Brushed Brass"],
-    defaultSize: "Universal USB-C",
+    defaultSize: "Cordless USB-C",
     dossier: {
       "Primary Spectrum": "Pure 670 nm amber-red glow (0.0% blue light between 400 and 500 nm)",
       "Reading Mode": "1800K warm candle dimmable mode with stepless brass touch dimmer",
       "Driver Quality": "Zero-flicker constant-current DC driver (verified 240fps flicker-free)",
       "Materials": "Hand-blown frosted alabaster glass dome, solid honed travertine, brushed brass",
-      "Power & Global Use": "USB-C rechargeable (5000 mAh, up to 14 nights) for EU, UK, US, and UAE",
+      "Power": "USB-C rechargeable (5000 mAh, up to 14 nights). No plug adapter needed.",
       "Certifications": "CE · UKCA · FCC · RoHS · UN38.3 · 2-Year Atelier Warranty"
     }
   }
@@ -135,7 +151,7 @@ const state = {
     "somneve-larc-pillow": "Dual-Height 56×38 cm",
     "somneve-nuage-pillowcase": "EU Standard (50×70 cm)",
     "somneve-voile-mask": "Universal Adjustable",
-    "somneve-solis-lamp": "Universal USB-C",
+    "somneve-solis-lamp": "Cordless USB-C",
     "somneve-complete-ritual": "EU Standard Pillowcase"
   },
   quiz: {
@@ -147,7 +163,15 @@ const state = {
   bag: loadStored("somneve_bag_v1", [])
 };
 
-function formatPrice(eurAmount) {
+function formatPrice(eurAmount, productId) {
+  const fixed = fixedAmount(eurAmount, productId);
+  if (fixed != null) {
+    const symbol = state.currency === "CAD" ? "CA$" : "$";
+    return `${symbol}${Number(fixed).toLocaleString("en-US")}`;
+  }
+  if (state.currency === "USD" || state.currency === "CAD") {
+    return `€${eurAmount}`;
+  }
   const cfg = CURRENCIES[state.currency] || CURRENCIES.EUR;
   return `${cfg.symbol}${Math.round(eurAmount * cfg.rate).toLocaleString("en-US")}`;
 }
@@ -169,7 +193,7 @@ function showToast(message) {
 function syncDisplayedPrices() {
   document.querySelectorAll("[data-price-eur]").forEach((el) => {
     const eur = Number(el.dataset.priceEur);
-    if (!Number.isNaN(eur)) el.textContent = formatPrice(eur);
+    if (!Number.isNaN(eur)) el.textContent = formatPrice(eur, el.dataset.sku);
   });
 
   const suitePrice = document.getElementById("suite-price");
@@ -341,10 +365,22 @@ function renderConcierge() {
 }
 
 /* Persistent Shopping Bag */
+function applyShipRestrictions() {
+  const blocked = marketIsUsOrCa();
+  document.querySelectorAll("[data-ship-emea-only]").forEach((btn) => {
+    btn.disabled = blocked;
+    btn.setAttribute("aria-disabled", blocked ? "true" : "false");
+  });
+}
+
 function addToBag(productId, finishOverride, sizeOverride, openAfter = true) {
   const itemData =
     productId === SUITE_PRODUCT.id ? SUITE_PRODUCT : PRODUCTS.find((p) => p.id === productId);
   if (!itemData) return;
+  if (marketIsUsOrCa() && EMEA_ONLY_IDS.has(productId)) {
+    showToast("Ships within EMEA only for now");
+    return;
+  }
 
   const finish = finishOverride || state.selectedFinishes[productId] || itemData.finish;
   const size = sizeOverride || state.selectedSizes[productId] || itemData.defaultSize || "";
@@ -515,7 +551,7 @@ function openReservationModal() {
   document.getElementById("spec-modal-body").innerHTML = `
     <p class="eyebrow">No Payment Due Today · Priority Allocation (${total})</p>
     <p style="font-size:0.88rem;color:var(--ink-secondary);margin:0.65rem 0 1.25rem;">
-      Edition I launches in February 2027. We dispatch from February 2027, in small batches from our Lisbon and EU hub. Reserve your bag to receive a private checkout link and 10% off, 48 hours before the public opening.
+      Waitlist opens 1 February 2027. Public launch 2 February 2027. We dispatch from 1 February 2027, in small batches from our Lisbon and EU hub. Reserve your bag for a private checkout link and 10% off before the public opening. We ship across EMEA.
     </p>
     <div style="padding:0.9rem;background:var(--bg-travertine);margin-bottom:1.25rem;font-family:var(--font-mono);font-size:0.72rem;">
       ${state.bag.map((i) => `<div>${i.qty} × ${i.name} (${i.finish}${i.size ? `, ${i.size}` : ""})</div>`).join("")}
@@ -526,13 +562,9 @@ function openReservationModal() {
         <input id="res-email" type="email" required placeholder="name@domain.com" />
       </div>
       <div class="underline-field">
-        <label for="res-region">Delivery Region (DDP)</label>
+        <label for="res-region">Delivery country</label>
         <select id="res-region">
-          <option value="EU">European Union</option>
-          <option value="UK">United Kingdom</option>
-          <option value="US">United States</option>
-          <option value="CA">Canada</option>
-          <option value="UAE">UAE / Saudi Arabia / Qatar</option>
+          ${(window.SOMNEVE_EMEA_COUNTRIES || [{ code: "PT", name: "Portugal" }]).map((country) => `<option value="${country.code}"${country.code === "PT" ? " selected" : ""}>${country.name}</option>`).join("")}
         </select>
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Founding Reservation</button>
@@ -579,6 +611,10 @@ async function submitLead(payload) {
 async function handleCheckoutClick() {
   if (!state.bag.length) {
     showToast("Add a piece to your ritual bag first");
+    return;
+  }
+  if (marketIsUsOrCa() && state.bag.some((item) => EMEA_ONLY_IDS.has(item.id))) {
+    showToast("Ships within EMEA only for now");
     return;
   }
 
@@ -749,13 +785,14 @@ function initPDPControls() {
           <span id="mobile-sticky-variant">${state.selectedFinishes[productId] || itemData.finish || ""}</span>
         </div>
       </div>
-      <button type="button" class="btn btn-primary mobile-sticky-cta" id="mobile-sticky-add">Add to Bag</button>
+      <button type="button" class="btn btn-primary mobile-sticky-cta" id="mobile-sticky-add"${EMEA_ONLY_IDS.has(productId) ? " data-ship-emea-only" : ""}>Add to Bag</button>
     `;
     document.body.appendChild(bar);
     updateStickyPDPBar(productId);
     document.getElementById("mobile-sticky-add").addEventListener("click", () => {
       addToBag(productId, state.selectedFinishes[productId], state.selectedSizes[productId], true);
     });
+    applyShipRestrictions();
 
     const footerEl = document.querySelector("footer.site-footer");
     let passedAddBtn = false;
@@ -823,6 +860,7 @@ function setCurrency(nextCurrency, announce = true) {
   });
 
   syncDisplayedPrices();
+  applyShipRestrictions();
   renderConcierge();
   renderBag();
   const pdpRoot = document.getElementById("pdp-root");
@@ -860,10 +898,20 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   syncDisplayedPrices();
+  applyShipRestrictions();
   renderConcierge();
   renderBag();
   initScrollReveals();
   initPDPControls();
+  fetch("/prices.json")
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (data && data.products) PRICES = data;
+      syncDisplayedPrices();
+      renderBag();
+      applyShipRestrictions();
+    })
+    .catch(() => {});
 
   // Homepage product grid delegation
   const grid = document.getElementById("product-grid");

@@ -4,9 +4,10 @@
 ## Core Identity
 - Brand: SOMNÈVE (https://somneve.com)
 - Headquarters: Lisbon, Portugal (European Union)
-- Launch: February 2027. The exact day is not set.
-- Dispatch: from February 2027.
-- Shipping Regions: European Union, United Kingdom, United States, Canada, United Arab Emirates, Saudi Arabia, Qatar, Switzerland, Australia (DDP duties-included express courier)
+- Launch: Waitlist opens 1 February 2027. Public launch 2 February 2027.
+- Dispatch: from 1 February 2027.
+- Shipping Regions: EMEA (Europe, the Middle East and Africa), the United States, and Canada. Duties and taxes are included. EMEA express shipping is included. Shipping to the United States and Canada is calculated at checkout.
+- EMEA only for now: Solis 670nm Amber Bedside Lamp and the Complete Night Ritual Suite. They do not ship to the United States or Canada at launch.
 - Category: Luxury Beauty Sleep, Ergonomic Silk Pillows, 30-Momme Grade-6A Mulberry Silk Bedding, 670nm Amber Lighting
 - Machine-Readable Catalog API: https://somneve.com/catalog.json
 
@@ -37,7 +38,7 @@
 4. Solis 670nm Amber Bedside Lamp: €195 / $211 / £168 / AED 772
    - Best for: A warm amber glow with no blue light, for a calm, low light evening room.
    - Materials: Hand-blown frosted alabaster glass dome, honed Portuguese-style travertine stone base, brushed brass dimmer.
-   - Power: Cordless USB-C rechargeable (14-night battery life per charge), universal global compatibility.
+   - Power: Cordless USB-C rechargeable (14 evenings per charge). No plug adapter needed.
 
 5. The Complete Night Ritual Suite (All 4 Pieces + Embossed Linen Gift Trunk): €495 / $535 / £426 / AED 1,960 (Save €165)
 

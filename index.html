@@ -79,7 +79,7 @@
       {
         "@type": "MerchantReturnPolicy",
         "@id": "https://somneve.com/#return-policy",
-        "applicableCountry": ["PT", "ES", "FR", "DE", "IT", "NL", "GB", "US", "CA", "AE", "SA"],
+        "applicableCountry": ["PT", "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "RO", "SK", "SI", "ES", "SE", "GB", "CH", "NO", "IS", "AE", "SA", "QA", "KW", "BH", "OM", "IL", "ZA", "US", "CA"],
         "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
         "merchantReturnDays": 60,
         "returnMethod": "https://schema.org/ReturnByMail",
@@ -89,10 +89,23 @@
         "@type": "OfferShippingDetails",
         "@id": "https://somneve.com/#shipping-ddp",
         "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "EUR" },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": ["PT", "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "RO", "SK", "SI", "ES", "SE", "GB", "CH", "NO", "IS", "AE", "SA", "QA", "KW", "BH", "OM", "IL", "ZA"]
+        },
         "deliveryTime": {
           "@type": "ShippingDeliveryTime",
           "handlingTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 1, "unitCode": "DAY" },
           "transitTime": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 4, "unitCode": "DAY" }
+        }
+      },
+      {
+        "@type": "OfferShippingDetails",
+        "@id": "https://somneve.com/#shipping-us-ca",
+        "name": "Shipping calculated at checkout",
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": ["US", "CA"]
         }
       },
       {
@@ -115,7 +128,10 @@
           "availability": "https://schema.org/PreOrder",
           "availabilityStarts": "2027-02-01",
           "url": "https://somneve.com/products/larc-pillow.html",
-          "shippingDetails": { "@id": "https://somneve.com/#shipping-ddp" },
+          "shippingDetails": [
+            { "@id": "https://somneve.com/#shipping-ddp" },
+            { "@id": "https://somneve.com/#shipping-us-ca" }
+          ],
           "hasMerchantReturnPolicy": { "@id": "https://somneve.com/#return-policy" }
         }
       },
@@ -139,7 +155,10 @@
           "availability": "https://schema.org/PreOrder",
           "availabilityStarts": "2027-02-01",
           "url": "https://somneve.com/products/nuage-pillowcase.html",
-          "shippingDetails": { "@id": "https://somneve.com/#shipping-ddp" },
+          "shippingDetails": [
+            { "@id": "https://somneve.com/#shipping-ddp" },
+            { "@id": "https://somneve.com/#shipping-us-ca" }
+          ],
           "hasMerchantReturnPolicy": { "@id": "https://somneve.com/#return-policy" }
         }
       },
@@ -163,7 +182,10 @@
           "availability": "https://schema.org/PreOrder",
           "availabilityStarts": "2027-02-01",
           "url": "https://somneve.com/products/voile-mask.html",
-          "shippingDetails": { "@id": "https://somneve.com/#shipping-ddp" },
+          "shippingDetails": [
+            { "@id": "https://somneve.com/#shipping-ddp" },
+            { "@id": "https://somneve.com/#shipping-us-ca" }
+          ],
           "hasMerchantReturnPolicy": { "@id": "https://somneve.com/#return-policy" }
         }
       },
@@ -247,7 +269,7 @@
             "name": "How do international duties, shipping, and the 60-night sleep trial work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Edition I launches in February 2027. We dispatch from February 2027. After that, express courier takes 1 to 3 business days across the EU and UK, and 2 to 4 business days to the US, Canada, UAE, Saudi Arabia, and Qatar. Duties and taxes are included at checkout. Pillows and lamps include a 60-night sleep trial."
+              "text": "Waitlist opens 1 February 2027. Public launch 2 February 2027. Duties and taxes are included. We ship across EMEA: Europe, the Middle East and Africa. Express courier takes 1 to 4 business days. Shipping to the United States and Canada is calculated at checkout. The Solis lamp and the Complete Suite ship within EMEA only for now. Pillows and lamps include a 60-night sleep trial."
             }
           }
         ]
@@ -259,7 +281,7 @@
 <body>
   <!-- Global Duties-Included Announcement -->
   <div class="announcement-bar">
-    Launching February 2027 <span>·</span> Dispatch from February 2027 <span>·</span> 60-Night Sleep Trial
+    Waitlist opens 1 February 2027 <span>·</span> Public launch 2 February 2027 <span>·</span> Duties and taxes included <span>·</span> 60-Night Sleep Trial
   </div>
 
   <!-- Editorial Masthead (With SOMNÈVE Crescent-Ribbon Monogram) -->
@@ -294,6 +316,7 @@
         <select id="currency-select" class="currency-select" aria-label="Select currency">
           <option value="EUR" selected>EUR €</option>
           <option value="USD">USD $</option>
+          <option value="CAD">CAD $</option>
           <option value="GBP">GBP £</option>
           <option value="AED">AED د.إ</option>
         </select>
@@ -325,11 +348,12 @@
         <div class="mobile-currency-pills" role="group" aria-label="Select currency">
           <button type="button" class="mobile-currency-pill active" data-currency-pill="EUR">EUR €</button>
           <button type="button" class="mobile-currency-pill" data-currency-pill="USD">USD $</button>
+          <button type="button" class="mobile-currency-pill" data-currency-pill="CAD">CAD $</button>
           <button type="button" class="mobile-currency-pill" data-currency-pill="GBP">GBP £</button>
           <button type="button" class="mobile-currency-pill" data-currency-pill="AED">AED</button>
         </div>
       </div>
-      <p class="eyebrow" style="color:var(--ink-on-dark-muted);">Launching February 2027 · Dispatch from February 2027</p>
+      <p class="eyebrow" style="color:var(--ink-on-dark-muted);">Waitlist opens 1 February 2027. Public launch 2 February 2027.</p>
     </div>
   </div>
 
@@ -347,7 +371,7 @@
       <div class="container hero-content">
         <div class="hero-grid">
           <div>
-            <p class="hero-kicker">Launching February 2027</p>
+            <p class="hero-kicker">Waitlist opens 1 February 2027. Public launch 2 February 2027.</p>
             <h1 class="hero-title">Eight Hours of <em>Quiet</em> Care.</h1>
             <p class="hero-lead">
               Made in Lisbon for calmer nights and softer mornings. Heavy 30-momme mulberry silk, a contoured side-sleeper pillow, and warm cordless amber light with zero blue glow.
@@ -410,7 +434,7 @@
             <div class="product-body">
               <div class="product-top-row">
                 <h3 class="product-name"><a href="products/larc-pillow.html" class="product-title-link">L'Arc Ergonomic Silk Pillow</a></h3>
-                <span class="product-price" data-price-eur="255">€255</span>
+                <span class="product-price" data-price-eur="255" data-sku="somneve-larc-pillow">€255</span><span class="market-prices">USD $275 · CAD $385</span>
               </div>
               <p class="product-subtitle">
                 A contoured memory foam pillow shaped for side sleepers, wrapped in a removable 30-momme mulberry silk cover. Soft on your cheeks, supportive under your neck, with a removable layer so you can adjust the height.
@@ -444,7 +468,7 @@
             <div class="product-body">
               <div class="product-top-row">
                 <h3 class="product-name"><a href="products/nuage-pillowcase.html" class="product-title-link">Nuage 30-Momme Pillowcase</a></h3>
-                <span class="product-price" data-price-eur="120">€120</span>
+                <span class="product-price" data-price-eur="120" data-sku="somneve-nuage-pillowcase">€120</span><span class="market-prices">USD $130 · CAD $180</span>
               </div>
               <p class="product-subtitle">
                 Heavy 130 GSM Grade-6A mulberry silk with smooth French seams and a hidden YKK zipper. Noticeably thicker and cooler than standard 22-momme silk.
@@ -478,7 +502,7 @@
             <div class="product-body">
               <div class="product-top-row">
                 <h3 class="product-name"><a href="products/voile-mask.html" class="product-title-link">Voile 3D Zero-Lash Mask</a></h3>
-                <span class="product-price" data-price-eur="90">€90</span>
+                <span class="product-price" data-price-eur="90" data-sku="somneve-voile-mask">€90</span><span class="market-prices">USD $97 · CAD $135</span>
               </div>
               <p class="product-subtitle">
                 Soft 12 mm eye domes wrapped in 30-momme silk give your lashes room to blink in total darkness, with slim 4 mm sides that stay flat on your pillow.
@@ -511,7 +535,7 @@
             <div class="product-body">
               <div class="product-top-row">
                 <h3 class="product-name"><a href="products/solis-lamp.html" class="product-title-link">Solis 670nm Bedside Lamp</a></h3>
-                <span class="product-price" data-price-eur="195">€195</span>
+                <span class="product-price" data-price-eur="195" data-sku="somneve-solis-lamp">€195</span><span class="market-prices">USD $211 · CAD $295</span>
               </div>
               <p class="product-subtitle">
                 Honed travertine stone and frosted alabaster glass with a cordless USB-C battery. Gives off a calm 670 nm amber glow with zero blue light.
@@ -519,7 +543,7 @@
               <div class="product-specs-inline">
                 <span>670 nm · 0% Blue</span>
                 <span>Zero-Flicker DC</span>
-                <span>USB-C Global</span>
+                <span>USB-C Cordless</span>
               </div>
               <div class="swatch-row">
                 <div class="swatches">
@@ -528,7 +552,8 @@
                 <span class="swatch-label" data-finish-label="somneve-solis-lamp">Travertine &amp; Brushed Brass</span>
               </div>
               <div class="product-actions">
-                <button type="button" class="btn btn-primary btn-sm" data-action="add-to-bag" data-id="somneve-solis-lamp">Add to Bag</button>
+                <p class="emea-only-note">Ships within EMEA only for now.</p>
+                <button type="button" class="btn btn-primary btn-sm" data-action="add-to-bag" data-id="somneve-solis-lamp" data-ship-emea-only>Add to Bag</button>
                 <a href="products/solis-lamp.html" class="btn btn-outline btn-sm">Details</a>
               </div>
             </div>
@@ -553,12 +578,13 @@
               <li>04 · Solis 670nm Cordless Travertine &amp; Alabaster Lamp</li>
             </ul>
             <div class="suite-price-row">
-              <span class="suite-price" id="suite-price">€495</span>
+              <span class="suite-price" id="suite-price" data-price-eur="495" data-sku="somneve-complete-ritual">€495</span><span class="market-prices">USD $535 · CAD $745</span>
               <span class="suite-compare" id="suite-compare">€660</span>
               <span class="suite-save" id="suite-save">Save €165</span>
             </div>
             <div class="suite-actions">
-              <button type="button" class="btn btn-light" id="add-suite-btn">Add Suite to Bag</button>
+              <p class="emea-only-note">Ships within EMEA only for now.</p>
+              <button type="button" class="btn btn-light" id="add-suite-btn" data-ship-emea-only>Add Suite to Bag</button>
               <a href="products/complete-suite.html" class="btn btn-ghost-light">Explore Suite</a>
             </div>
           </div>
@@ -759,8 +785,8 @@
                 <td>None</td>
               </tr>
               <tr>
-                <td><strong>Global Power &amp; Duties</strong></td>
-                <td class="col-somneve">Universal USB-C · Duties Included Worldwide</td>
+                <td><strong>Power &amp; Duties</strong></td>
+                <td class="col-somneve">USB-C cordless · Duties included across EMEA</td>
                 <td>Textiles only</td>
                 <td>Textiles only</td>
                 <td>Textiles &amp; foam only</td>
@@ -809,7 +835,7 @@
           <details class="faq-item">
             <summary>How do international duties, shipping, and the 60-night sleep trial work?<span class="faq-plus">+</span></summary>
             <p class="faq-answer">
-              Edition I launches in February 2027. We dispatch from February 2027. After that, express courier takes 1 to 3 business days across the EU and UK, and 2 to 4 business days to the US, Canada, UAE, Saudi Arabia, and Qatar. Duties and taxes are included at checkout. L'Arc pillows and Solis lamps come with a 60-night sleep trial.
+              Waitlist opens 1 February 2027. Public launch 2 February 2027. Duties and taxes are included. We ship across EMEA: Europe, the Middle East and Africa. Express courier takes 1 to 4 business days. Shipping to the United States and Canada is calculated at checkout. The Solis lamp and the Complete Suite ship within EMEA only for now. L'Arc pillows and Solis lamps come with a 60-night sleep trial.
             </p>
           </details>
         </div>
@@ -824,7 +850,7 @@
             <p class="eyebrow">Edition I · First Production Run</p>
             <h2 class="section-title">Join Our Early Access List</h2>
             <p class="section-desc" style="margin-top:1rem;">
-              Edition I opens in February 2027. Join the list for 48-hour early access, complimentary monogramming on Complete Suites, and 10% off your first order.
+              Waitlist opens 1 February 2027. Public launch 2 February 2027. Join for complimentary monogramming on Complete Suites, and 10% off your first order.
             </p>
           </div>
 
@@ -835,13 +861,49 @@
                 <input id="waitlist-email" name="email" type="email" required placeholder="claire@domain.com" autocomplete="email" />
               </div>
               <div class="underline-field">
-                <label for="waitlist-region">Shipping Region</label>
+                <label for="waitlist-region">Shipping country</label>
                 <select id="waitlist-region" name="region">
-                  <option value="EU">European Union</option>
-                  <option value="UK">United Kingdom</option>
+                  <option value="PT" selected>Portugal</option>
+                  <option value="AT">Austria</option>
+                  <option value="BE">Belgium</option>
+                  <option value="BG">Bulgaria</option>
+                  <option value="HR">Croatia</option>
+                  <option value="CY">Cyprus</option>
+                  <option value="CZ">Czechia</option>
+                  <option value="DK">Denmark</option>
+                  <option value="EE">Estonia</option>
+                  <option value="FI">Finland</option>
+                  <option value="FR">France</option>
+                  <option value="DE">Germany</option>
+                  <option value="GR">Greece</option>
+                  <option value="HU">Hungary</option>
+                  <option value="IE">Ireland</option>
+                  <option value="IT">Italy</option>
+                  <option value="LV">Latvia</option>
+                  <option value="LT">Lithuania</option>
+                  <option value="LU">Luxembourg</option>
+                  <option value="MT">Malta</option>
+                  <option value="NL">Netherlands</option>
+                  <option value="PL">Poland</option>
+                  <option value="RO">Romania</option>
+                  <option value="SK">Slovakia</option>
+                  <option value="SI">Slovenia</option>
+                  <option value="ES">Spain</option>
+                  <option value="SE">Sweden</option>
+                  <option value="GB">United Kingdom</option>
+                  <option value="CH">Switzerland</option>
+                  <option value="NO">Norway</option>
+                  <option value="IS">Iceland</option>
+                  <option value="AE">United Arab Emirates</option>
+                  <option value="SA">Saudi Arabia</option>
+                  <option value="QA">Qatar</option>
+                  <option value="KW">Kuwait</option>
+                  <option value="BH">Bahrain</option>
+                  <option value="OM">Oman</option>
+                  <option value="IL">Israel</option>
+                  <option value="ZA">South Africa</option>
                   <option value="US">United States</option>
                   <option value="CA">Canada</option>
-                  <option value="UAE">UAE / Saudi / Qatar</option>
                 </select>
               </div>
             </div>
@@ -859,20 +921,20 @@
       <div class="container">
         <div class="section-header reveal" style="margin-bottom:1.5rem;">
           <div>
-            <p class="eyebrow">Worldwide Delivery &amp; Gifting</p>
-            <h2 class="section-title">From Lisbon to London, New York &amp; Dubai.</h2>
+            <p class="eyebrow">Delivery across EMEA</p>
+            <h2 class="section-title">From Lisbon to EMEA, the United States, and Canada.</h2>
           </div>
           <p class="section-desc">
-            We launch in February 2027. Dispatch starts then, with duties and taxes included at checkout, wrapped ready for gifting.
+            Waitlist opens 1 February 2027. Public launch 2 February 2027. Duties and taxes are included at checkout, wrapped ready for gifting.
           </p>
         </div>
 
         <div class="global-grid reveal">
           <div class="global-card">
-            <p class="eyebrow">01 · Worldwide Express</p>
-            <h3>Dispatch from February 2027</h3>
+            <p class="eyebrow">01 · EMEA Express</p>
+            <h3>Dispatch from 1 February 2027</h3>
             <p>
-              After we dispatch in February 2027, orders leave our European hub with duties and taxes included for the EU, UK, US, Canada, Switzerland, UAE, Saudi Arabia, and Qatar. Express courier then takes 1 to 4 days.
+              We ship to EMEA: Europe, the Middle East and Africa. Orders leave our European hub with duties and taxes included. Express courier takes 1 to 4 business days. Shipping to the United States and Canada is calculated at checkout. The Solis lamp and the Complete Suite ship within EMEA only for now.
             </p>
           </div>
           <div class="global-card">
@@ -984,7 +1046,7 @@
             </li>
           </ul>
         </nav>
-        <span>Designed in Lisbon · Dispatch from February 2027</span>
+        <span>Designed in Lisbon · Duties and taxes included</span>
       </div>
     </div>
   </footer>

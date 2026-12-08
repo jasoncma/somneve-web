@@ -2938,3 +2938,23 @@ body.no-scroll {
   }
 }
 
+.market-prices {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.emea-only-note {
+  margin: 0.55rem 0 0.75rem;
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+button[data-ship-emea-only]:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+

@@ -2,7 +2,7 @@
 
 Production-ready editorial luxury storefront built on **Path 1 (Cloudflare Pages Headless Frontend + Shopify Backend)** with our **SOMNÈVE Brand Kit**, **Kinetic Luxe** design language (`DESIGN.md`), **5 dedicated static zero-JS Product Detail Pages**, **Founding Edition Waitlist API**, **drop-in Shopify Storefront GraphQL Checkout**, and the **2026 Agentic Commerce Stack**.
 
-Edition I launches in February 2027. Dispatch starts in February 2027. The exact day is not set.
+Waitlist opens 1 February 2027. Public launch 2 February 2027. We ship to EMEA (Europe, the Middle East and Africa), the United States, and Canada. Duties and taxes are included. Shipping to the United States and Canada is calculated at checkout. The Solis lamp and the Complete Suite ship within EMEA only for now.
 
 ## Directory Structure
 - `index.html` — Zero-JS crawlable luxury flagship landing page + Schema.org (`Brand`, `WebSite`, `Product`, `Offer`, `OfferShippingDetails`, `MerchantReturnPolicy`, `FAQPage`)
