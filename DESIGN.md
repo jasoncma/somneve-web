@@ -10,7 +10,7 @@
 - **Primary Ink & Dark Sections (Obsidian Espresso):** `#1C1917` (Pantone `19-0608 TCX` / `Black 7 C`)
 - **Secondary Ink (Warm Taupe):** `#595149` / Muted `#847A6F`
 - **Brand Metal Accent (Burnished Brass):** `#A6895B` (Pantone `872 C`)
-- **Single Functional Accent (670 nm Nocturnal Amber):** `#B85A32` (used *only* for circadian spectrum & fit score)
+- **Single Functional Accent (670 nm Nocturnal Amber):** `#B85A32` (used *only* for amber spectrum & fit score)
 - **Hairline Borders:** `1px solid rgba(28, 25, 23, 0.12)` (light) · `1px solid rgba(244, 239, 230, 0.16)` (dark)
 
 ## 2. Typography

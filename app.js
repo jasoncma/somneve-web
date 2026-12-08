@@ -22,7 +22,7 @@ const PRODUCTS = [
     id: "somneve-larc-pillow",
     slug: "larc-pillow.html",
     sku: "SMV-ARC-30-01",
-    name: "L'Arc Anti-Wrinkle Pillow",
+    name: "L'Arc Ergonomic Silk Pillow",
     subtitle: "Sculpted side-sleeper facial cradles + bespoke 30-momme silk slipcover",
     priceEur: 255,
     image: "assets/pillow.jpg",
@@ -31,7 +31,7 @@ const PRODUCTS = [
     dossier: {
       "Silk Slipcover": "100% Grade 6A Mulberry Silk · 30 Momme (130 GSM)",
       "Core Architecture": "50 kg/m³ CertiPUR-EU open-cell slow-rebound memory foam",
-      "Facial Suspension": "Bilateral lateral cradles reduce cheek shear pressure while side-sleeping",
+      "Facial Suspension": "Bilateral lateral cradles hold the cheek gently while side-sleeping",
       "Dimensions": "56 × 38 × 11.5 cm (includes 1.5 cm removable height layer)",
       "Certifications": "OEKO-TEX® Standard 100 Class I · CertiPUR-EU",
       "Trial & Care": "60-night sleep trial · Removable concealed-YKK washable silk cover"
@@ -79,7 +79,7 @@ const PRODUCTS = [
     id: "somneve-solis-lamp",
     slug: "solis-lamp.html",
     sku: "SMV-SOL-670-04",
-    name: "Solis 670nm Circadian Lamp",
+    name: "Solis 670nm Amber Lamp",
     subtitle: "Hand-blown alabaster & honed travertine cordless lamp with 0% blue light",
     priceEur: 195,
     image: "assets/lamp.jpg",
@@ -140,7 +140,7 @@ const state = {
   },
   quiz: {
     posture: "side",
-    priority: "wrinkles",
+    priority: "face",
     climate: "warm",
     palette: "Champagne Ivory"
   },
@@ -185,15 +185,15 @@ function computeProtocol() {
   const { posture, priority, climate, palette } = state.quiz;
   const picks = [];
 
-  if (posture === "side" || posture === "combination" || priority === "wrinkles") {
+  if (posture === "side" || posture === "combination" || priority === "face") {
     picks.push({
       product: PRODUCTS[0],
-      why: "Bilateral side-sleeper cradles suspend the cheek zone to prevent overnight compression creases."
+      why: "Bilateral side-sleeper cradles hold your cheek in a soft, open hollow."
     });
   } else {
     picks.push({
       product: PRODUCTS[1],
-      why: "130 GSM Grade-6A silk minimizes hair cuticle friction and keeps evening serums on the skin."
+      why: "130 GSM Grade-6A silk feels smooth against fine hair and evening skincare."
     });
   }
 
@@ -204,17 +204,17 @@ function computeProtocol() {
     });
   }
 
-  if (priority === "circadian" || climate === "screens" || posture === "travel") {
+  if (priority === "amber" || climate === "screens" || posture === "travel") {
     picks.push({
       product: PRODUCTS[3],
-      why: "Pure 670 nm zero-blue evening light preserves endogenous melatonin 90 minutes pre-sleep."
+      why: "Pure 670 nm zero-blue evening light gives a warm amber glow for a calm, low light evening room."
     });
   }
 
   if (picks.length < 2) {
     picks.push({
       product: PRODUCTS[1],
-      why: "30-momme OEKO-TEX® Class I silk creates a cool, non-absorbent surface for barrier recovery."
+      why: "30-momme OEKO-TEX® Class I silk feels cool and smooth against your cheek."
     });
   }
 
@@ -226,23 +226,23 @@ function computeProtocol() {
   }
 
   const copyMap = {
-    wrinkles: {
+    face: {
       title: "The Side-Sleeper Comfort Set",
       rationale:
         "Sleeping on your side presses your cheek into the pillow for 6 to 8 hours every night. L'Arc gently cradles your face while smooth 30-momme silk feels soft against your cheek and your night cream."
     },
     lashes: {
-      title: "The Zero-Compression Eye & Lash Edit",
+      title: "The Soft Dome Eye & Lash Edit",
       rationale:
-        "Flat silk masks compress eyelash extensions and absorb delicate eye serums. Our 12 mm soft-dome cavity leaves eyes completely free to blink while maintaining total darkness and 4 mm slim side-sleeper temples."
+        "Flat silk masks press onto eyelash extensions and eye cream. Our 12 mm soft-dome cavity leaves eyes completely free to blink while maintaining total darkness and 4 mm slim side-sleeper temples."
     },
     hair: {
-      title: "The Cuticle & Skin-Barrier Silk Edit",
+      title: "The Smooth Silk Edit",
       rationale:
         "At 130 GSM, 30-momme Grade-6A mulberry silk holds 36% more pure silk than standard 22-momme pillowcases. It feels cooler against your face and glides smoothly over fine hair and evening skincare."
     },
-    circadian: {
-      title: "The Deep Melatonin & Darkness Protocol",
+    amber: {
+      title: "The Amber Light & Darkness Set",
       rationale:
         "Ordinary warm bedside bulbs still give off 15 to 30% blue light late at night. Pairing our 670 nm amber lamp with the blackout Voile silk mask helps your evening feel genuinely calm."
     }
@@ -251,9 +251,9 @@ function computeProtocol() {
   const chosen =
     posture === "travel"
       ? {
-          title: "The Jet-Lag & Cabin Recovery Edit",
+          title: "The Travel Evening Edit",
           rationale:
-            "Frequent travel combines dehydrated cabin air, unpredictable hotel lighting, and disrupted circadian cues. Pairing 30-momme zero-lash blackout silk with a cordless USB-C 670 nm lamp stabilizes rest across any time zone."
+            "Frequent travel means dry cabin air and unfamiliar hotel lighting. Pairing 30-momme zero-lash blackout silk with a cordless USB-C 670 nm lamp makes any hotel room feel calm at bedtime."
         }
       : copyMap[priority];
 

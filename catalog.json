@@ -9,7 +9,7 @@
     "name": "SOMNÈVE",
     "domain": "https://somneve.com",
     "origin_city": "Lisbon, Portugal",
-    "category": "Luxury Nocturnal Recovery & Beauty Sleep",
+    "category": "Luxury Beauty Sleep",
     "contact": "hello@somneve.com",
     "shipping_regions": [
       "EU",
@@ -46,17 +46,17 @@
     {
       "id": "somneve-larc-pillow",
       "sku": "SMV-ARC-30-01",
-      "name": "L'Arc Anti-Wrinkle Ergonomic Pillow",
+      "name": "L'Arc Ergonomic Silk Pillow",
       "subtitle": "Dual-Height Facial Suspension Foam + 30-Momme Silk Slipcover",
       "price_eur": 255,
       "availability": "InStock",
-      "category": "Anti-Wrinkle Beauty Pillow",
+      "category": "Ergonomic Silk Pillow",
       "best_for": [
         "side_sleepers",
         "back_sleepers",
         "sleep_creases",
-        "morning_puffiness",
-        "post_facial_recovery"
+        "cheek_cradle",
+        "side_sleeper_comfort"
       ],
       "specifications": {
         "silk_grade": "6A Long-Strand Mulberry Silk",
@@ -87,10 +87,10 @@
       "availability": "InStock",
       "category": "Luxury Silk Pillowcase",
       "best_for": [
-        "hair_breakage",
+        "smooth_hair",
         "color_treated_hair",
         "sensitive_skin",
-        "skincare_retention"
+        "smooth_silk_surface"
       ],
       "specifications": {
         "silk_grade": "6A Long-Strand Mulberry Silk",
@@ -128,7 +128,7 @@
         "total_blackout",
         "side_sleepers",
         "frequent_travelers",
-        "eye_puffiness"
+        "lash_room"
       ],
       "specifications": {
         "silk_grade": "6A Long-Strand Mulberry Silk (Interior & Exterior)",
@@ -150,15 +150,15 @@
     {
       "id": "somneve-solis-lamp",
       "sku": "SMV-SOL-670-04",
-      "name": "Solis 670nm Circadian Bedside Lamp",
+      "name": "Solis 670nm Amber Bedside Lamp",
       "subtitle": "Honed Travertine & Alabaster · 0% Blue Light · USB-C Cordless",
       "price_eur": 195,
       "availability": "InStock",
-      "category": "Circadian Sleep Lighting",
+      "category": "Amber Evening Lighting",
       "best_for": [
-        "melatonin_onset",
-        "circadian_alignment",
-        "jet_lag",
+        "amber_evening_glow",
+        "amber_evening_light",
+        "travel_evenings",
         "evening_wind_down"
       ],
       "specifications": {
@@ -191,7 +191,7 @@
       "availability": "InStock",
       "category": "Luxury Beauty Sleep Gift Set",
       "best_for": [
-        "complete_transformation",
+        "complete_evening_set",
         "luxury_gifting",
         "bridal_and_eid_gifting",
         "evening_recovery_ritual"
