@@ -940,10 +940,35 @@ function initPDPControls() {
   }
 }
 
-function setCurrency(nextCurrency, announce = true) {
+function hasManualCurrency() {
+  try {
+    return localStorage.getItem("somneve_currency_v1") != null;
+  } catch {
+    return false;
+  }
+}
+
+function preselectCurrencyFromGeo() {
+  if (hasManualCurrency()) return;
+  const queryCur = (new URLSearchParams(window.location.search).get("currency") || "").toUpperCase();
+  if (queryCur === "EUR" || queryCur === "USD" || queryCur === "CAD") {
+    setCurrency(queryCur, false, true);
+    return;
+  }
+  fetch("/api/geo", { headers: { Accept: "application/json" } })
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (hasManualCurrency() || !data) return;
+      const currency = data.currency === "USD" || data.currency === "CAD" ? data.currency : "EUR";
+      if (currency !== state.currency) setCurrency(currency, false, false);
+    })
+    .catch(() => {});
+}
+
+function setCurrency(nextCurrency, announce = true, persist = true) {
   if (!CURRENCIES[nextCurrency]) return;
   state.currency = nextCurrency;
-  saveStored("somneve_currency_v1", state.currency);
+  if (persist) saveStored("somneve_currency_v1", state.currency);
 
   const currencySelect = document.getElementById("currency-select");
   if (currencySelect) currencySelect.value = state.currency;
@@ -1143,8 +1168,11 @@ document.addEventListener("DOMContentLoaded", () => {
       applyShipRestrictions();
       const pricedPdp = document.getElementById("pdp-root");
       if (pricedPdp) updateStickyPDPBar(pricedPdp.dataset.productId);
+      preselectCurrencyFromGeo();
     })
-    .catch(() => {});
+    .catch(() => {
+      preselectCurrencyFromGeo();
+    });
 
   // Homepage product grid delegation
   const grid = document.getElementById("product-grid");
