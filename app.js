@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOMNÈVE Lisbon — v3 Multi-Page Storefront, Persistent Bag, PDP Controls,
+   SOMNÈVE Lisbon: Multi-Page Storefront, Persistent Bag, PDP Controls,
    AI Ritual Concierge, Founding Edition Waitlist & Shopify Headless Checkout
    ========================================================================== */
 
@@ -67,7 +67,7 @@ const PRODUCTS = [
     finishes: ["Espresso Taupe", "Champagne Ivory"],
     defaultSize: "Universal Adjustable",
     dossier: {
-      "Eye Cavity Depth": "12 mm sculpted soft-fabric dome — zero pressure on eyelashes or extensions",
+      "Eye Cavity Depth": "12 mm soft fabric dome with zero pressure on eyelashes or extensions",
       "Silk Specification": "30-Momme Grade-6A Mulberry Silk exterior & skin-contact lining",
       "Light Seal": "Contoured nose bridge baffle blocks 100% of ambient bedroom & cabin light",
       "Temple Profile": "Tapered 4 mm side wings eliminate pressure points for side sleepers",
@@ -86,11 +86,11 @@ const PRODUCTS = [
     finishes: ["Travertine & Brushed Brass"],
     defaultSize: "Universal USB-C",
     dossier: {
-      "Primary Spectrum": "Pure 670 nm narrow-band amber-red (0.0% blue wavelengths 400–500 nm)",
+      "Primary Spectrum": "Pure 670 nm amber-red glow (0.0% blue light between 400 and 500 nm)",
       "Reading Mode": "1800K warm candle dimmable mode with stepless brass touch dimmer",
       "Driver Quality": "Zero-flicker constant-current DC driver (verified 240fps flicker-free)",
       "Materials": "Hand-blown frosted alabaster glass dome, solid honed travertine, brushed brass",
-      "Power & Global Use": "USB-C rechargeable (5000 mAh · up to 14 nights) — universal EU/UK/US/UAE",
+      "Power & Global Use": "USB-C rechargeable (5000 mAh, up to 14 nights) for EU, UK, US, and UAE",
       "Certifications": "CE · UKCA · FCC · RoHS · UN38.3 · 2-Year Atelier Warranty"
     }
   }
@@ -227,9 +227,9 @@ function computeProtocol() {
 
   const copyMap = {
     wrinkles: {
-      title: "The Facial Preservation Protocol",
+      title: "The Side-Sleeper Comfort Set",
       rationale:
-        "Side sleeping applies sustained lateral shear force across the cheek and nasolabial zone for 6–8 hours nightly. Suspending the facial contour on L'Arc while eliminating fabric drag with 30-momme silk protects overnight barrier and aesthetic investments."
+        "Sleeping on your side presses your cheek into the pillow for 6 to 8 hours every night. L'Arc gently cradles your face while smooth 30-momme silk feels soft against your cheek and your night cream."
     },
     lashes: {
       title: "The Zero-Compression Eye & Lash Edit",
@@ -239,12 +239,12 @@ function computeProtocol() {
     hair: {
       title: "The Cuticle & Skin-Barrier Silk Edit",
       rationale:
-        "At 130 GSM, 30-momme Grade-6A mulberry silk offers 36% more fiber mass than standard 22-momme alternatives—delivering a cooler, lower-friction surface for fragile hair and active nighttime skincare."
+        "At 130 GSM, 30-momme Grade-6A mulberry silk holds 36% more pure silk than standard 22-momme pillowcases. It feels cooler against your face and glides smoothly over fine hair and evening skincare."
     },
     circadian: {
       title: "The Deep Melatonin & Darkness Protocol",
       rationale:
-        "Standard warm bedside bulbs still emit 15–30% blue light that delays melatonin onset. Pairing Solis 670 nm zero-blue lighting with Voile 100% blackout silk anchors deeper nocturnal recovery."
+        "Ordinary warm bedside bulbs still give off 15 to 30% blue light late at night. Pairing our 670 nm amber lamp with the blackout Voile silk mask helps your evening feel genuinely calm."
     }
   };
 
@@ -392,12 +392,13 @@ function renderBag() {
   if (subtotalEl) {
     subtotalEl.textContent = formatPrice(state.bag.reduce((s, i) => s + i.priceEur * i.qty, 0));
   }
+  syncMobileBagBar();
 
   if (!state.bag.length) {
     container.innerHTML = `
       <div class="bag-empty">
-        <p class="font-serif" style="font-size:1.45rem;color:var(--ink-primary);margin-bottom:0.4rem;">Your ritual bag is empty.</p>
-        <p style="font-size:0.84rem;">Explore Edition I or run the AI Ritual Concierge to curate your edit.</p>
+        <p class="font-serif" style="font-size:1.45rem;color:var(--ink-primary);margin-bottom:0.4rem;">Your bag is empty.</p>
+        <p style="font-size:0.84rem;">Explore Edition I or take the short Sleep Guide quiz to find your best match.</p>
       </div>
     `;
     return;
@@ -430,6 +431,38 @@ function renderBag() {
     .join("");
 }
 
+function syncMobileBagBar() {
+  if (document.getElementById("pdp-root")) return;
+  let bar = document.getElementById("mobile-bag-bar");
+  const totalQty = state.bag.reduce((s, i) => s + i.qty, 0);
+  const totalEur = state.bag.reduce((s, i) => s + i.priceEur * i.qty, 0);
+
+  if (!bar && totalQty > 0) {
+    bar = document.createElement("button");
+    bar.type = "button";
+    bar.id = "mobile-bag-bar";
+    bar.className = "mobile-bag-bar";
+    bar.setAttribute("aria-label", "Open Ritual Bag and Checkout");
+    bar.innerHTML = `
+      <span class="mobile-bag-bar-info">
+        <span class="mobile-bag-bar-label" id="mobile-bag-bar-qty"></span>
+        <span class="mobile-bag-bar-total" id="mobile-bag-bar-total"></span>
+      </span>
+      <span class="mobile-bag-bar-cta">View Bag &amp; Buy →</span>
+    `;
+    bar.addEventListener("click", openBag);
+    document.body.appendChild(bar);
+  }
+
+  if (!bar) return;
+  const qtyEl = document.getElementById("mobile-bag-bar-qty");
+  const totEl = document.getElementById("mobile-bag-bar-total");
+  if (qtyEl) qtyEl.textContent = `${totalQty} ${totalQty === 1 ? "Piece" : "Pieces"} in Bag`;
+  if (totEl) totEl.textContent = formatPrice(totalEur);
+  bar.classList.toggle("visible", totalQty > 0);
+  document.body.classList.toggle("has-sticky-bar", totalQty > 0);
+}
+
 /* Overlays, Spec Dossier & Founding Edition Reservation Modal */
 function openBag() {
   const modal = document.getElementById("spec-modal");
@@ -437,6 +470,7 @@ function openBag() {
   document.getElementById("overlay")?.classList.add("open");
   document.getElementById("bag-drawer")?.classList.add("open");
   document.getElementById("bag-drawer")?.setAttribute("aria-hidden", "false");
+  document.body.classList.add("no-scroll");
 }
 
 function openSpecModal(productId) {
@@ -445,7 +479,7 @@ function openSpecModal(productId) {
   if (!p || !modal) return;
 
   document.getElementById("bag-drawer")?.classList.remove("open");
-  document.getElementById("spec-modal-title").textContent = `${p.name} — Verified Dossier`;
+  document.getElementById("spec-modal-title").textContent = `${p.name} Details`;
   document.getElementById("spec-modal-body").innerHTML = `
     <p class="eyebrow">SKU: ${p.sku} · ${formatPrice(p.priceEur)}</p>
     <p style="font-size:0.9rem;color:var(--ink-secondary);margin-top:0.5rem;">${p.subtitle}</p>
@@ -456,7 +490,7 @@ function openSpecModal(productId) {
     </dl>
     <div style="margin-top:1.5rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
       <a href="/products/${p.slug}" class="btn btn-outline btn-sm">Open Full Product Page</a>
-      <button type="button" class="btn btn-primary btn-sm" id="modal-add-btn">Add to Bag — ${formatPrice(p.priceEur)}</button>
+      <button type="button" class="btn btn-primary btn-sm" id="modal-add-btn">Add to Bag · ${formatPrice(p.priceEur)}</button>
     </div>
   `;
 
@@ -468,6 +502,7 @@ function openSpecModal(productId) {
   document.getElementById("overlay").classList.add("open");
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("no-scroll");
 }
 
 function openReservationModal() {
@@ -476,7 +511,7 @@ function openReservationModal() {
   const total = formatPrice(state.bag.reduce((s, i) => s + i.priceEur * i.qty, 0));
 
   document.getElementById("bag-drawer")?.classList.remove("open");
-  document.getElementById("spec-modal-title").textContent = "Founding Edition I — Private Reservation";
+  document.getElementById("spec-modal-title").textContent = "Edition I Early Access Reservation";
   document.getElementById("spec-modal-body").innerHTML = `
     <p class="eyebrow">No Payment Due Today · Priority Allocation (${total})</p>
     <p style="font-size:0.88rem;color:var(--ink-secondary);margin:0.65rem 0 1.25rem;">
@@ -531,13 +566,13 @@ async function submitLead(payload) {
       body: JSON.stringify(payload)
     });
     if (res.ok) {
-      showToast("Confirmed — your Founding Edition invitation is reserved");
+      showToast("You are on the list. Your Edition I early access is confirmed.");
       return true;
     }
   } catch {
     // Graceful confirmation in local/static preview before Cloudflare Functions deploy
   }
-  showToast("Reservation recorded — welcome to SOMNÈVE Founding Edition");
+  showToast("Thank you. Your Edition I reservation is saved.");
   return true;
 }
 
@@ -576,6 +611,7 @@ function closeOverlays() {
   document.getElementById("bag-drawer")?.setAttribute("aria-hidden", "true");
   document.getElementById("spec-modal")?.classList.remove("open");
   document.getElementById("spec-modal")?.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("no-scroll");
 }
 
 function initScrollReveals() {
@@ -598,24 +634,76 @@ function initScrollReveals() {
   nodes.forEach((n) => io.observe(n));
 }
 
-/* PDP Specific Enhancements (Gallery, Size Picker, 670nm Dimmer) */
+function updateStickyPDPBar(productId) {
+  const bar = document.getElementById("mobile-sticky-bar");
+  if (!bar) return;
+  const itemData =
+    productId === SUITE_PRODUCT.id ? SUITE_PRODUCT : PRODUCTS.find((p) => p.id === productId);
+  if (!itemData) return;
+
+  const priceEl = document.getElementById("mobile-sticky-price");
+  const variantEl = document.getElementById("mobile-sticky-variant");
+  if (priceEl) priceEl.textContent = formatPrice(itemData.priceEur);
+  if (variantEl) {
+    const finish = state.selectedFinishes[productId] || itemData.finish || "";
+    const size = state.selectedSizes[productId] || "";
+    variantEl.textContent = size ? `${finish} · ${size}` : finish;
+  }
+}
+
+/* PDP Specific Enhancements (Gallery + Swipe, Size Picker, 670nm Dimmer, Sticky Mobile Buy Bar) */
 function initPDPControls() {
   const pdpRoot = document.getElementById("pdp-root");
   if (!pdpRoot) return;
   const productId = pdpRoot.dataset.productId;
+  const itemData =
+    productId === SUITE_PRODUCT.id ? SUITE_PRODUCT : PRODUCTS.find((p) => p.id === productId);
 
-  // Gallery thumbnail switching
+  // Gallery thumbnail switching + native touch swipe on mobile
   const mainImg = document.getElementById("pdp-main-img");
-  document.querySelectorAll(".pdp-thumb").forEach((thumb) => {
-    thumb.addEventListener("click", () => {
-      document.querySelectorAll(".pdp-thumb").forEach((t) => t.classList.remove("active"));
-      thumb.classList.add("active");
-      if (mainImg && thumb.dataset.src) {
-        mainImg.src = thumb.dataset.src;
-        mainImg.alt = thumb.dataset.alt || mainImg.alt;
-      }
-    });
+  const thumbs = Array.from(document.querySelectorAll(".pdp-thumb"));
+  let activeThumbIdx = 0;
+
+  function selectThumb(idx) {
+    if (!thumbs.length) return;
+    activeThumbIdx = (idx + thumbs.length) % thumbs.length;
+    const thumb = thumbs[activeThumbIdx];
+    thumbs.forEach((t) => t.classList.remove("active"));
+    thumb.classList.add("active");
+    if (mainImg && thumb.dataset.src) {
+      mainImg.src = thumb.dataset.src;
+      mainImg.alt = thumb.dataset.alt || mainImg.alt;
+    }
+  }
+
+  thumbs.forEach((thumb, idx) => {
+    thumb.addEventListener("click", () => selectThumb(idx));
   });
+
+  const mainFrame = document.querySelector(".pdp-main-frame");
+  if (mainFrame && thumbs.length > 1) {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    mainFrame.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+      },
+      { passive: true }
+    );
+    mainFrame.addEventListener(
+      "touchend",
+      (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          selectThumb(dx < 0 ? activeThumbIdx + 1 : activeThumbIdx - 1);
+        }
+      },
+      { passive: true }
+    );
+  }
 
   // PDP Finish Swatches
   pdpRoot.querySelectorAll('[data-action="select-finish"]').forEach((btn) => {
@@ -626,6 +714,7 @@ function initPDPControls() {
       btn.classList.add("active");
       const label = document.getElementById("pdp-finish-label");
       if (label) label.textContent = finish;
+      updateStickyPDPBar(productId);
     });
   });
 
@@ -635,6 +724,7 @@ function initPDPControls() {
       state.selectedSizes[productId] = pill.dataset.size;
       pdpRoot.querySelectorAll(".size-pill").forEach((p) => p.classList.remove("active"));
       pill.classList.add("active");
+      updateStickyPDPBar(productId);
     });
   });
 
@@ -642,6 +732,30 @@ function initPDPControls() {
   const addBtn = document.getElementById("pdp-add-btn");
   if (addBtn) {
     addBtn.addEventListener("click", () => {
+      addToBag(productId, state.selectedFinishes[productId], state.selectedSizes[productId], true);
+    });
+  }
+
+  // Sticky Mobile Buy Bar on all PDPs
+  if (itemData && !document.getElementById("mobile-sticky-bar")) {
+    const bar = document.createElement("div");
+    bar.id = "mobile-sticky-bar";
+    bar.className = "mobile-sticky-bar";
+    bar.innerHTML = `
+      <div class="mobile-sticky-meta">
+        <div class="mobile-sticky-name">${itemData.name}</div>
+        <div class="mobile-sticky-sub">
+          <span class="mobile-sticky-price" id="mobile-sticky-price">${formatPrice(itemData.priceEur)}</span>
+          <span>·</span>
+          <span id="mobile-sticky-variant">${state.selectedFinishes[productId] || itemData.finish || ""}</span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-primary mobile-sticky-cta" id="mobile-sticky-add">Add to Bag</button>
+    `;
+    document.body.appendChild(bar);
+    document.body.classList.add("has-sticky-bar");
+    updateStickyPDPBar(productId);
+    document.getElementById("mobile-sticky-add").addEventListener("click", () => {
       addToBag(productId, state.selectedFinishes[productId], state.selectedSizes[productId], true);
     });
   }
@@ -673,9 +787,21 @@ document.addEventListener("DOMContentLoaded", () => {
       syncDisplayedPrices();
       renderConcierge();
       renderBag();
+      const pdpRoot = document.getElementById("pdp-root");
+      if (pdpRoot) updateStickyPDPBar(pdpRoot.dataset.productId);
       showToast(`Prices updated to ${state.currency}`);
     });
   }
+
+  // Add subtle mobile swipe cue above wide comparison tables
+  document.querySelectorAll(".table-wrap").forEach((wrap) => {
+    if (!wrap.previousElementSibling?.classList.contains("mobile-swipe-hint")) {
+      const hint = document.createElement("p");
+      hint.className = "mobile-swipe-hint";
+      hint.textContent = "Swipe horizontally to compare specs →";
+      wrap.parentNode.insertBefore(hint, wrap);
+    }
+  });
 
   syncDisplayedPrices();
   renderConcierge();
@@ -742,10 +868,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const closeMobile = () => {
     mobileOverlay?.classList.remove("open");
     mobileOverlay?.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("no-scroll");
   };
   document.getElementById("mobile-menu-open")?.addEventListener("click", () => {
     mobileOverlay?.classList.add("open");
     mobileOverlay?.setAttribute("aria-hidden", "false");
+    document.body.classList.add("no-scroll");
   });
   document.getElementById("mobile-menu-close")?.addEventListener("click", closeMobile);
   mobileOverlay?.querySelectorAll("[data-mobile-link]").forEach((a) => a.addEventListener("click", closeMobile));
