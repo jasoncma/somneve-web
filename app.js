@@ -382,6 +382,31 @@ function updateQty(key, delta) {
   renderBag();
 }
 
+function suiteUpgradeDeltaEur() {
+  const larc = PRODUCTS.find((p) => p.id === "somneve-larc-pillow");
+  const nuage = PRODUCTS.find((p) => p.id === "somneve-nuage-pillowcase");
+  return SUITE_PRODUCT.priceEur - larc.priceEur - nuage.priceEur;
+}
+
+function suiteUpsellHtml() {
+  const ids = new Set(state.bag.map((item) => item.id));
+  const ready = ids.has("somneve-larc-pillow") && ids.has("somneve-nuage-pillowcase") && !ids.has(SUITE_PRODUCT.id);
+  if (!ready) return "";
+  const more = formatPrice(suiteUpgradeDeltaEur());
+  return `
+    <div class="suite-upsell">
+      <p>You have L'Arc and Nuage. Add Voile and Solis as the full Suite for ${more} more.</p>
+      <button type="button" class="btn btn-outline btn-sm" data-bag-action="swap-suite">Add the full Suite</button>
+    </div>`;
+}
+
+function swapBagForSuite() {
+  state.bag = state.bag.filter((item) => item.id !== "somneve-larc-pillow" && item.id !== "somneve-nuage-pillowcase");
+  saveStored("somneve_bag_v1", state.bag);
+  addToBag(SUITE_PRODUCT.id, state.selectedFinishes[SUITE_PRODUCT.id], state.selectedSizes[SUITE_PRODUCT.id], false);
+  showToast("Your bag now holds the Complete Suite.");
+}
+
 function renderBag() {
   const countEl = document.getElementById("bag-count");
   const subtotalEl = document.getElementById("bag-subtotal");
@@ -428,7 +453,7 @@ function renderBag() {
         </div>
       </div>`
     )
-    .join("");
+    .join("") + suiteUpsellHtml();
 }
 
 function syncMobileBagBar() {
@@ -891,6 +916,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (bagAction === "inc") updateQty(key, 1);
     else if (bagAction === "dec") updateQty(key, -1);
     else if (bagAction === "remove") updateQty(key, -999);
+    else if (bagAction === "swap-suite") swapBagForSuite();
   });
 
   document.getElementById("checkout-btn")?.addEventListener("click", handleCheckoutClick);
