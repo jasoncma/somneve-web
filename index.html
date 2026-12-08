@@ -36,6 +36,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="styles.css" />
 
   <!-- Complete Schema.org JSON-LD (Organization + Brand + All 5 Products + Quantitative Specs + DDP Shipping + Returns + FAQPage) -->
@@ -265,7 +266,7 @@
   <header class="site-header" id="site-header">
     <div class="container nav-inner">
       <div>
-        <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-label="Open menu">Menu</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-label="Open menu"><span class="mobile-menu-icon" aria-hidden="true"><span></span><span></span></span><span>Menu</span></button>
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
             <li><a href="#collection">Collection</a></li>
@@ -318,7 +319,18 @@
       <li><a href="#specifications" data-mobile-link>How We Compare</a></li>
       <li><a href="#faq" data-mobile-link>FAQ</a></li>
     </ul>
-    <p class="eyebrow" style="color:var(--ink-on-dark-muted);">Launching February 2027 · Dispatch from February 2027</p>
+    <div class="mobile-nav-footer">
+      <div>
+        <span class="eyebrow" style="display:block;color:var(--ink-on-dark-muted);margin-bottom:0.65rem;">Currency</span>
+        <div class="mobile-currency-pills" role="group" aria-label="Select currency">
+          <button type="button" class="mobile-currency-pill active" data-currency-pill="EUR">EUR €</button>
+          <button type="button" class="mobile-currency-pill" data-currency-pill="USD">USD $</button>
+          <button type="button" class="mobile-currency-pill" data-currency-pill="GBP">GBP £</button>
+          <button type="button" class="mobile-currency-pill" data-currency-pill="AED">AED</button>
+        </div>
+      </div>
+      <p class="eyebrow" style="color:var(--ink-on-dark-muted);">Launching February 2027 · Dispatch from February 2027</p>
+    </div>
   </div>
 
   <main id="top">
@@ -545,8 +557,8 @@
               <span class="suite-compare" id="suite-compare">€660</span>
               <span class="suite-save" id="suite-save">Save €165</span>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:0.85rem;">
-              <button type="button" class="btn btn-light" id="add-suite-btn">Add Complete Suite to Bag</button>
+            <div class="suite-actions">
+              <button type="button" class="btn btn-light" id="add-suite-btn">Add Suite to Bag</button>
               <a href="products/complete-suite.html" class="btn btn-ghost-light">Explore Suite</a>
             </div>
           </div>
@@ -604,7 +616,7 @@
 
             <div class="palette-chips" aria-label="SOMNÈVE Material Palette">
               <div class="palette-chip">
-                <span class="palette-dot" style="background:#E7DFD2;"></span>
+                <span class="palette-dot" style="background:#EFE9DF;"></span>
                 <div><strong>Champagne Ivory</strong><span>12-0911 TCX · 30mm</span></div>
               </div>
               <div class="palette-chip">
@@ -612,7 +624,7 @@
                 <div><strong>Espresso Taupe</strong><span>19-1012 TCX · 30mm</span></div>
               </div>
               <div class="palette-chip">
-                <span class="palette-dot" style="background:#ECE5DA;"></span>
+                <span class="palette-dot" style="background:#D2C3AE;"></span>
                 <div><strong>Honed Travertine</strong><span>7527 C · Natural Stone</span></div>
               </div>
               <div class="palette-chip">

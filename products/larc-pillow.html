@@ -25,7 +25,7 @@
   <header class="site-header">
     <div class="container nav-inner">
       <div>
-        <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-label="Open menu">Menu</button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-label="Open menu"><span class="mobile-menu-icon" aria-hidden="true"><span></span><span></span></span><span>Menu</span></button>
         <nav aria-label="Primary Navigation">
           <ul class="nav-links">
             <li><a href="../index.html#collection">Collection</a></li>
@@ -73,7 +73,18 @@
       <li><a href="../index.html#concierge" data-mobile-link>AI Ritual Concierge</a></li>
       <li><a href="../index.html#specifications" data-mobile-link>How We Compare</a></li>
     </ul>
-    <p class="eyebrow" style="color:var(--ink-on-dark-muted);">somneve.com</p>
+    <div class="mobile-nav-footer">
+      <div>
+        <span class="eyebrow" style="display:block;color:var(--ink-on-dark-muted);margin-bottom:0.65rem;">Currency</span>
+        <div class="mobile-currency-pills" role="group" aria-label="Select currency">
+          <button type="button" class="mobile-currency-pill active" data-currency-pill="EUR">EUR €</button>
+          <button type="button" class="mobile-currency-pill" data-currency-pill="USD">USD $</button>
+          <button type="button" class="mobile-currency-pill" data-currency-pill="GBP">GBP £</button>
+          <button type="button" class="mobile-currency-pill" data-currency-pill="AED">AED</button>
+        </div>
+      </div>
+      <p class="eyebrow" style="color:var(--ink-on-dark-muted);">somneve.com</p>
+    </div>
   </div>
 
   <main class="container" id="pdp-root" data-product-id="somneve-larc-pillow">
@@ -100,7 +111,7 @@
       </div>
 
       <div class="pdp-purchase-col">
-        <p class="eyebrow">01 · Flagship Architecture · SKU SMV-ARC-30-01</p>
+        <p class="eyebrow">01 · Flagship Architecture · <span class="sku-nowrap">SKU SMV-ARC-30-01</span></p>
         <h1 class="pdp-title">L'Arc Ergonomic Silk Pillow</h1>
 
         <div class="pdp-price-bar">
