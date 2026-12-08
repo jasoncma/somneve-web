@@ -340,6 +340,45 @@ function renderConcierge() {
   });
 }
 
+function cleanGiftNote(raw) {
+  return String(raw || "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, 250);
+}
+
+function readGiftOptions() {
+  const wrap = document.getElementById("gift-wrap");
+  const note = document.getElementById("gift-note");
+  return {
+    giftWrap: Boolean(wrap && wrap.checked),
+    giftNote: cleanGiftNote(note ? note.value : "")
+  };
+}
+
+function saveGiftOptions() {
+  const wrap = document.getElementById("gift-wrap");
+  const note = document.getElementById("gift-note");
+  const count = document.getElementById("gift-note-count");
+  if (note && note.value.length > 250) note.value = note.value.slice(0, 250);
+  if (count && note) count.textContent = `${note.value.length} / 250`;
+  saveStored("somneve_gift_v1", {
+    giftWrap: Boolean(wrap && wrap.checked),
+    giftNote: note ? note.value : ""
+  });
+}
+
+function initGiftOptions() {
+  const wrap = document.getElementById("gift-wrap");
+  const note = document.getElementById("gift-note");
+  if (!wrap || !note) return;
+  const saved = loadStored("somneve_gift_v1", null);
+  if (saved && typeof saved === "object") {
+    wrap.checked = Boolean(saved.giftWrap);
+    note.value = String(saved.giftNote || "").slice(0, 250);
+  }
+  wrap.addEventListener("change", saveGiftOptions);
+  note.addEventListener("input", saveGiftOptions);
+  saveGiftOptions();
+}
+
 /* Persistent Shopping Bag */
 function addToBag(productId, finishOverride, sizeOverride, openAfter = true) {
   const itemData =
@@ -589,7 +628,7 @@ async function handleCheckoutClick() {
 
   try {
     if (typeof window.createShopifyCheckout === "function") {
-      const result = await window.createShopifyCheckout(state.bag, state.currency);
+      const result = await window.createShopifyCheckout(state.bag, state.currency, readGiftOptions());
       if (result.mode === "shopify" && result.checkoutUrl) {
         window.location.href = result.checkoutUrl;
         return;
@@ -806,6 +845,7 @@ document.addEventListener("DOMContentLoaded", () => {
   syncDisplayedPrices();
   renderConcierge();
   renderBag();
+  initGiftOptions();
   initScrollReveals();
   initPDPControls();
 
