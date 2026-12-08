@@ -1,0 +1,19 @@
+name: Verify live storefront
+on:
+  push:
+    branches: [launch-verification]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check public endpoints
+        shell: bash
+        run: |
+          for route in / /products/{larc-pillow,nuage-pillowcase,voile-mask,solis-lamp,complete-suite}.html /.well-known/ucp /catalog.json /llms.txt /llms-full.txt /agents.md /robots.txt /sitemap.xml; do
+            curl -sS -o /dev/null -w "%{http_code} " "https://somneve.com$route"
+            curl -sSL -o /dev/null -w "%{http_code} %{content_type} %{url_effective}\n" "https://somneve.com$route"
+          done
+          curl -sSI https://www.somneve.com/ | head -15
+          curl -sS -H 'Content-Type: application/json' --data '{"email":"hello+launch-83795b@somneve.com","region":"EU","source":"deploy-smoke-test"}' -w ' status=%{http_code}\n' https://somneve.com/api/waitlist
+          curl -sS -H 'Content-Type: application/json' --data '{"query":"{ products(first:20) { nodes { handle variants(first:2) { nodes { id sku availableForSale price { amount currencyCode } } } } } }"}' https://ai0jbz-rs.myshopify.com/api/2026-10/graphql.json
