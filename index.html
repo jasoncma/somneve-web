@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="preload" as="image" href="assets/opt/hero-960.avif" imagesrcset="assets/opt/hero-320.avif 320w, assets/opt/hero-640.avif 640w, assets/opt/hero-960.avif 960w, assets/opt/hero-1344.avif 1344w" imagesizes="100vw" type="image/avif" fetchpriority="high" />
   <title>SOMNÈVE Lisbon | 30-Momme Mulberry Silk, Ergonomic Pillow &amp; 670nm Lamp</title>
   <meta
     name="description"
@@ -29,14 +30,10 @@
   <link rel="alternate" type="text/markdown" href="agents.md" title="Shopping Agent Guide" />
   <link rel="alternate" type="application/json" href="catalog.json" title="Structured Product Catalog" />
   <link rel="alternate" type="application/json" href=".well-known/ucp" title="Universal Commerce Protocol Profile" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
-    rel="stylesheet"
-  />
-  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preload" href="/fonts/cormorant-garamond-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/inter-300.woff2" as="font" type="font/woff2" crossorigin />
+<script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="styles.css" />
 
   <!-- Complete Schema.org JSON-LD (Organization + Brand + All 5 Products + Quantitative Specs + DDP Shipping + Returns + FAQPage) -->
@@ -337,11 +334,11 @@
     <!-- Cinema Hero (a silent ambient loop mounts in #hero-media-slot later) -->
     <section class="hero hero-cinema" aria-label="Campaign Hero">
       <div class="hero-media">
-        <img
-          src="assets/hero.jpg"
-          alt="Sunlit twilight Lisbon bedroom with SOMNÈVE 30-momme mulberry silk bedding, L'Arc ergonomic pillow, espresso silk mask, and 670nm alabaster bedside lamp"
-          class="hero-ambient-still"
-        />
+        <picture class="media-frame">
+          <source type="image/avif" srcset="assets/opt/hero-320.avif 320w, assets/opt/hero-640.avif 640w, assets/opt/hero-960.avif 960w, assets/opt/hero-1344.avif 1344w" sizes="100vw" />
+          <source type="image/webp" srcset="assets/opt/hero-320.webp 320w, assets/opt/hero-640.webp 640w, assets/opt/hero-960.webp 960w, assets/opt/hero-1344.webp 1344w" sizes="100vw" />
+          <img class="hero-ambient-still" src="assets/opt/hero-960.jpg" srcset="assets/opt/hero-320.jpg 320w, assets/opt/hero-640.jpg 640w, assets/opt/hero-960.jpg 960w, assets/opt/hero-1344.jpg 1344w" sizes="100vw" width="1344" height="756" alt="Sunlit twilight Lisbon bedroom with SOMNÈVE 30-momme mulberry silk bedding, L'Arc ergonomic pillow, espresso silk mask, and 670nm alabaster bedside lamp" decoding="sync" fetchpriority="high" />
+        </picture>
         <!-- Empty on purpose: the approved hero loop (video) mounts here in a later PR -->
         <div id="hero-media-slot" class="hero-video-slot" aria-hidden="true"></div>
         <div class="hero-scrim"></div>
@@ -374,7 +371,11 @@
 
         <div class="visual-router-grid reveal">
           <a href="products/larc-pillow.html" class="visual-tile">
-            <img src="assets/lifestyle-sleep.jpg" alt="Woman resting comfortably on her side on a Champagne Ivory SOMNÈVE silk pillow" loading="lazy" />
+            <picture class="media-frame">
+          <source type="image/avif" srcset="assets/opt/lifestyle-sleep-320.avif 320w, assets/opt/lifestyle-sleep-640.avif 640w, assets/opt/lifestyle-sleep-864.avif 864w" sizes="(max-width: 768px) 50vw, 25vw" />
+          <source type="image/webp" srcset="assets/opt/lifestyle-sleep-320.webp 320w, assets/opt/lifestyle-sleep-640.webp 640w, assets/opt/lifestyle-sleep-864.webp 864w" sizes="(max-width: 768px) 50vw, 25vw" />
+          <img src="assets/opt/lifestyle-sleep-864.jpg" srcset="assets/opt/lifestyle-sleep-320.jpg 320w, assets/opt/lifestyle-sleep-640.jpg 640w, assets/opt/lifestyle-sleep-864.jpg 864w" sizes="(max-width: 768px) 50vw, 25vw" width="864" height="1152" alt="Woman resting comfortably on her side on a Champagne Ivory SOMNÈVE silk pillow" decoding="async" loading="lazy" />
+        </picture>
             <div class="visual-tile-overlay">
               <span class="visual-tile-kicker">01 · Side Sleepers</span>
               <strong>L'Arc Silk Pillow</strong>
@@ -382,7 +383,11 @@
           </a>
 
           <a href="products/nuage-pillowcase.html" class="visual-tile">
-            <img src="assets/silk-macro.jpg" alt="Close-up drape of heavy 30-momme Champagne Ivory and Espresso Taupe mulberry silk" loading="lazy" />
+            <picture class="media-frame">
+          <source type="image/avif" srcset="assets/opt/silk-macro-320.avif 320w, assets/opt/silk-macro-640.avif 640w, assets/opt/silk-macro-960.avif 960w, assets/opt/silk-macro-1152.avif 1152w" sizes="(max-width: 768px) 50vw, 25vw" />
+          <source type="image/webp" srcset="assets/opt/silk-macro-320.webp 320w, assets/opt/silk-macro-640.webp 640w, assets/opt/silk-macro-960.webp 960w, assets/opt/silk-macro-1152.webp 1152w" sizes="(max-width: 768px) 50vw, 25vw" />
+          <img src="assets/opt/silk-macro-960.jpg" srcset="assets/opt/silk-macro-320.jpg 320w, assets/opt/silk-macro-640.jpg 640w, assets/opt/silk-macro-960.jpg 960w, assets/opt/silk-macro-1152.jpg 1152w" sizes="(max-width: 768px) 50vw, 25vw" width="1152" height="864" alt="Close-up drape of heavy 30-momme Champagne Ivory and Espresso Taupe mulberry silk" decoding="async" loading="lazy" />
+        </picture>
             <div class="visual-tile-overlay">
               <span class="visual-tile-kicker">02 · Hair &amp; Skincare</span>
               <strong>Nuage 30mm Silk</strong>
@@ -390,7 +395,11 @@
           </a>
 
           <a href="products/voile-mask.html" class="visual-tile">
-            <img src="assets/mask.jpg" alt="Voile 3D Zero-Lash Blackout Silk Mask in Espresso Taupe" loading="lazy" />
+            <picture class="media-frame">
+          <source type="image/avif" srcset="assets/opt/mask-320.avif 320w, assets/opt/mask-640.avif 640w, assets/opt/mask-960.avif 960w, assets/opt/mask-1152.avif 1152w" sizes="(max-width: 768px) 50vw, 25vw" />
+          <source type="image/webp" srcset="assets/opt/mask-320.webp 320w, assets/opt/mask-640.webp 640w, assets/opt/mask-960.webp 960w, assets/opt/mask-1152.webp 1152w" sizes="(max-width: 768px) 50vw, 25vw" />
+          <img src="assets/opt/mask-960.jpg" srcset="assets/opt/mask-320.jpg 320w, assets/opt/mask-640.jpg 640w, assets/opt/mask-960.jpg 960w, assets/opt/mask-1152.jpg 1152w" sizes="(max-width: 768px) 50vw, 25vw" width="1152" height="864" alt="Voile 3D Zero-Lash Blackout Silk Mask in Espresso Taupe" decoding="async" loading="lazy" />
+        </picture>
             <div class="visual-tile-overlay">
               <span class="visual-tile-kicker">03 · Lash Extensions</span>
               <strong>Voile 3D Mask</strong>
@@ -398,7 +407,11 @@
           </a>
 
           <a href="products/solis-lamp.html" class="visual-tile">
-            <img src="assets/amber-glow.jpg" alt="Solis cordless alabaster and travertine lamp emitting warm 670nm amber glow at dusk" loading="lazy" />
+            <picture class="media-frame">
+          <source type="image/avif" srcset="assets/opt/amber-glow-320.avif 320w, assets/opt/amber-glow-640.avif 640w, assets/opt/amber-glow-960.avif 960w, assets/opt/amber-glow-1152.avif 1152w" sizes="(max-width: 768px) 50vw, 25vw" />
+          <source type="image/webp" srcset="assets/opt/amber-glow-320.webp 320w, assets/opt/amber-glow-640.webp 640w, assets/opt/amber-glow-960.webp 960w, assets/opt/amber-glow-1152.webp 1152w" sizes="(max-width: 768px) 50vw, 25vw" />
+          <img src="assets/opt/amber-glow-960.jpg" srcset="assets/opt/amber-glow-320.jpg 320w, assets/opt/amber-glow-640.jpg 640w, assets/opt/amber-glow-960.jpg 960w, assets/opt/amber-glow-1152.jpg 1152w" sizes="(max-width: 768px) 50vw, 25vw" width="1152" height="864" alt="Solis cordless alabaster and travertine lamp emitting warm 670nm amber glow at dusk" decoding="async" loading="lazy" />
+        </picture>
             <div class="visual-tile-overlay">
               <span class="visual-tile-kicker">04 · Evening Light</span>
               <strong>Solis 670nm Lamp</strong>
@@ -423,8 +436,16 @@
           <!-- 01 · L'Arc Ergonomic Silk Pillow -->
           <article class="product-card product-card-portrait reveal" data-product-id="somneve-larc-pillow">
             <a href="products/larc-pillow.html" class="product-image-wrap product-image-portrait">
-              <img class="product-img-primary" src="assets/pillow.jpg" alt="L'Arc Ergonomic Silk Pillow in Champagne Ivory 30-momme silk" />
-              <img class="product-img-secondary" src="assets/lifestyle-sleep.jpg" alt="Resting peacefully on L'Arc Ergonomic Silk Pillow in Lisbon twilight" loading="lazy" />
+              <picture class="media-frame">
+          <source type="image/avif" srcset="assets/opt/pillow-320.avif 320w, assets/opt/pillow-640.avif 640w, assets/opt/pillow-960.avif 960w, assets/opt/pillow-1152.avif 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <source type="image/webp" srcset="assets/opt/pillow-320.webp 320w, assets/opt/pillow-640.webp 640w, assets/opt/pillow-960.webp 960w, assets/opt/pillow-1152.webp 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <img class="product-img-primary" src="assets/opt/pillow-960.jpg" srcset="assets/opt/pillow-320.jpg 320w, assets/opt/pillow-640.jpg 640w, assets/opt/pillow-960.jpg 960w, assets/opt/pillow-1152.jpg 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" width="1152" height="864" alt="L'Arc Ergonomic Silk Pillow in Champagne Ivory 30-momme silk" decoding="async" loading="lazy" />
+        </picture>
+              <picture class="media-frame media-frame-secondary">
+          <source type="image/avif" srcset="assets/opt/lifestyle-sleep-320.avif 320w, assets/opt/lifestyle-sleep-640.avif 640w, assets/opt/lifestyle-sleep-864.avif 864w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <source type="image/webp" srcset="assets/opt/lifestyle-sleep-320.webp 320w, assets/opt/lifestyle-sleep-640.webp 640w, assets/opt/lifestyle-sleep-864.webp 864w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <img class="product-img-secondary" src="assets/opt/lifestyle-sleep-864.jpg" srcset="assets/opt/lifestyle-sleep-320.jpg 320w, assets/opt/lifestyle-sleep-640.jpg 640w, assets/opt/lifestyle-sleep-864.jpg 864w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" width="864" height="1152" alt="Resting peacefully on L'Arc Ergonomic Silk Pillow in Lisbon twilight" decoding="async" loading="lazy" />
+        </picture>
             </a>
             <div class="product-body">
               <div class="product-top-row">
@@ -448,8 +469,16 @@
           <!-- 02 · Nuage 30-Momme Pillowcase -->
           <article class="product-card product-card-portrait reveal" data-product-id="somneve-nuage-pillowcase">
             <a href="products/nuage-pillowcase.html" class="product-image-wrap product-image-portrait">
-              <img class="product-img-primary" src="assets/pillowcase.jpg" alt="Nuage 30-Momme Mulberry Silk Pillowcase in Champagne Ivory and Espresso Taupe" loading="lazy" />
-              <img class="product-img-secondary" src="assets/silk-macro.jpg" alt="Macro drape of 130 GSM Grade-6A mulberry silk" loading="lazy" />
+              <picture class="media-frame">
+          <source type="image/avif" srcset="assets/opt/pillowcase-320.avif 320w, assets/opt/pillowcase-640.avif 640w, assets/opt/pillowcase-960.avif 960w, assets/opt/pillowcase-1152.avif 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <source type="image/webp" srcset="assets/opt/pillowcase-320.webp 320w, assets/opt/pillowcase-640.webp 640w, assets/opt/pillowcase-960.webp 960w, assets/opt/pillowcase-1152.webp 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <img class="product-img-primary" src="assets/opt/pillowcase-960.jpg" srcset="assets/opt/pillowcase-320.jpg 320w, assets/opt/pillowcase-640.jpg 640w, assets/opt/pillowcase-960.jpg 960w, assets/opt/pillowcase-1152.jpg 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" width="1152" height="864" alt="Nuage 30-Momme Mulberry Silk Pillowcase in Champagne Ivory and Espresso Taupe" decoding="async" loading="lazy" />
+        </picture>
+              <picture class="media-frame media-frame-secondary">
+          <source type="image/avif" srcset="assets/opt/silk-macro-320.avif 320w, assets/opt/silk-macro-640.avif 640w, assets/opt/silk-macro-960.avif 960w, assets/opt/silk-macro-1152.avif 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <source type="image/webp" srcset="assets/opt/silk-macro-320.webp 320w, assets/opt/silk-macro-640.webp 640w, assets/opt/silk-macro-960.webp 960w, assets/opt/silk-macro-1152.webp 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <img class="product-img-secondary" src="assets/opt/silk-macro-960.jpg" srcset="assets/opt/silk-macro-320.jpg 320w, assets/opt/silk-macro-640.jpg 640w, assets/opt/silk-macro-960.jpg 960w, assets/opt/silk-macro-1152.jpg 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" width="1152" height="864" alt="Macro drape of 130 GSM Grade-6A mulberry silk" decoding="async" loading="lazy" />
+        </picture>
             </a>
             <div class="product-body">
               <div class="product-top-row">
@@ -474,8 +503,16 @@
           <!-- 03 · Voile 3D Zero-Lash Mask -->
           <article class="product-card product-card-portrait reveal" data-product-id="somneve-voile-mask">
             <a href="products/voile-mask.html" class="product-image-wrap product-image-portrait">
-              <img class="product-img-primary" src="assets/mask.jpg" alt="Voile 3D Zero-Lash Blackout Silk Mask in Espresso Taupe" loading="lazy" />
-              <img class="product-img-secondary" src="brand-kit/packaging-mockup.jpg" alt="Voile 3D Mask presented with matching silk pouch and linen box" loading="lazy" />
+              <picture class="media-frame">
+          <source type="image/avif" srcset="assets/opt/mask-320.avif 320w, assets/opt/mask-640.avif 640w, assets/opt/mask-960.avif 960w, assets/opt/mask-1152.avif 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <source type="image/webp" srcset="assets/opt/mask-320.webp 320w, assets/opt/mask-640.webp 640w, assets/opt/mask-960.webp 960w, assets/opt/mask-1152.webp 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <img class="product-img-primary" src="assets/opt/mask-960.jpg" srcset="assets/opt/mask-320.jpg 320w, assets/opt/mask-640.jpg 640w, assets/opt/mask-960.jpg 960w, assets/opt/mask-1152.jpg 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" width="1152" height="864" alt="Voile 3D Zero-Lash Blackout Silk Mask in Espresso Taupe" decoding="async" loading="lazy" />
+        </picture>
+              <picture class="media-frame media-frame-secondary">
+          <source type="image/avif" srcset="assets/opt/packaging-mockup-320.avif 320w, assets/opt/packaging-mockup-640.avif 640w, assets/opt/packaging-mockup-960.avif 960w, assets/opt/packaging-mockup-1344.avif 1344w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <source type="image/webp" srcset="assets/opt/packaging-mockup-320.webp 320w, assets/opt/packaging-mockup-640.webp 640w, assets/opt/packaging-mockup-960.webp 960w, assets/opt/packaging-mockup-1344.webp 1344w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <img class="product-img-secondary" src="assets/opt/packaging-mockup-960.jpg" srcset="assets/opt/packaging-mockup-320.jpg 320w, assets/opt/packaging-mockup-640.jpg 640w, assets/opt/packaging-mockup-960.jpg 960w, assets/opt/packaging-mockup-1344.jpg 1344w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" width="1344" height="756" alt="Voile 3D Mask presented with matching silk pouch and linen box" decoding="async" loading="lazy" />
+        </picture>
             </a>
             <div class="product-body">
               <div class="product-top-row">
@@ -499,8 +536,16 @@
           <!-- 04 · Solis 670nm Bedside Lamp -->
           <article class="product-card product-card-portrait reveal" data-product-id="somneve-solis-lamp">
             <a href="products/solis-lamp.html" class="product-image-wrap product-image-portrait">
-              <img class="product-img-primary" src="assets/lamp.jpg" alt="Solis 670nm Cordless Travertine and Alabaster Bedside Lamp" loading="lazy" />
-              <img class="product-img-secondary" src="assets/amber-glow.jpg" alt="Solis lamp glowing warm 670nm amber beside a bed at dusk" loading="lazy" />
+              <picture class="media-frame">
+          <source type="image/avif" srcset="assets/opt/lamp-320.avif 320w, assets/opt/lamp-640.avif 640w, assets/opt/lamp-960.avif 960w, assets/opt/lamp-1152.avif 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <source type="image/webp" srcset="assets/opt/lamp-320.webp 320w, assets/opt/lamp-640.webp 640w, assets/opt/lamp-960.webp 960w, assets/opt/lamp-1152.webp 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <img class="product-img-primary" src="assets/opt/lamp-960.jpg" srcset="assets/opt/lamp-320.jpg 320w, assets/opt/lamp-640.jpg 640w, assets/opt/lamp-960.jpg 960w, assets/opt/lamp-1152.jpg 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" width="1152" height="864" alt="Solis 670nm Cordless Travertine and Alabaster Bedside Lamp" decoding="async" loading="lazy" />
+        </picture>
+              <picture class="media-frame media-frame-secondary">
+          <source type="image/avif" srcset="assets/opt/amber-glow-320.avif 320w, assets/opt/amber-glow-640.avif 640w, assets/opt/amber-glow-960.avif 960w, assets/opt/amber-glow-1152.avif 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <source type="image/webp" srcset="assets/opt/amber-glow-320.webp 320w, assets/opt/amber-glow-640.webp 640w, assets/opt/amber-glow-960.webp 960w, assets/opt/amber-glow-1152.webp 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <img class="product-img-secondary" src="assets/opt/amber-glow-960.jpg" srcset="assets/opt/amber-glow-320.jpg 320w, assets/opt/amber-glow-640.jpg 640w, assets/opt/amber-glow-960.jpg 960w, assets/opt/amber-glow-1152.jpg 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" width="1152" height="864" alt="Solis lamp glowing warm 670nm amber beside a bed at dusk" decoding="async" loading="lazy" />
+        </picture>
             </a>
             <div class="product-body">
               <div class="product-top-row">
@@ -536,7 +581,11 @@
         <div class="proof-triptych reveal">
           <figure class="proof-card">
             <div class="proof-media">
-              <img src="assets/silk-macro.jpg" alt="Heavy 30-momme Grade-6A mulberry silk folds over travertine stone" loading="lazy" />
+              <picture class="media-frame">
+          <source type="image/avif" srcset="assets/opt/silk-macro-320.avif 320w, assets/opt/silk-macro-640.avif 640w, assets/opt/silk-macro-960.avif 960w, assets/opt/silk-macro-1152.avif 1152w" sizes="(max-width: 768px) 92vw, 32vw" />
+          <source type="image/webp" srcset="assets/opt/silk-macro-320.webp 320w, assets/opt/silk-macro-640.webp 640w, assets/opt/silk-macro-960.webp 960w, assets/opt/silk-macro-1152.webp 1152w" sizes="(max-width: 768px) 92vw, 32vw" />
+          <img src="assets/opt/silk-macro-960.jpg" srcset="assets/opt/silk-macro-320.jpg 320w, assets/opt/silk-macro-640.jpg 640w, assets/opt/silk-macro-960.jpg 960w, assets/opt/silk-macro-1152.jpg 1152w" sizes="(max-width: 768px) 92vw, 32vw" width="1152" height="864" alt="Heavy 30-momme Grade-6A mulberry silk folds over travertine stone" decoding="async" loading="lazy" />
+        </picture>
             </div>
             <figcaption class="proof-caption">
               <span class="eyebrow">30 Momme · 130 GSM</span>
@@ -547,7 +596,11 @@
 
           <figure class="proof-card">
             <div class="proof-media">
-              <img src="assets/lifestyle-sleep.jpg" alt="Side sleeper resting softly on contoured Champagne Ivory silk pillow" loading="lazy" />
+              <picture class="media-frame">
+          <source type="image/avif" srcset="assets/opt/lifestyle-sleep-320.avif 320w, assets/opt/lifestyle-sleep-640.avif 640w, assets/opt/lifestyle-sleep-864.avif 864w" sizes="(max-width: 768px) 92vw, 32vw" />
+          <source type="image/webp" srcset="assets/opt/lifestyle-sleep-320.webp 320w, assets/opt/lifestyle-sleep-640.webp 640w, assets/opt/lifestyle-sleep-864.webp 864w" sizes="(max-width: 768px) 92vw, 32vw" />
+          <img src="assets/opt/lifestyle-sleep-864.jpg" srcset="assets/opt/lifestyle-sleep-320.jpg 320w, assets/opt/lifestyle-sleep-640.jpg 640w, assets/opt/lifestyle-sleep-864.jpg 864w" sizes="(max-width: 768px) 92vw, 32vw" width="864" height="1152" alt="Side sleeper resting softly on contoured Champagne Ivory silk pillow" decoding="async" loading="lazy" />
+        </picture>
             </div>
             <figcaption class="proof-caption">
               <span class="eyebrow">CertiPUR-EU · 50 kg/m³</span>
@@ -558,7 +611,11 @@
 
           <figure class="proof-card">
             <div class="proof-media">
-              <img src="assets/amber-glow.jpg" alt="Cordless alabaster and travertine bedside lamp glowing warm 670nm amber at twilight" loading="lazy" />
+              <picture class="media-frame">
+          <source type="image/avif" srcset="assets/opt/amber-glow-320.avif 320w, assets/opt/amber-glow-640.avif 640w, assets/opt/amber-glow-960.avif 960w, assets/opt/amber-glow-1152.avif 1152w" sizes="(max-width: 768px) 92vw, 32vw" />
+          <source type="image/webp" srcset="assets/opt/amber-glow-320.webp 320w, assets/opt/amber-glow-640.webp 640w, assets/opt/amber-glow-960.webp 960w, assets/opt/amber-glow-1152.webp 1152w" sizes="(max-width: 768px) 92vw, 32vw" />
+          <img src="assets/opt/amber-glow-960.jpg" srcset="assets/opt/amber-glow-320.jpg 320w, assets/opt/amber-glow-640.jpg 640w, assets/opt/amber-glow-960.jpg 960w, assets/opt/amber-glow-1152.jpg 1152w" sizes="(max-width: 768px) 92vw, 32vw" width="1152" height="864" alt="Cordless alabaster and travertine bedside lamp glowing warm 670nm amber at twilight" decoding="async" loading="lazy" />
+        </picture>
             </div>
             <figcaption class="proof-caption">
               <span class="eyebrow">670 nm · 0% Blue Light</span>
@@ -642,7 +699,11 @@
       <div class="container">
         <article class="suite-feature suite-feature-clean reveal" aria-label="The Complete Night Ritual Suite">
           <a href="products/complete-suite.html" class="suite-media">
-            <img src="brand-kit/packaging-mockup.jpg" alt="SOMNÈVE blind-debossed natural linen gift trunk with silk pouch, woven label, and care card" loading="lazy" />
+            <picture class="media-frame">
+          <source type="image/avif" srcset="assets/opt/packaging-mockup-320.avif 320w, assets/opt/packaging-mockup-640.avif 640w, assets/opt/packaging-mockup-960.avif 960w, assets/opt/packaging-mockup-1344.avif 1344w" sizes="(max-width: 900px) 92vw, 50vw" />
+          <source type="image/webp" srcset="assets/opt/packaging-mockup-320.webp 320w, assets/opt/packaging-mockup-640.webp 640w, assets/opt/packaging-mockup-960.webp 960w, assets/opt/packaging-mockup-1344.webp 1344w" sizes="(max-width: 900px) 92vw, 50vw" />
+          <img src="assets/opt/packaging-mockup-960.jpg" srcset="assets/opt/packaging-mockup-320.jpg 320w, assets/opt/packaging-mockup-640.jpg 640w, assets/opt/packaging-mockup-960.jpg 960w, assets/opt/packaging-mockup-1344.jpg 1344w" sizes="(max-width: 900px) 92vw, 50vw" width="1344" height="756" alt="SOMNÈVE blind-debossed natural linen gift trunk with silk pouch, woven label, and care card" decoding="async" loading="lazy" />
+        </picture>
           </a>
           <div class="suite-content">
             <p class="eyebrow">Complete Edition I · Natural Linen Trunk</p>

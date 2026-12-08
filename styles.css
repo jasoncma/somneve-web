@@ -4,6 +4,85 @@
    Motion: easeOutExpo cubic-bezier(0.16, 1, 0.3, 1) · 900 to 1200ms reveals
    ========================================================================== */
 
+/* Self-hosted latin subsets. Variable files cover the weights in use.
+   Fallbacks match x-width and vertical metrics so a late swap does not move the hero. */
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/cormorant-garamond-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/cormorant-garamond-400-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-300.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Cormorant Fallback";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: local("Liberation Serif"), local("Times New Roman"), local("Times");
+  size-adjust: 98.39%;
+  ascent-override: 93.91%;
+  descent-override: 29.17%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Cormorant Fallback";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Liberation Serif"), local("Times New Roman"), local("Times");
+  size-adjust: 83.19%;
+  ascent-override: 111.07%;
+  descent-override: 34.50%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: local("Liberation Sans"), local("Arial");
+  size-adjust: 105.31%;
+  ascent-override: 91.99%;
+  descent-override: 22.91%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "JetBrains Fallback";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: local("Liberation Mono"), local("Courier New");
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
 :root {
   --bg-alabaster: #f6f2eb;
   --bg-travertine: #ece5da;
@@ -25,9 +104,9 @@
   --border-hairline: rgba(28, 25, 23, 0.12);
   --border-dark-hairline: rgba(244, 239, 230, 0.16);
 
-  --font-serif: "Cormorant Garamond", "Didot", Georgia, "Times New Roman", serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Cormorant Garamond", "Cormorant Fallback", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Inter Fallback", "Liberation Sans", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Fallback", "Liberation Mono", ui-monospace, monospace;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-quint: cubic-bezier(0.22, 1, 0.36, 1);
@@ -76,6 +155,18 @@ img {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+picture.media-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.product-image-portrait picture.media-frame-secondary,
+.product-image-wrap picture.media-frame-secondary {
+  position: absolute;
+  inset: 0;
 }
 
 a {
@@ -543,7 +634,7 @@ input {
   line-height: 1.02;
   letter-spacing: -0.015em;
   margin-bottom: 1.5rem;
-  max-width: 14ch;
+  max-width: 6.68em;
 }
 
 .hero-title em {
@@ -858,6 +949,16 @@ input {
 .suite-media {
   position: relative;
   min-height: 380px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.suite-media picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .suite-media img {
@@ -2961,6 +3062,7 @@ body.no-scroll {
   inset: 0;
   width: 100%;
   height: 100%;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: center 46%;
 }
@@ -3364,5 +3466,9 @@ body.no-scroll {
 .hero-video-slot {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
   pointer-events: none;
 }
