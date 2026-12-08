@@ -5,7 +5,7 @@
   "products": {
     "somneve-larc-pillow": {
       "sku": "SMV-ARC-30-01",
-      "name": "L'Arc Ergonomic Silk Pillow",
+      "name": "L'Arc Anti-Wrinkle Ergonomic Pillow",
       "eur": 255,
       "usd": 375,
       "cad": 495,
@@ -29,7 +29,7 @@
     },
     "somneve-solis-lamp": {
       "sku": "SMV-SOL-670-04",
-      "name": "Solis 670nm Amber Bedside Lamp",
+      "name": "Solis 670nm Circadian Bedside Lamp",
       "eur": 195,
       "ships_to": "EMEA only",
       "comment": "estimate, final after supply gates 8 Jan 2027"
