@@ -28,3 +28,9 @@
 
 /brand-kit/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Draft cards may be replaced at the same filename (short cache, not for indexing).
+/downloads/*
+  Content-Type: application/pdf
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=300
