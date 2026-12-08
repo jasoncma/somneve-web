@@ -1,0 +1,16 @@
+node_modules/
+.env*
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+.cache/
+.vite/
+.turbo/
+.parcel-cache/
+.astro/
+coverage/
+*.tsbuildinfo
+.DS_Store
