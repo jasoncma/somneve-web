@@ -543,13 +543,13 @@ function openReservationModal() {
     e.preventDefault();
     const email = document.getElementById("res-email").value.trim();
     const region = document.getElementById("res-region").value;
-    await submitLead({
+    const result = await submitLead({
       email,
       region,
       source: "founding-bag-reservation",
       items: state.bag.map((i) => `${i.qty}x ${i.name} (${i.finish})`)
     });
-    closeOverlays();
+    if (result.ok) closeOverlays();
   });
 
   document.getElementById("overlay").classList.add("open");
@@ -559,6 +559,7 @@ function openReservationModal() {
 
 async function submitLead(payload) {
   const endpoint = window.SOMNEVE_SHOPIFY_CONFIG?.waitlistEndpoint || "/api/waitlist";
+  const fallback = "We could not save your place just now. Please try again in a moment.";
   try {
     const res = await fetch(endpoint, {
       method: "POST",
@@ -567,13 +568,19 @@ async function submitLead(payload) {
     });
     if (res.ok) {
       showToast("You are on the list. Your Edition I early access is confirmed.");
-      return true;
+      return { ok: true };
     }
+    let message = fallback;
+    try {
+      const data = await res.json();
+      if (data && typeof data.error === "string" && data.error.trim()) message = data.error.trim();
+    } catch {}
+    showToast(message);
+    return { ok: false, error: message };
   } catch {
-    // Graceful confirmation in local/static preview before Cloudflare Functions deploy
+    showToast(fallback);
+    return { ok: false, error: fallback };
   }
-  showToast("Thank you. Your Edition I reservation is saved.");
-  return true;
 }
 
 async function handleCheckoutClick() {
@@ -854,12 +861,22 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       const emailInput = document.getElementById("waitlist-email");
       const regionSelect = document.getElementById("waitlist-region");
-      const ok = await submitLead({
+      const errorEl = document.getElementById("waitlist-error");
+      const result = await submitLead({
         email: emailInput.value.trim(),
         region: regionSelect.value,
         source: "founding-edition-waitlist"
       });
-      if (ok) emailInput.value = "";
+      if (result.ok) {
+        emailInput.value = "";
+        if (errorEl) {
+          errorEl.hidden = true;
+          errorEl.textContent = "";
+        }
+      } else if (errorEl) {
+        errorEl.hidden = false;
+        errorEl.textContent = result.error;
+      }
     });
   }
 
