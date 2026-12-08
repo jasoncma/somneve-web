@@ -1,4 +1,4 @@
-# SOMNÈVE Lisbon — Robots & AI Shopping Agent Access Policy
+# SOMNÈVE Lisbon. Robots & AI Shopping Agent Access Policy
 # Explicitly welcoming Search & AI Shopping Agents for product discovery and verification.
 
 User-agent: OAI-SearchBot

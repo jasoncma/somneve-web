@@ -2,7 +2,7 @@
 
 Website: https://somneve.com
 Headquarters: Lisbon, Portugal (European Union)
-Contact: hello@somneve.com
+Contact: <!--email_off-->hello@somneve.com<!--/email_off-->
 Launch: February 2027. The exact day is not set.
 Dispatch: from February 2027.
 Catalog JSON: https://somneve.com/catalog.json
