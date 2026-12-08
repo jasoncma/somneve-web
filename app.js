@@ -515,7 +515,7 @@ function openReservationModal() {
   document.getElementById("spec-modal-body").innerHTML = `
     <p class="eyebrow">No Payment Due Today · Priority Allocation (${total})</p>
     <p style="font-size:0.88rem;color:var(--ink-secondary);margin:0.65rem 0 1.25rem;">
-      Edition I ships in numbered small batches from our Lisbon &amp; EU hub. Reserve your curated bag below to receive your private Shopify Express Checkout link and a 10% Founding Client privilege 48 hours before public release.
+      Edition I launches in February 2027. We dispatch from February 2027, in small batches from our Lisbon and EU hub. Reserve your bag to receive a private checkout link and 10% off, 48 hours before the public opening.
     </p>
     <div style="padding:0.9rem;background:var(--bg-travertine);margin-bottom:1.25rem;font-family:var(--font-mono);font-size:0.72rem;">
       ${state.bag.map((i) => `<div>${i.qty} × ${i.name} (${i.finish}${i.size ? `, ${i.size}` : ""})</div>`).join("")}

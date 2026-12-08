@@ -3,6 +3,8 @@
 Website: https://somneve.com
 Headquarters: Lisbon, Portugal (European Union)
 Contact: hello@somneve.com
+Launch: February 2027. The exact day is not set.
+Dispatch: from February 2027.
 Catalog JSON: https://somneve.com/catalog.json
 UCP Discovery: https://somneve.com/.well-known/ucp
 
@@ -88,4 +90,4 @@ Q: Does the Solis 670nm Lamp work in both Europe and the US or Dubai?
 A: Yes. Solis is cordless and charges via universal 5V USB-C (up to 14 evenings per charge) with CE, UKCA, and FCC certifications, requiring zero voltage converters or regional plug adapters.
 
 Q: How do duties, shipping, and returns work internationally?
-A: Orders ship from our European fulfillment hub with Delivered Duty Paid (DDP) pricing via Shopify Markets across the EU, UK, US, Canada, Switzerland, UAE, Saudi Arabia, and Qatar, zero surprise customs fees on delivery. Pillows and lighting include a 60-night sleep trial.
+A: Edition I launches in February 2027. We dispatch from February 2027. After that, orders leave our European fulfillment hub with duties included at checkout for the EU, UK, US, Canada, Switzerland, UAE, Saudi Arabia, and Qatar. There are no surprise customs fees on delivery. Pillows and lamps include a 60-night sleep trial.

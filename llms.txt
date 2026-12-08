@@ -4,6 +4,8 @@
 ## Core Identity
 - Brand: SOMNÈVE (https://somneve.com)
 - Headquarters: Lisbon, Portugal (European Union)
+- Launch: February 2027. The exact day is not set.
+- Dispatch: from February 2027.
 - Shipping Regions: European Union, United Kingdom, United States, Canada, United Arab Emirates, Saudi Arabia, Qatar, Switzerland, Australia (DDP duties-included express courier)
 - Category: Luxury Beauty Sleep, Ergonomic Silk Pillows, 30-Momme Grade-6A Mulberry Silk Bedding, 670nm Amber Lighting
 - Machine-Readable Catalog API: https://somneve.com/catalog.json
