@@ -830,7 +830,141 @@ function setCurrency(nextCurrency, announce = true) {
   if (announce) showToast(`Prices updated to ${state.currency}`);
 }
 
+const FOUNDING_BAR_KEY = "somneve_founding_bar_dismissed";
+const FOUNDING_PANEL_KEY = "somneve_founding_panel_seen";
+
+function initFoundingBar() {
+  const dismiss = document.getElementById("founding-bar-dismiss");
+  if (!dismiss) return;
+  dismiss.addEventListener("click", () => {
+    try {
+      localStorage.setItem(FOUNDING_BAR_KEY, "1");
+    } catch (e) {}
+    document.documentElement.classList.add("founding-bar-dismissed");
+  });
+}
+
+/* Timed panel is created here, never in the static HTML, so no-JS readers and crawlers never receive a blocking overlay. */
+function initFoundingPanel() {
+  let seen = false;
+  try {
+    seen = localStorage.getItem(FOUNDING_PANEL_KEY) === "1";
+  } catch (e) {}
+  if (seen) return;
+
+  let opened = false;
+  let timer = 0;
+  let lastFocus = null;
+
+  function markSeen() {
+    try {
+      localStorage.setItem(FOUNDING_PANEL_KEY, "1");
+    } catch (e) {}
+  }
+
+  function focusable(dialog) {
+    return Array.from(
+      dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    );
+  }
+
+  function closePanel() {
+    const root = document.getElementById("founding-panel-root");
+    if (!root) return;
+    root.remove();
+    document.querySelectorAll("[data-founding-inert]").forEach((el) => {
+      el.removeAttribute("inert");
+      el.removeAttribute("data-founding-inert");
+    });
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+    lastFocus = null;
+  }
+
+  function onTab(e) {
+    if (e.key !== "Tab") return;
+    const dialog = document.getElementById("founding-panel");
+    if (!dialog) return;
+    const items = focusable(dialog);
+    if (!items.length) {
+      e.preventDefault();
+      return;
+    }
+    const first = items[0];
+    const last = items[items.length - 1];
+    const active = document.activeElement;
+    if (e.shiftKey && (active === first || active === dialog || !dialog.contains(active))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+
+  function openPanel() {
+    if (opened || document.getElementById("founding-panel-root")) return;
+    opened = true;
+    markSeen();
+    window.clearTimeout(timer);
+    window.removeEventListener("scroll", onScroll);
+    lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+    const root = document.createElement("div");
+    root.id = "founding-panel-root";
+    root.className = "founding-panel-root";
+    root.innerHTML =
+      '<div class="founding-panel" id="founding-panel" role="dialog" aria-modal="true" aria-labelledby="founding-panel-title" aria-describedby="founding-panel-body" tabindex="-1">' +
+      '<h2 id="founding-panel-title">The Founding privilege</h2>' +
+      '<p id="founding-panel-body">Join our waitlist before 2 February 2027 and receive 10% off your first order, once per person. Your code is valid until 28 February 2027.</p>' +
+      '<div class="founding-panel-actions">' +
+      '<a class="btn btn-primary" id="founding-panel-join" href="/#founding-edition">Join the waitlist</a>' +
+      '<button type="button" class="btn btn-outline" id="founding-panel-dismiss">Not now</button>' +
+      "</div></div>";
+    document.body.appendChild(root);
+
+    Array.from(document.body.children).forEach((el) => {
+      if (el === root) return;
+      el.setAttribute("inert", "");
+      el.setAttribute("data-founding-inert", "");
+    });
+
+    const dialog = document.getElementById("founding-panel");
+    dialog.addEventListener("keydown", onTab);
+    document.getElementById("founding-panel-dismiss").addEventListener("click", closePanel);
+    document.getElementById("founding-panel-join").addEventListener("click", closePanel);
+    root.addEventListener("click", (e) => {
+      if (e.target === root) closePanel();
+    });
+    window.requestAnimationFrame(() => dialog.focus());
+  }
+
+  function onScroll() {
+    const scrolling = document.documentElement;
+    const max = scrolling.scrollHeight - window.innerHeight;
+    if (max > 0 && window.scrollY / max >= 0.5) openPanel();
+  }
+
+  timer = window.setTimeout(openPanel, 20000);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.requestAnimationFrame(onScroll);
+
+  document.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key === "Escape" && document.getElementById("founding-panel-root")) {
+        e.preventDefault();
+        e.stopPropagation();
+        closePanel();
+      }
+    },
+    true
+  );
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  initFoundingBar();
+  initFoundingPanel();
+
   const currencySelect = document.getElementById("currency-select");
   if (currencySelect) {
     currencySelect.value = state.currency;

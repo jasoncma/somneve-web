@@ -2938,3 +2938,184 @@ body.no-scroll {
   }
 }
 
+/* Founding privilege: static top bar, homepage line, timed panel (panel is position fixed, so it does not shift layout) */
+.founding-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.15rem;
+  padding: 0.72rem 1rem;
+  background-color: #efe6d6;
+  color: var(--ink-primary);
+  text-align: center;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.founding-bar-link {
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: var(--ink-primary);
+  text-decoration: none;
+  max-width: 46rem;
+}
+
+.founding-bar-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.founding-bar-dismiss {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.4rem 0.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.founding-bar-dismiss:hover {
+  color: var(--ink-primary);
+}
+
+html.founding-bar-dismissed .founding-bar {
+  display: none;
+}
+
+.hero-founding {
+  max-width: 42ch;
+  margin: 0 0 1.15rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--accent-champagne-soft);
+}
+
+.founding-panel-root {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(28, 25, 23, 0.42);
+  overscroll-behavior: contain;
+}
+
+.founding-panel {
+  width: min(32rem, 100%);
+  margin: 0;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  padding: 2rem 1.6rem 1.5rem;
+  border: 1px solid var(--border-hairline);
+}
+
+.founding-panel h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  line-height: 1.08;
+  margin-bottom: 0.85rem;
+}
+
+.founding-panel p {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.founding-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.founding-bar-link:focus-visible,
+.founding-bar-dismiss:focus-visible,
+.founding-panel a:focus-visible,
+.founding-panel button:focus-visible,
+.founding-panel:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 3px;
+}
+
+.valentines-hero {
+  min-height: 78vh;
+}
+
+.valentines-hero .hero-title {
+  max-width: 14ch;
+}
+
+.valentines-block {
+  max-width: 68ch;
+}
+
+.valentines-block h2,
+.valentines-split h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  line-height: 1.08;
+  margin: 0.35rem 0 1rem;
+}
+
+.valentines-block p,
+.valentines-split p {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.valentines-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.valentines-figure {
+  margin: 0;
+}
+
+.valentines-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.valentines-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 800px) {
+  .valentines-hero {
+    min-height: 70vh;
+  }
+
+  .valentines-split {
+    grid-template-columns: 1fr;
+  }
+
+  .founding-panel-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .founding-panel-root,
+  .founding-panel {
+    animation: none;
+    transition: none;
+  }
+}
+

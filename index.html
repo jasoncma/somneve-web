@@ -255,9 +255,21 @@
     ]
   }
   </script>
+  <script>
+    try {
+      if (localStorage.getItem("somneve_founding_bar_dismissed") === "1") {
+        document.documentElement.classList.add("founding-bar-dismissed");
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <!-- Global Duties-Included Announcement -->
+  <div class="founding-bar" id="founding-bar">
+    <a class="founding-bar-link" href="/#founding-edition">Join before 2 February and receive 10% off your first order.</a>
+    <button type="button" class="founding-bar-dismiss" id="founding-bar-dismiss">Not now</button>
+  </div>
+
   <div class="announcement-bar">
     Launching February 2027 <span>·</span> Dispatch from February 2027 <span>·</span> 60-Night Sleep Trial
   </div>
@@ -339,6 +351,8 @@
       <div class="hero-media">
         <img
           src="assets/hero.jpg"
+          width="1344"
+          height="756"
           alt="Sunlit twilight Lisbon bedroom with SOMNÈVE 30-momme mulberry silk pillowcases, L'Arc ergonomic silk pillow, espresso silk sleep mask, and 670nm alabaster bedside lamp"
         />
         <div class="hero-scrim"></div>
@@ -348,6 +362,7 @@
         <div class="hero-grid">
           <div>
             <p class="hero-kicker">Launching February 2027</p>
+            <p class="hero-founding">Join our waitlist before 2 February, and your first piece comes with the 10% Founding privilege.</p>
             <h1 class="hero-title">Eight Hours of <em>Quiet</em> Care.</h1>
             <p class="hero-lead">
               Made in Lisbon for calmer nights and softer mornings. Heavy 30-momme mulberry silk, a contoured side-sleeper pillow, and warm cordless amber light with zero blue glow.
@@ -909,8 +924,8 @@
               <span class="brand-city">Lisbon</span>
             </span>
           </div>
-          <p style="font-size:0.84rem;color:var(--ink-secondary);max-width:34ch;">
-            Better sleep, thoughtfully made in Lisbon. 30-momme mulberry silk, ergonomic pillows, and warm 670nm bedside light.
+          <p style="font-size:0.84rem;color:var(--ink-secondary);max-width:40ch;">
+            Silk, light and calm for the night. Designed in Lisbon.
           </p>
         </div>
 
@@ -930,6 +945,7 @@
           <ul>
             <li><a href="#concierge">Find Your Routine</a></li>
             <li><a href="#founding-edition">Early Access List</a></li>
+            <li><a href="/valentines">Valentine's, reserved</a></li>
             <li><a href="#faq">60-Night Sleep Trial</a></li>
             <li><a href="mailto:hello@somneve.com">hello@somneve.com</a></li>
           </ul>

@@ -20,7 +20,7 @@ for p in cat["products"]:
         fail("catalog image not absolute: %s" % p["sku"])
 
 # 3. JSON-LD parses everywhere; homepage has all 5 products with canonical offer URLs
-pages = ["index.html", "404.html"] + sorted(glob.glob("products/*.html"))
+pages = ["index.html", "404.html", "valentines.html"] + sorted(glob.glob("products/*.html"))
 by_sku = {p["sku"]: p for p in cat["products"]}
 home = {}
 for page in pages:
@@ -37,9 +37,9 @@ for sku, p in by_sku.items():
     if float(n["offers"]["price"]) != float(p["price_eur"]): fail("index.html JSON-LD price mismatch %s" % sku)
     if n["offers"]["url"] != p["url"]: fail("index.html JSON-LD offer url mismatch %s" % sku)
 
-# 4. sitemap lists every product page and the UCP file
+# 4. sitemap lists every product page, the Valentine's page, and the UCP file
 sm = read("sitemap.xml")
-for loc in [p["url"] for p in cat["products"]] + ["https://somneve.com/.well-known/ucp", "https://somneve.com/catalog.json"]:
+for loc in [p["url"] for p in cat["products"]] + ["https://somneve.com/.well-known/ucp", "https://somneve.com/catalog.json", "https://somneve.com/valentines"]:
     if "<loc>%s</loc>" % loc not in sm: fail("sitemap.xml missing %s" % loc)
 
 # 5. non-EUR prices in llms files match catalog rates (JS Math.round)
@@ -60,7 +60,10 @@ for page in pages:
         path = re.split(r"[#?]", ref)[0]
         target = path.lstrip("/") if path.startswith("/") else os.path.normpath(os.path.join(os.path.dirname(page), path))
         if target in ("", "."): target = "index.html"
-        if not os.path.exists(target): fail("%s: broken local ref %s" % (page, ref))
+        if not os.path.exists(target):
+            if os.path.exists(target + ".html"):
+                continue
+            fail("%s: broken local ref %s" % (page, ref))
 
 # 7. no Admin/private Shopify tokens anywhere in the working tree
 for root, dirs, files in os.walk("."):
@@ -70,6 +73,38 @@ for root, dirs, files in os.walk("."):
         try: txt = read(p)
         except Exception: continue
         if re.search(r"shp(at|ss|ca|pa)_[A-Za-z0-9]{8,}", txt): fail("Shopify private token pattern in %s" % p)
+
+# 8. Founding bar, Valentine's page, and approved copy
+bar = "Join before 2 February and receive 10% off your first order."
+hero = "Join our waitlist before 2 February, and your first piece comes with the 10% Founding privilege."
+footer = "Silk, light and calm for the night. Designed in Lisbon."
+if hero not in read("index.html"): fail("index.html missing founding hero line")
+if footer not in read("index.html"): fail("index.html missing footer line")
+if "The Founding privilege" in read("index.html"): fail("founding panel must not be static HTML on the homepage")
+for page in pages:
+    html = read(page)
+    if bar not in html or 'id="founding-bar"' not in html: fail("%s missing founding bar" % page)
+    if 'href="/valentines"' not in html: fail("%s missing footer link to /valentines" % page)
+valentines = read("valentines.html")
+for needle in [
+    "Valentine's Day, reserved | SOMNÈVE",
+    "Reserve a SOMNÈVE piece for Valentine's Day. Nothing to pay today, and a printable card to give on the day. Reserve by 10 February.",
+    "A gift for the quiet hours",
+    "https://somneve.com/valentines",
+    "https://somneve.com/downloads/valentines-reserved-card.pdf",
+    "We deliver across Europe, the Middle East and Africa, the United States and Canada. The Solis lamp ships within Europe, the Middle East and Africa for now.",
+    "<!-- CONFIRM: shipping notice exists -->",
+    "<!-- CONFIRM: checkout applies the code to reservations -->",
+    'width="1344"',
+    'height="756"',
+]:
+    if needle not in valentines: fail("valentines.html missing: %s" % needle[:80])
+visible = re.sub(r"<!--.*?-->", "", valentines, flags=re.S)
+if "CONFIRM" in visible or "[CONFIRM" in valentines: fail("CONFIRM marker is visible on /valentines")
+if "\u2014" in valentines or "\u2013" in valentines: fail("valentines.html contains an em or en dash")
+if "The Founding privilege" in valentines: fail("founding panel must not be static HTML on /valentines")
+for f in ["llms.txt", "llms-full.txt", "agents.md"]:
+    if "https://somneve.com/valentines" not in read(f): fail("%s missing /valentines" % f)
 
 print("OK: all static checks passed" if not fails else "%d check(s) failed" % len(fails))
 sys.exit(1 if fails else 0)

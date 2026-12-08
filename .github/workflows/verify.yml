@@ -71,10 +71,12 @@ jobs:
             code=$(curl -sS -o /dev/null -w "%{http_code}" "https://somneve.com$1")
             if [ "$code" = "$2" ]; then echo "ok   $1 -> $code"; else echo "::error::$1 expected $2 got $code"; fail=1; fi
           }
-          for r in / /.well-known/ucp /catalog.json /llms.txt /llms-full.txt /agents.md /robots.txt /sitemap.xml \
+          for r in / /valentines /.well-known/ucp /catalog.json /llms.txt /llms-full.txt /agents.md /robots.txt /sitemap.xml \
                    /products/larc-pillow.html /products/nuage-pillowcase.html /products/voile-mask.html /products/solis-lamp.html /products/complete-suite.html; do
             check "$r" 200
           done
+          code=$(curl -sS -o /dev/null -w "%{http_code} %{redirect_url}" https://somneve.com/valentines/)
+          if [ "$code" = "301 https://somneve.com/valentines" ]; then echo "ok   /valentines/ -> $code"; else echo "::error::/valentines/ expected '301 https://somneve.com/valentines' got '$code'"; fail=1; fi
           check /does-not-exist 404
           code=$(curl -sS -o /dev/null -w "%{http_code} %{redirect_url}" http://somneve.com/)
           if [ "$code" = "301 https://somneve.com/" ]; then echo "ok   http:// -> $code"; else echo "::error::http://somneve.com/ expected '301 https://somneve.com/' got '$code'"; fail=1; fi
