@@ -5,7 +5,7 @@ Headquarters: Lisbon, Portugal (European Union)
 Contact: hello@somneve.com
 Launch: Waitlist early access 1 February 2027. Public launch 2 February 2027.
 Dispatch: from 1 February 2027.
-Shipping: Duties and taxes are included. We ship to EMEA (Europe, the Middle East and Africa), the United States, and Canada. EMEA express shipping is included. Shipping to the United States and Canada is calculated at checkout. The Solis lamp and the Complete Suite ship within EMEA only for now.
+Shipping: Duties and taxes are included. We ship to EMEA (Europe, the Middle East and Africa), the United States, and Canada. EMEA express shipping is included. Shipping USD 59 to the United States, CAD 79 to Canada. Free on orders from USD 500 or CAD 650. Duties and taxes included. The Solis lamp and the Complete Suite ship within EMEA only for now.
 Catalog JSON: https://somneve.com/catalog.json
 UCP Discovery: https://somneve.com/.well-known/ucp
 
@@ -23,7 +23,7 @@ SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built aroun
 ## Detailed SKU Specifications & Multi-Currency Pricing
 
 ### 1. L'Arc Ergonomic Silk Pillow (`SMV-ARC-30-01`)
-- Price: €255 EUR / $275 USD / £219 GBP / AED 1,010
+- Price: €255 EUR / $375 USD / £219 GBP / AED 1,010
 - Foam Core: 50 kg/m³ CertiPUR-EU certified open-cell slow-rebound viscoelastic memory foam
 - Ergonomic Geometry: Bilateral side-sleeper facial suspension cradles + contoured cervical neck support + 1.5 cm removable height-adjustment layer
 - Dimensions: 56 × 38 × 11.5 cm (10.0 cm with insert removed)
@@ -33,7 +33,7 @@ SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built aroun
 - Trial: 60-night sleep trial
 
 ### 2. Nuage 30-Momme Mulberry Silk Pillowcase (`SMV-NUA-30-02`)
-- Price: €120 EUR / $130 USD / £103 GBP / AED 475
+- Price: €120 EUR / $175 USD / £103 GBP / AED 475
 - Fiber: 100% Grade-6A long-strand Bombyx mori mulberry silk
 - Weight: 30 Momme (130 GSM), 36% heavier fiber density than standard 22-momme (~95 GSM) silk
 - Sizes: EU Standard (50 × 70 cm), US Queen (51 × 76 cm), King (51 × 91 cm)
@@ -43,7 +43,7 @@ SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built aroun
 - Included: Fine-mesh protective wash pouch & embossed cotton care card
 
 ### 3. Voile 3D Zero-Lash Blackout Mask (`SMV-VOI-30-03`)
-- Price: €90 EUR / $97 USD / £77 GBP / AED 356
+- Price: €90 EUR / $135 USD / £77 GBP / AED 356
 - Eye Cavity: 12 mm sculpted soft-fabric dome allowing eyes to blink freely with zero pressure on eyelash extensions or eyelid skincare
 - Side-Sleeper Ergonomics: 4 mm slim tapered temple wings (no rigid plastic shell pressing into temples)
 - Light Seal: Contoured nose baffle blocking 100% of ambient bedroom & airline cabin light
@@ -52,7 +52,7 @@ SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built aroun
 - Included: Matching 30-momme silk drawstring travel pouch
 
 ### 4. Solis 670nm Amber Bedside Lamp (`SMV-SOL-670-04`)
-- Price: €195 EUR / $211 USD / £168 GBP / AED 772
+- Price: €195 EUR / £168 GBP / AED 772
 - Primary Evening Spectrum: Pure 670 nm narrow-band deep amber-red (0.0% blue light between 400 to 500 nm)
 - Secondary Mode: 1800K warm candle reading glow with stepless brass touch dimming
 - Flicker Rating: Zero-flicker constant-current DC driver (verified 240fps camera flicker-free)
@@ -63,7 +63,7 @@ SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built aroun
 - Warranty: 2-year atelier replacement warranty
 
 ### 5. The Complete Night Ritual Suite (`SMV-RIT-ALL-05`)
-- Price: €495 EUR / $535 USD / £426 GBP / AED 1,960 (Compare at €660, Save €165)
+- Price: €495 EUR / £426 GBP / AED 1,960 (Compare at €660, Save €165)
 - Contents: L'Arc Pillow + Nuage Pillowcase + Voile 3D Mask + Solis 670nm Lamp
 - Presentation: Blind-debossed natural linen archival gift trunk (1200 gsm rigid board) with cotton welcome & care cards
 
@@ -91,4 +91,4 @@ Q: Does the Solis 670nm Lamp work in both Europe and the US or Dubai?
 A: Yes. Solis is cordless and charges via universal 5V USB-C (up to 14 evenings per charge) with CE, UKCA, and FCC certifications, requiring zero voltage converters or regional plug adapters.
 
 Q: How do duties, shipping, and returns work?
-A: Waitlist early access 1 February 2027. Public launch 2 February 2027. Duties and taxes are included. We ship to EMEA: Europe, the Middle East and Africa. Express courier takes 1 to 4 business days. Shipping to the United States and Canada is calculated at checkout. The Solis lamp and the Complete Suite ship within EMEA only for now. Pillows and lamps include a 60-night sleep trial.
+A: Waitlist early access 1 February 2027. Public launch 2 February 2027. Duties and taxes are included. We ship to EMEA: Europe, the Middle East and Africa. Express courier takes 1 to 4 business days. Shipping USD 59 to the United States, CAD 79 to Canada. Free on orders from USD 500 or CAD 650. Duties and taxes included. The Solis lamp and the Complete Suite ship within EMEA only for now. Pillows and lamps include a 60-night sleep trial.

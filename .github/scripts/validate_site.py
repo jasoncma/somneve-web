@@ -45,12 +45,19 @@ for loc in [p["url"] for p in cat["products"]] + ["https://somneve.com/.well-kno
 # 5. non-EUR prices in llms files match catalog rates (JS Math.round)
 rates = {k: v["rate"] for k, v in cat["currencies"].items()}
 rnd = lambda x: math.floor(x + 0.5)
+fixed_usd = {}
+try:
+    for row in json.loads(read("prices.json"))["products"].values():
+        if row.get("usd") is not None:
+            fixed_usd[int(row["eur"])] = int(row["usd"])
+except Exception as e:
+    fail("prices.json: %s" % e)
 for f in ["llms.txt", "llms-full.txt", "agents.md"]:
     for m in re.finditer(r"€(\d+)(?: EUR)? / \$([\d,]+)(?: USD)? / £([\d,]+)(?: GBP)? / AED ([\d,]+)", read(f)):
         eur = int(m.group(1))
-        want = (rnd(eur * rates["USD"]), rnd(eur * rates["GBP"]), rnd(eur * rates["AED"]))
+        want = (fixed_usd.get(eur, rnd(eur * rates["USD"])), rnd(eur * rates["GBP"]), rnd(eur * rates["AED"]))
         got = tuple(int(g.replace(",", "")) for g in m.groups()[1:])
-        if want != got: fail("%s: €%d shows %s, catalog rates give %s" % (f, eur, got, want))
+        if want != got: fail("%s: €%d shows %s, expected %s" % (f, eur, got, want))
 
 # 6. local links/assets resolve (root-absolute or relative); skips external, anchors, functions and CF-injected paths
 for page in pages:

@@ -23,7 +23,25 @@ function fixedAmount(eurAmount, productId) {
   const products = PRICES.products || {};
   const row = (productId && products[productId]) || Object.values(products).find((item) => item.eur === eurAmount);
   if (!row) return null;
-  return state.currency === "USD" ? row.usd : row.cad;
+  const amount = state.currency === "USD" ? row.usd : row.cad;
+  return amount == null ? null : amount;
+}
+
+function usCaShippingText() {
+  if (state.currency === "USD") {
+    return "Shipping USD 59 to the United States. Free on orders from USD 500. Duties and taxes included.";
+  }
+  if (state.currency === "CAD") {
+    return "Shipping CAD 79 to Canada. Free on orders from CAD 650. Duties and taxes included.";
+  }
+  return "Shipping USD 59 to the United States, CAD 79 to Canada. Free on orders from USD 500 or CAD 650. Duties and taxes included.";
+}
+
+function syncShippingCopy() {
+  const text = usCaShippingText();
+  document.querySelectorAll(".us-ca-ship").forEach((el) => {
+    el.textContent = text;
+  });
 }
 
 // PDP detection works whether the page is served at /products/<slug>.html or /<slug>.
@@ -860,6 +878,7 @@ function setCurrency(nextCurrency, announce = true) {
   });
 
   syncDisplayedPrices();
+  syncShippingCopy();
   applyShipRestrictions();
   renderConcierge();
   renderBag();
@@ -898,6 +917,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   syncDisplayedPrices();
+  syncShippingCopy();
   applyShipRestrictions();
   renderConcierge();
   renderBag();
@@ -908,6 +928,7 @@ document.addEventListener("DOMContentLoaded", () => {
     .then((data) => {
       if (data && data.products) PRICES = data;
       syncDisplayedPrices();
+      syncShippingCopy();
       renderBag();
       applyShipRestrictions();
     })

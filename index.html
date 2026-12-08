@@ -101,12 +101,17 @@
       },
       {
         "@type": "OfferShippingDetails",
-        "@id": "https://somneve.com/#shipping-us-ca",
-        "name": "Shipping calculated at checkout",
-        "shippingDestination": {
-          "@type": "DefinedRegion",
-          "addressCountry": ["US", "CA"]
-        }
+        "@id": "https://somneve.com/#shipping-us",
+        "name": "Shipping USD 59 to the United States. Free on orders from USD 500. Duties and taxes included.",
+        "shippingRate": { "@type": "MonetaryAmount", "value": "59", "currency": "USD" },
+        "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "US" }
+      },
+      {
+        "@type": "OfferShippingDetails",
+        "@id": "https://somneve.com/#shipping-ca",
+        "name": "Shipping CAD 79 to Canada. Free on orders from CAD 650. Duties and taxes included.",
+        "shippingRate": { "@type": "MonetaryAmount", "value": "79", "currency": "CAD" },
+        "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "CA" }
       },
       {
         "@type": "Product",
@@ -130,7 +135,8 @@
           "url": "https://somneve.com/products/larc-pillow.html",
           "shippingDetails": [
             { "@id": "https://somneve.com/#shipping-ddp" },
-            { "@id": "https://somneve.com/#shipping-us-ca" }
+            { "@id": "https://somneve.com/#shipping-us" },
+            { "@id": "https://somneve.com/#shipping-ca" }
           ],
           "hasMerchantReturnPolicy": { "@id": "https://somneve.com/#return-policy" }
         }
@@ -157,7 +163,8 @@
           "url": "https://somneve.com/products/nuage-pillowcase.html",
           "shippingDetails": [
             { "@id": "https://somneve.com/#shipping-ddp" },
-            { "@id": "https://somneve.com/#shipping-us-ca" }
+            { "@id": "https://somneve.com/#shipping-us" },
+            { "@id": "https://somneve.com/#shipping-ca" }
           ],
           "hasMerchantReturnPolicy": { "@id": "https://somneve.com/#return-policy" }
         }
@@ -184,7 +191,8 @@
           "url": "https://somneve.com/products/voile-mask.html",
           "shippingDetails": [
             { "@id": "https://somneve.com/#shipping-ddp" },
-            { "@id": "https://somneve.com/#shipping-us-ca" }
+            { "@id": "https://somneve.com/#shipping-us" },
+            { "@id": "https://somneve.com/#shipping-ca" }
           ],
           "hasMerchantReturnPolicy": { "@id": "https://somneve.com/#return-policy" }
         }
@@ -269,7 +277,7 @@
             "name": "How do international duties, shipping, and the 60-night sleep trial work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Waitlist early access 1 February 2027. Public launch 2 February 2027. Duties and taxes are included. We ship across EMEA: Europe, the Middle East and Africa. Express courier takes 1 to 4 business days. Shipping to the United States and Canada is calculated at checkout. The Solis lamp and the Complete Suite ship within EMEA only for now. Pillows and lamps include a 60-night sleep trial."
+              "text": "Waitlist early access 1 February 2027. Public launch 2 February 2027. Duties and taxes are included. We ship across EMEA: Europe, the Middle East and Africa. Express courier takes 1 to 4 business days. Shipping USD 59 to the United States, CAD 79 to Canada. Free on orders from USD 500 or CAD 650. Duties and taxes included. The Solis lamp and the Complete Suite ship within EMEA only for now. Pillows and lamps include a 60-night sleep trial."
             }
           }
         ]
@@ -434,7 +442,7 @@
             <div class="product-body">
               <div class="product-top-row">
                 <h3 class="product-name"><a href="products/larc-pillow.html" class="product-title-link">L'Arc Ergonomic Silk Pillow</a></h3>
-                <span class="product-price" data-price-eur="255" data-sku="somneve-larc-pillow">€255</span><span class="market-prices">USD $275 · CAD $385</span>
+                <span class="product-price" data-price-eur="255" data-sku="somneve-larc-pillow">€255</span><span class="market-prices">USD $375 · CAD $495</span>
               </div>
               <p class="product-subtitle">
                 A contoured memory foam pillow shaped for side sleepers, wrapped in a removable 30-momme mulberry silk cover. Soft on your cheeks, supportive under your neck, with a removable layer so you can adjust the height.
@@ -468,7 +476,7 @@
             <div class="product-body">
               <div class="product-top-row">
                 <h3 class="product-name"><a href="products/nuage-pillowcase.html" class="product-title-link">Nuage 30-Momme Pillowcase</a></h3>
-                <span class="product-price" data-price-eur="120" data-sku="somneve-nuage-pillowcase">€120</span><span class="market-prices">USD $130 · CAD $180</span>
+                <span class="product-price" data-price-eur="120" data-sku="somneve-nuage-pillowcase">€120</span><span class="market-prices">USD $175 · CAD $265</span>
               </div>
               <p class="product-subtitle">
                 Heavy 130 GSM Grade-6A mulberry silk with smooth French seams and a hidden YKK zipper. Noticeably thicker and cooler than standard 22-momme silk.
@@ -502,7 +510,7 @@
             <div class="product-body">
               <div class="product-top-row">
                 <h3 class="product-name"><a href="products/voile-mask.html" class="product-title-link">Voile 3D Zero-Lash Mask</a></h3>
-                <span class="product-price" data-price-eur="90" data-sku="somneve-voile-mask">€90</span><span class="market-prices">USD $97 · CAD $135</span>
+                <span class="product-price" data-price-eur="90" data-sku="somneve-voile-mask">€90</span><span class="market-prices">USD $135 · CAD $195</span>
               </div>
               <p class="product-subtitle">
                 Soft 12 mm eye domes wrapped in 30-momme silk give your lashes room to blink in total darkness, with slim 4 mm sides that stay flat on your pillow.
@@ -535,7 +543,7 @@
             <div class="product-body">
               <div class="product-top-row">
                 <h3 class="product-name"><a href="products/solis-lamp.html" class="product-title-link">Solis 670nm Bedside Lamp</a></h3>
-                <span class="product-price" data-price-eur="195" data-sku="somneve-solis-lamp">€195</span><span class="market-prices">USD $211 · CAD $295</span>
+                <span class="product-price" data-price-eur="195" data-sku="somneve-solis-lamp">€195</span>
               </div>
               <p class="product-subtitle">
                 Honed travertine stone and frosted alabaster glass with a cordless USB-C battery. Gives off a calm 670 nm amber glow with zero blue light.
@@ -578,7 +586,7 @@
               <li>04 · Solis 670nm Cordless Travertine &amp; Alabaster Lamp</li>
             </ul>
             <div class="suite-price-row">
-              <span class="suite-price" id="suite-price" data-price-eur="495" data-sku="somneve-complete-ritual">€495</span><span class="market-prices">USD $535 · CAD $745</span>
+              <span class="suite-price" id="suite-price" data-price-eur="495" data-sku="somneve-complete-ritual">€495</span>
               <span class="suite-compare" id="suite-compare">€660</span>
               <span class="suite-save" id="suite-save">Save €165</span>
             </div>
@@ -835,7 +843,7 @@
           <details class="faq-item">
             <summary>How do international duties, shipping, and the 60-night sleep trial work?<span class="faq-plus">+</span></summary>
             <p class="faq-answer">
-              Waitlist early access 1 February 2027. Public launch 2 February 2027. Duties and taxes are included. We ship across EMEA: Europe, the Middle East and Africa. Express courier takes 1 to 4 business days. Shipping to the United States and Canada is calculated at checkout. The Solis lamp and the Complete Suite ship within EMEA only for now. L'Arc pillows and Solis lamps come with a 60-night sleep trial.
+              Waitlist early access 1 February 2027. Public launch 2 February 2027. Duties and taxes are included. We ship across EMEA: Europe, the Middle East and Africa. Express courier takes 1 to 4 business days. <span class="us-ca-ship">Shipping USD 59 to the United States, CAD 79 to Canada. Free on orders from USD 500 or CAD 650. Duties and taxes included.</span> The Solis lamp and the Complete Suite ship within EMEA only for now. L'Arc pillows and Solis lamps come with a 60-night sleep trial.
             </p>
           </details>
         </div>
@@ -934,7 +942,7 @@
             <p class="eyebrow">01 · EMEA Express</p>
             <h3>Dispatch from 1 February 2027</h3>
             <p>
-              We ship to EMEA: Europe, the Middle East and Africa. Orders leave our European hub with duties and taxes included. Express courier takes 1 to 4 business days. Shipping to the United States and Canada is calculated at checkout. The Solis lamp and the Complete Suite ship within EMEA only for now.
+              We ship to EMEA: Europe, the Middle East and Africa. Orders leave our European hub with duties and taxes included. Express courier takes 1 to 4 business days. <span class="us-ca-ship">Shipping USD 59 to the United States, CAD 79 to Canada. Free on orders from USD 500 or CAD 650. Duties and taxes included.</span> The Solis lamp and the Complete Suite ship within EMEA only for now.
             </p>
           </div>
           <div class="global-card">
