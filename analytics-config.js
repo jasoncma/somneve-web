@@ -9,8 +9,8 @@
     consentStorageKey: "somneve_consent_v1",
     posthog: {
       // Public project key (phc_). Public by design. NEVER put a personal key (phx_) here.
-      // Placeholder until Jason picks or creates the SOMNÈVE project. While it is a placeholder, PostHog never loads.
-      projectKey: "phc_REPLACE_WITH_SOMNEVE_PROJECT_KEY",
+      // PostHog loads only after Accept. A key that fails the phc_ shape never loads.
+      projectKey: "phc_tBgNRKganyZfE6yo4dapDPhsABeuGcYNu7FFUTdpmqto",
       apiHost: "https://eu.i.posthog.com", // EU region. US would be https://us.i.posthog.com
       uiHost: "https://eu.posthog.com",
       sessionReplay: true, // replay also needs the project setting switched on in PostHog
