@@ -340,6 +340,13 @@ function renderConcierge() {
   });
 }
 
+/* Analytics hook (SWARM-011). Only a local DOM event; analytics-config.js listens only after consent. */
+function track(name, props) {
+  try {
+    window.dispatchEvent(new CustomEvent("somneve:track", { detail: { name, props } }));
+  } catch {}
+}
+
 /* Persistent Shopping Bag */
 function addToBag(productId, finishOverride, sizeOverride, openAfter = true) {
   const itemData =
@@ -367,6 +374,7 @@ function addToBag(productId, finishOverride, sizeOverride, openAfter = true) {
 
   saveStored("somneve_bag_v1", state.bag);
   renderBag();
+  track("add_to_bag", { product_id: itemData.id, price_eur: itemData.priceEur, finish, size, path: location.pathname });
   if (openAfter) {
     openBag();
     showToast(`Added ${itemData.name} to bag`);
@@ -581,6 +589,8 @@ async function handleCheckoutClick() {
     showToast("Add a piece to your ritual bag first");
     return;
   }
+
+  track("checkout_started", { items: state.bag.reduce((s, i) => s + i.qty, 0), value_eur: state.bag.reduce((s, i) => s + i.qty * i.priceEur, 0), path: location.pathname });
 
   const btn = document.getElementById("checkout-btn");
   const original = btn.textContent;
