@@ -34,7 +34,7 @@
   />
   <link rel="stylesheet" href="styles.css" />
 
-  <!-- Complete Schema.org JSON-LD (Brand + All 5 Products + Quantitative Specs + DDP Shipping + Returns + FAQPage) -->
+  <!-- Complete Schema.org JSON-LD (Organization + Brand + All 5 Products + Quantitative Specs + DDP Shipping + Returns + FAQPage) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,11 +50,26 @@
         "description": "Lisbon sleep house crafting OEKO-TEX Standard 100 Class I 30-momme Grade-6A mulberry silk textiles, contoured side-sleeper pillows, 12mm lash-safe silk masks, and cordless 670nm zero-blue bedside lamps."
       },
       {
+        "@type": "Organization",
+        "@id": "https://somneve.com/#organization",
+        "name": "SOMNÈVE",
+        "alternateName": "SOMNÈVE Lisbon",
+        "url": "https://somneve.com",
+        "logo": "https://somneve.com/brand-kit/somneve-primary-light.svg",
+        "brand": { "@id": "https://somneve.com/#brand" },
+        "sameAs": [
+          "https://www.instagram.com/somnevelisbon/",
+          "https://pt.pinterest.com/somneve/",
+          "https://x.com/somnevelisbon",
+          "https://www.facebook.com/somneve/"
+        ]
+      },
+      {
         "@type": "WebSite",
         "@id": "https://somneve.com/#website",
         "url": "https://somneve.com",
         "name": "SOMNÈVE Lisbon",
-        "publisher": { "@id": "https://somneve.com/#brand" }
+        "publisher": { "@id": "https://somneve.com/#organization" }
       },
       {
         "@type": "MerchantReturnPolicy",
@@ -912,6 +927,42 @@
 
       <div class="footer-bottom">
         <span>© 2026 SOMNÈVE Lisbon. All rights reserved.</span>
+        <nav class="footer-social" aria-label="Follow SOMNÈVE">
+          <ul>
+            <li>
+              <a href="https://www.instagram.com/somnevelisbon/" target="_blank" rel="noopener me" aria-label="SOMNÈVE on Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="12" cy="12" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="17.15" cy="6.85" r="0.8" fill="currentColor"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://pt.pinterest.com/somneve/" target="_blank" rel="noopener me" aria-label="SOMNÈVE on Pinterest">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M9.8 16.8V7.8h2.9a2.35 2.35 0 0 1 0 4.7H9.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/somnevelisbon" target="_blank" rel="noopener me" aria-label="SOMNÈVE on X">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/somneve/" target="_blank" rel="noopener me" aria-label="SOMNÈVE on Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M15.2 6.4c-1.2-.5-2.3-.3-2.9.4-.5.6-.6 1.5-.6 2.6V18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M9.4 11.2h6.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
         <span>Designed in Lisbon · Ships Worldwide</span>
       </div>
     </div>
