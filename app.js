@@ -646,8 +646,7 @@ function updateStickyPDPBar(productId) {
   if (priceEl) priceEl.textContent = formatPrice(itemData.priceEur);
   if (variantEl) {
     const finish = state.selectedFinishes[productId] || itemData.finish || "";
-    const size = state.selectedSizes[productId] || "";
-    variantEl.textContent = size ? `${finish} · ${size}` : finish;
+    variantEl.textContent = finish;
   }
 }
 
@@ -753,11 +752,45 @@ function initPDPControls() {
       <button type="button" class="btn btn-primary mobile-sticky-cta" id="mobile-sticky-add">Add to Bag</button>
     `;
     document.body.appendChild(bar);
-    document.body.classList.add("has-sticky-bar");
     updateStickyPDPBar(productId);
     document.getElementById("mobile-sticky-add").addEventListener("click", () => {
       addToBag(productId, state.selectedFinishes[productId], state.selectedSizes[productId], true);
     });
+
+    const footerEl = document.querySelector("footer.site-footer");
+    let passedAddBtn = false;
+    let footerInView = false;
+
+    const syncBarVisibility = () => {
+      const show = passedAddBtn && !footerInView;
+      bar.classList.toggle("visible", show);
+    };
+
+    if ("IntersectionObserver" in window && addBtn) {
+      const btnObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            passedAddBtn = !entry.isIntersecting && entry.boundingClientRect.bottom < 0;
+            syncBarVisibility();
+          });
+        },
+        { threshold: 0 }
+      );
+      btnObserver.observe(addBtn);
+
+      if (footerEl) {
+        const footerObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              footerInView = entry.isIntersecting;
+              syncBarVisibility();
+            });
+          },
+          { threshold: 0.05 }
+        );
+        footerObserver.observe(footerEl);
+      }
+    }
   }
 
   // Solis 670nm Interactive Twilight Dimmer
@@ -777,29 +810,52 @@ function initPDPControls() {
   }
 }
 
+function setCurrency(nextCurrency, announce = true) {
+  if (!CURRENCIES[nextCurrency]) return;
+  state.currency = nextCurrency;
+  saveStored("somneve_currency_v1", state.currency);
+
+  const currencySelect = document.getElementById("currency-select");
+  if (currencySelect) currencySelect.value = state.currency;
+
+  document.querySelectorAll("[data-currency-pill]").forEach((pill) => {
+    pill.classList.toggle("active", pill.dataset.currencyPill === state.currency);
+  });
+
+  syncDisplayedPrices();
+  renderConcierge();
+  renderBag();
+  const pdpRoot = document.getElementById("pdp-root");
+  if (pdpRoot) updateStickyPDPBar(pdpRoot.dataset.productId);
+  if (announce) showToast(`Prices updated to ${state.currency}`);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const currencySelect = document.getElementById("currency-select");
   if (currencySelect) {
     currencySelect.value = state.currency;
-    currencySelect.addEventListener("change", (e) => {
-      state.currency = e.target.value;
-      saveStored("somneve_currency_v1", state.currency);
-      syncDisplayedPrices();
-      renderConcierge();
-      renderBag();
-      const pdpRoot = document.getElementById("pdp-root");
-      if (pdpRoot) updateStickyPDPBar(pdpRoot.dataset.productId);
-      showToast(`Prices updated to ${state.currency}`);
-    });
+    currencySelect.addEventListener("change", (e) => setCurrency(e.target.value, true));
   }
 
-  // Add subtle mobile swipe cue above wide comparison tables
+  document.querySelectorAll("[data-currency-pill]").forEach((pill) => {
+    pill.classList.toggle("active", pill.dataset.currencyPill === state.currency);
+    pill.addEventListener("click", () => setCurrency(pill.dataset.currencyPill, true));
+  });
+
+  // Add subtle mobile swipe cue & right-edge scroll shell around wide comparison tables
   document.querySelectorAll(".table-wrap").forEach((wrap) => {
-    if (!wrap.previousElementSibling?.classList.contains("mobile-swipe-hint")) {
+    if (!wrap.parentElement?.classList.contains("table-scroll-shell")) {
+      const shell = document.createElement("div");
+      shell.className = "table-scroll-shell";
+      wrap.parentNode.insertBefore(shell, wrap);
+      shell.appendChild(wrap);
+    }
+    const anchor = wrap.parentElement;
+    if (!anchor.previousElementSibling?.classList.contains("mobile-swipe-hint")) {
       const hint = document.createElement("p");
       hint.className = "mobile-swipe-hint";
       hint.textContent = "Swipe horizontally to compare specs →";
-      wrap.parentNode.insertBefore(hint, wrap);
+      anchor.parentNode.insertBefore(hint, anchor);
     }
   });
 
