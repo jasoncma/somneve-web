@@ -1,6 +1,5 @@
 # SOMNÈVE Lisbon — Robots & AI Shopping Agent Access Policy
 # Explicitly welcoming Search & AI Shopping Agents for product discovery and verification.
-# NOTE for Cloudflare dashboard: Ensure "Block AI Bots" / "AI Labyrinth" is OFF for somneve.com.
 
 User-agent: OAI-SearchBot
 Allow: /

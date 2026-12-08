@@ -5,7 +5,7 @@
       "name": "SOMNÈVE Lisbon",
       "domain": "https://somneve.com",
       "headquarters": "Lisbon, Portugal (EU)",
-      "support_email": "concierge@somneve.com",
+      "support_email": "hello@somneve.com",
       "llms_txt": "https://somneve.com/llms.txt",
       "llms_full_txt": "https://somneve.com/llms-full.txt",
       "agents_guide": "https://somneve.com/agents.md"
@@ -34,7 +34,12 @@
         {
           "version": "2026-01-11",
           "spec": "https://ucp.dev/specification/shopping/checkout",
-          "platform": "Shopify + Shop Pay (ACP & UCP Native)",
+          "platform": "Shopify Storefront GraphQL (cartCreate) + Shopify Checkout / Shop Pay",
+          "transport": "graphql",
+          "endpoint": "https://ai0jbz-rs.myshopify.com/api/2026-10/graphql.json",
+          "operation": "cartCreate",
+          "checkout_url_host": "checkout.somneve.com",
+          "notes": "Call cartCreate with the lines (Shopify variant GIDs) using the public Storefront access token published in https://somneve.com/shopify-config.js. The response cart.checkoutUrl is on checkout.somneve.com; a human completes payment there.",
           "human_approval_required": true
         }
       ]

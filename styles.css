@@ -1,7 +1,7 @@
 /* ==========================================================================
-   SOMNÈVE Lisbon — Kinetic Luxe Editorial Design System (v2)
+   SOMNÈVE Lisbon: Kinetic Luxe Editorial Design System (v2)
    Tokens: Warm Alabaster #F6F2EB · Travertine #ECE5DA · Espresso #1C1917
-   Motion: easeOutExpo cubic-bezier(0.16, 1, 0.3, 1) · 900–1200ms reveals
+   Motion: easeOutExpo cubic-bezier(0.16, 1, 0.3, 1) · 900 to 1200ms reveals
    ========================================================================== */
 
 :root {
@@ -1523,7 +1523,12 @@ input {
   .concierge-shell,
   .packaging-spread,
   .product-card.is-flagship {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .concierge-card,
+  .protocol-output {
+    min-width: 0;
   }
 
   .product-grid {
@@ -1578,7 +1583,7 @@ input {
 
 
 /* ==========================================================================
-   v3 Additions — Dedicated Luxury Product Detail Pages (PDPs),
+   v3 Additions: Dedicated Luxury Product Detail Pages (PDPs),
    Size Pickers, 670nm Interactive Dimmer, & Founding Edition Correspondence
    ========================================================================== */
 
@@ -1876,3 +1881,765 @@ input {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   v4 Mobile Conversion & Touch Ergonomics Overhaul
+   ========================================================================== */
+
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+button,
+a,
+select,
+input,
+summary {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+.bag-drawer {
+  width: min(440px, 100%);
+  height: 100dvh;
+  max-height: 100dvh;
+}
+
+.drawer-footer {
+  padding-bottom: max(1.35rem, env(safe-area-inset-bottom));
+}
+
+.mobile-swipe-hint {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.65rem;
+}
+
+/* Sticky Mobile PDP Buy Bar & Homepage Floating Bag Bar */
+.mobile-sticky-bar {
+  display: none;
+}
+
+.mobile-bag-bar {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  body.has-sticky-bar {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 65;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding: 0.72rem 1rem max(0.72rem, env(safe-area-inset-bottom));
+    background: rgba(246, 242, 235, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border-hairline);
+    box-shadow: 0 -8px 24px rgba(28, 25, 23, 0.08);
+  }
+
+  .mobile-sticky-meta {
+    min-width: 0;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  .mobile-sticky-name {
+    font-family: var(--font-serif);
+    font-size: 1.06rem;
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--ink-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-sticky-sub {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.18rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--ink-muted);
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .mobile-sticky-price {
+    color: var(--ink-primary);
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+
+  #mobile-sticky-variant {
+    min-width: 0;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-sticky-cta {
+    flex-shrink: 0;
+    min-height: 46px;
+    padding: 0.72rem 1.25rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+  }
+
+  .mobile-bag-bar {
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    bottom: max(0.9rem, env(safe-area-inset-bottom));
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1.15rem;
+    background: var(--bg-espresso);
+    color: var(--ink-on-dark);
+    border: 1px solid rgba(166, 137, 91, 0.35);
+    box-shadow: 0 14px 32px rgba(20, 17, 15, 0.28);
+    cursor: pointer;
+    transform: translateY(140%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 320ms var(--ease-expo), opacity 260ms ease;
+  }
+
+  .mobile-bag-bar.visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-bag-bar-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.12rem;
+  }
+
+  .mobile-bag-bar-label {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-champagne-soft);
+  }
+
+  .mobile-bag-bar-total {
+    font-family: var(--font-serif);
+    font-size: 1.18rem;
+    line-height: 1.1;
+  }
+
+  .mobile-bag-bar-cta {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-on-dark);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  /* Clean readable mobile announcement bar (no awkward ellipsis) */
+  .announcement-bar {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.09em;
+    line-height: 1.45;
+  }
+
+  .announcement-bar span {
+    margin: 0 0.35rem;
+  }
+
+  /* Compact, non-crowded 64px mobile masthead */
+  .nav-inner {
+    height: 64px;
+    gap: 0.45rem;
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .mobile-menu-btn {
+    min-height: 40px;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.64rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-mark {
+    justify-content: center;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  .brand-monogram {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand-wordmark {
+    font-size: 1.24rem;
+    letter-spacing: 0.19em;
+  }
+
+  .brand-city {
+    font-size: 0.48rem;
+    letter-spacing: 0.26em;
+    margin-top: 0.14rem;
+  }
+
+  .nav-actions {
+    gap: 0.45rem;
+  }
+
+  .currency-select {
+    min-height: 40px;
+    padding: 0.35rem 0.48rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
+  }
+
+  .bag-trigger {
+    min-height: 40px;
+    padding: 0.35rem 0.2rem;
+    gap: 0.35rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+
+  .mobile-nav-overlay {
+    padding: max(1.5rem, env(safe-area-inset-top)) 1.35rem max(2rem, env(safe-area-inset-bottom));
+  }
+
+  .mobile-nav-links {
+    gap: 1.15rem;
+  }
+
+  .mobile-nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    font-size: 1.95rem;
+  }
+
+  /* Above-the-fold mobile Hero with proper 1rem horizontal breathing room */
+  .hero {
+    min-height: 76svh;
+  }
+
+  .hero-scrim {
+    background: linear-gradient(
+      to top,
+      rgba(22, 18, 15, 0.94) 0%,
+      rgba(22, 18, 15, 0.56) 54%,
+      rgba(22, 18, 15, 0.22) 100%
+    );
+  }
+
+  .hero-content {
+    padding: 3rem 1rem 2.25rem;
+  }
+
+  .hero-grid {
+    gap: 1.75rem;
+  }
+
+  .hero-kicker {
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, 9.2vw, 3.1rem);
+    line-height: 1.05;
+    margin-bottom: 1rem;
+    max-width: 100%;
+  }
+
+  .hero-lead {
+    font-size: 0.92rem;
+    line-height: 1.62;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-ctas {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .hero-ctas .btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.9rem 1.25rem;
+  }
+
+  /* Compact 3-column mobile proof strip instead of giant vertical stack */
+  .hero-specs-panel {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding-top: 1.15rem;
+    border-left: none;
+    border-top: 1px solid var(--border-dark-hairline);
+    padding-left: 0;
+  }
+
+  .hero-spec-value {
+    font-size: 1.18rem;
+    line-height: 1.15;
+    margin-bottom: 0.2rem;
+  }
+
+  .hero-spec-label {
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+    display: block;
+  }
+
+  /* Tighter luxury section rhythm on mobile */
+  .section {
+    padding: 3.25rem 0;
+  }
+
+  .section-head {
+    margin-bottom: 2rem;
+    gap: 0.85rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.85rem, 7.6vw, 2.5rem);
+  }
+
+  /* Product Cards: effortless scanning & thumb-friendly buying */
+  .product-grid {
+    gap: 1.35rem;
+  }
+
+  .product-card.is-flagship .product-image-wrap {
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+
+  .product-card.is-flagship .product-body,
+  .product-body {
+    padding: 1.25rem;
+  }
+
+  .product-card.is-flagship .product-name,
+  .product-name {
+    font-size: 1.45rem;
+  }
+
+  .product-top-row {
+    gap: 0.65rem;
+  }
+
+  .product-price {
+    font-size: 0.95rem;
+  }
+
+  .product-specs-inline {
+    gap: 0.35rem 0.75rem;
+    padding: 0.75rem 0;
+    font-size: 0.64rem;
+  }
+
+  .swatch-row {
+    margin-bottom: 1.15rem;
+  }
+
+  .swatches {
+    gap: 0.85rem;
+  }
+
+  /* 30px refined visual circle with full 44x44px touch hit target */
+  .swatch-btn {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    padding: 3px;
+  }
+
+  .swatch-btn::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+  }
+
+  .product-actions {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .product-actions .btn {
+    width: 100%;
+    min-height: 46px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* Complete Suite Feature */
+  .suite-media {
+    min-height: 240px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .suite-content {
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+
+  .suite-price-row {
+    flex-wrap: wrap;
+    gap: 0.55rem 0.85rem;
+  }
+
+  .suite-content .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  /* Editorial & Packaging */
+  .editorial-caption {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .manifesto-panel {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .palette-chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 0.65rem;
+  }
+
+  /* Interactive Concierge */
+  .concierge-card,
+  .protocol-output {
+    padding: 1.25rem;
+  }
+
+  .option-grid {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+
+  .option-btn {
+    min-height: 54px;
+    padding: 0.85rem 0.95rem;
+  }
+
+  .protocol-header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .protocol-score {
+    text-align: left;
+  }
+
+  .protocol-item {
+    grid-template-columns: 56px 1fr;
+    gap: 0.65rem 0.85rem;
+  }
+
+  .protocol-item img {
+    width: 56px;
+    height: 44px;
+  }
+
+  .protocol-item-price {
+    grid-column: 2;
+    font-size: 0.82rem;
+    color: var(--ink-primary);
+  }
+
+  .protocol-footer .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .agent-prompt-box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .agent-prompt-box .btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  /* Swipeable Comparison Table with Sticky Spec Column */
+  .mobile-swipe-hint {
+    display: block;
+  }
+
+  .table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .spec-table {
+    min-width: 640px;
+  }
+
+  .spec-table th,
+  .spec-table td {
+    padding: 0.85rem 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  .spec-table th:first-child,
+  .spec-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background-color: var(--bg-surface);
+    box-shadow: 2px 0 8px rgba(28, 25, 23, 0.06);
+    min-width: 126px;
+  }
+
+  .spec-table thead th:first-child {
+    background-color: var(--bg-travertine);
+    z-index: 3;
+  }
+
+  /* Dedicated Product Pages (PDPs) on Mobile */
+  .breadcrumb {
+    padding: 0.95rem 0 0.25rem;
+    font-size: 0.6rem;
+    gap: 0.4rem;
+  }
+
+  .pdp-shell {
+    padding: 0.9rem 0 3.25rem;
+    gap: 1.5rem;
+  }
+
+  .pdp-main-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .pdp-thumbs {
+    gap: 0.5rem;
+  }
+
+  .pdp-title {
+    font-size: clamp(1.85rem, 7.6vw, 2.35rem);
+    margin: 0.4rem 0 0.6rem;
+  }
+
+  .pdp-price-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .pdp-price-val {
+    font-size: 1.75rem;
+  }
+
+  .size-pill {
+    min-height: 44px;
+    padding: 0.65rem 0.95rem;
+    font-size: 0.72rem;
+  }
+
+  #pdp-add-btn {
+    min-height: 50px;
+  }
+
+  .pdp-trust-grid {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+    padding: 0.9rem;
+    font-size: 0.66rem;
+  }
+
+  .pdp-accordion summary {
+    min-height: 52px;
+    padding: 0.95rem 0;
+  }
+
+  .dimmer-card {
+    padding: 1.1rem;
+  }
+
+  .dimmer-header {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .dimmer-slider {
+    height: 32px;
+  }
+
+  .dimmer-slider::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Prevent iOS Safari input auto-zoom (must be >= 16px) */
+  .underline-field input,
+  .underline-field select,
+  .spec-modal input,
+  .spec-modal select {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .underline-form .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  /* Bag Drawer Mobile Ergonomics */
+  .drawer-header {
+    padding: 1.15rem 1.25rem;
+  }
+
+  .drawer-body {
+    padding: 1.15rem 1.25rem;
+  }
+
+  .drawer-footer {
+    padding: 1.15rem 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+  }
+
+  .drawer-footer .btn {
+    min-height: 50px;
+  }
+
+  .icon-close {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+  }
+
+  .qty-control button {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  .qty-control span {
+    width: 32px;
+  }
+
+  .remove-btn {
+    min-height: 38px;
+    padding: 0 0.35rem;
+  }
+
+  /* Spec / Reservation Modal -> Sleek Mobile Bottom Sheet */
+  .spec-modal {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 86dvh;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 14px 14px 0 0;
+    transform: translateY(100%);
+  }
+
+  .spec-modal.open {
+    transform: translateY(0);
+  }
+
+  .spec-modal-body {
+    padding: 1.25rem 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+  }
+
+  .spec-row {
+    grid-template-columns: 1fr;
+    gap: 0.22rem;
+  }
+
+  .spec-modal-body .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  /* Top-anchored toast pill on mobile, never covers Bag footer or Sticky Buy Bar */
+  .toast {
+    width: min(92vw, 400px);
+    text-align: center;
+    top: calc(74px + env(safe-area-inset-top));
+    bottom: auto;
+    transform: translate(-50%, -14px);
+    padding: 0.78rem 1rem;
+  }
+
+  .toast.show {
+    transform: translate(-50%, 0);
+  }
+
+  /* Footer Touch Targets (>= 44px height) */
+  .footer-links a,
+  footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.25rem 0;
+  }
+}
+
+@media (max-width: 390px) {
+  .brand-monogram {
+    width: 20px;
+    height: 20px;
+  }
+
+  .brand-wordmark {
+    font-size: 1.08rem;
+    letter-spacing: 0.16em;
+  }
+
+  .bag-trigger > span:first-child {
+    display: none;
+  }
+}
+

@@ -75,7 +75,7 @@
         "Champagne Ivory",
         "Espresso Taupe"
       ],
-      "image": "assets/pillow.jpg",
+      "image": "https://somneve.com/assets/pillow.jpg",
       "url": "https://somneve.com/products/larc-pillow.html"
     },
     {
@@ -112,7 +112,7 @@
         "Espresso Taupe",
         "Alabaster"
       ],
-      "image": "assets/pillowcase.jpg",
+      "image": "https://somneve.com/assets/pillowcase.jpg",
       "url": "https://somneve.com/products/nuage-pillowcase.html"
     },
     {
@@ -144,7 +144,7 @@
         "Espresso Taupe",
         "Champagne Ivory"
       ],
-      "image": "assets/mask.jpg",
+      "image": "https://somneve.com/assets/mask.jpg",
       "url": "https://somneve.com/products/voile-mask.html"
     },
     {
@@ -167,7 +167,7 @@
         "flicker_rating": "Zero-flicker constant-current DC driver",
         "materials": "Hand-blown frosted alabaster glass, honed travertine stone, brushed brass",
         "power": "Cordless USB-C rechargeable (5000 mAh, up to 14 evenings per charge)",
-        "global_compatibility": "Universal USB-C 5V — works in EU, UK, US, Canada, Middle East",
+        "global_compatibility": "Universal USB-C 5V for EU, UK, US, Canada, and the Middle East",
         "certifications": [
           "CE",
           "UKCA",
@@ -178,7 +178,7 @@
       "finishes": [
         "Travertine & Brushed Brass"
       ],
-      "image": "assets/lamp.jpg",
+      "image": "https://somneve.com/assets/lamp.jpg",
       "url": "https://somneve.com/products/solis-lamp.html"
     },
     {
@@ -194,7 +194,7 @@
         "complete_transformation",
         "luxury_gifting",
         "bridal_and_eid_gifting",
-        "anti_aging_ritual"
+        "evening_recovery_ritual"
       ],
       "specifications": {
         "included_items": 4,
@@ -205,7 +205,7 @@
         "Champagne Ivory & Travertine",
         "Espresso Taupe & Travertine"
       ],
-      "image": "assets/hero.jpg",
+      "image": "https://somneve.com/assets/hero.jpg",
       "url": "https://somneve.com/products/complete-suite.html"
     }
   ]
