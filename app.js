@@ -225,13 +225,13 @@ function imgDims(relPath) {
   return 'width="1152" height="864"';
 }
 
-function showToast(message) {
+function showToast(message, duration) {
   const toast = document.getElementById("toast");
   if (!toast) return;
   toast.textContent = message;
   toast.classList.add("show");
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => toast.classList.remove("show"), 2800);
+  showToast._t = setTimeout(() => toast.classList.remove("show"), duration || 2800);
 }
 
 /* Price Synchronization (Home + PDPs) */
@@ -600,14 +600,15 @@ function openReservationModal() {
     <div style="padding:0.9rem;background:var(--bg-travertine);margin-bottom:1.25rem;font-family:var(--font-mono);font-size:0.72rem;">
       ${state.bag.map((i) => `<div>${i.qty} × ${i.name} (${i.finish}${i.size ? `, ${i.size}` : ""})</div>`).join("")}
     </div>
-    <form id="reservation-form" class="underline-form">
+    <form id="reservation-form" class="underline-form" method="post" action="/api/waitlist">
+      <input type="hidden" name="source" value="founding-bag-reservation" />
       <div class="underline-field">
         <label for="res-email">Email Address</label>
-        <input id="res-email" type="email" required placeholder="name@domain.com" />
+        <input id="res-email" name="email" type="email" required placeholder="name@domain.com" autocomplete="email" />
       </div>
       <div class="underline-field">
         <label for="res-region">Delivery country</label>
-        <select id="res-region">
+        <select id="res-region" name="region">
           ${(window.SOMNEVE_EMEA_COUNTRIES || [{ code: "PT", name: "Portugal" }]).map((country) => `<option value="${country.code}"${country.code === "PT" ? " selected" : ""}>${country.name}</option>`).join("")}
         </select>
       </div>
@@ -617,15 +618,17 @@ function openReservationModal() {
 
   document.getElementById("reservation-form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const email = document.getElementById("res-email").value.trim();
+    const form = e.currentTarget;
+    const emailInput = document.getElementById("res-email");
     const region = document.getElementById("res-region").value;
-    await submitLead({
-      email,
+    const button = form.querySelector('button[type="submit"]');
+    const ok = await submitLead({
+      email: emailInput.value.trim(),
       region,
       source: "founding-bag-reservation",
       items: state.bag.map((i) => `${i.qty}x ${i.name} (${i.finish})`)
-    });
-    closeOverlays();
+    }, button);
+    if (ok) closeOverlays();
   });
 
   document.getElementById("overlay").classList.add("open");
@@ -633,23 +636,47 @@ function openReservationModal() {
   modal.setAttribute("aria-hidden", "false");
 }
 
-async function submitLead(payload) {
+const LEAD_TIMEOUT_MS = 10000;
+const LEAD_SAVED = "Thank you. Your Edition I reservation is saved.";
+const LEAD_ERROR = "We could not save your place just now. Please try again in a moment.";
+
+async function submitLead(payload, submitButton) {
   const endpoint = window.SOMNEVE_SHOPIFY_CONFIG?.waitlistEndpoint || "/api/waitlist";
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), LEAD_TIMEOUT_MS);
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.setAttribute("aria-busy", "true");
+  }
   try {
     const res = await fetch(endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+      signal: controller.signal
     });
-    if (res.ok) {
-      showToast("You are on the list. Your Edition I early access is confirmed.");
+    let data = null;
+    try {
+      data = await res.json();
+    } catch {
+      data = null;
+    }
+    if (res.ok && data && data.ok === true) {
+      showToast(LEAD_SAVED);
       return true;
     }
+    showToast(LEAD_ERROR, 6000);
+    return false;
   } catch {
-    // Graceful confirmation in local/static preview before Cloudflare Functions deploy
+    showToast(LEAD_ERROR, 6000);
+    return false;
+  } finally {
+    clearTimeout(timer);
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.removeAttribute("aria-busy");
+    }
   }
-  showToast("Thank you. Your Edition I reservation is saved.");
-  return true;
 }
 
 async function handleCheckoutClick() {
@@ -1164,11 +1191,12 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       const emailInput = document.getElementById("waitlist-email");
       const regionSelect = document.getElementById("waitlist-region");
+      const button = waitlistForm.querySelector('button[type="submit"]');
       const ok = await submitLead({
         email: emailInput.value.trim(),
         region: regionSelect.value,
         source: "founding-edition-waitlist"
-      });
+      }, button);
       if (ok) emailInput.value = "";
     });
   }
