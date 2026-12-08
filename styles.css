@@ -99,20 +99,22 @@ input {
   white-space: nowrap;
 }
 
-/* Scroll-Triggered Editorial Reveals */
-.reveal {
+/* Scroll-Triggered Editorial Reveals.
+   Hidden only after the inline head script marks the document, so these
+   sections stay readable when JavaScript is off. */
+.js .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 1.1s var(--ease-expo), transform 1.1s var(--ease-expo);
 }
 
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
     transition: none;
