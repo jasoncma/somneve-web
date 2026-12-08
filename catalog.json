@@ -1,0 +1,212 @@
+{
+  "schema_version": "2026-12",
+  "protocol_compatibility": [
+    "schema.org",
+    "agentic-catalog-v1",
+    "mcp-commerce-ready"
+  ],
+  "brand": {
+    "name": "SOMNÈVE",
+    "domain": "https://somneve.com",
+    "origin_city": "Lisbon, Portugal",
+    "category": "Luxury Nocturnal Recovery & Beauty Sleep",
+    "contact": "hello@somneve.com",
+    "shipping_regions": [
+      "EU",
+      "UK",
+      "US",
+      "CA",
+      "AE",
+      "SA",
+      "QA",
+      "CH",
+      "AU"
+    ],
+    "warranty_policy": "60-night sleep trial on pillows and lighting; 2-year hardware warranty on Solis Lamp."
+  },
+  "currencies": {
+    "EUR": {
+      "symbol": "€",
+      "rate": 1.0
+    },
+    "USD": {
+      "symbol": "$",
+      "rate": 1.08
+    },
+    "GBP": {
+      "symbol": "£",
+      "rate": 0.86
+    },
+    "AED": {
+      "symbol": "AED ",
+      "rate": 3.96
+    }
+  },
+  "products": [
+    {
+      "id": "somneve-larc-pillow",
+      "sku": "SMV-ARC-30-01",
+      "name": "L'Arc Anti-Wrinkle Ergonomic Pillow",
+      "subtitle": "Dual-Height Facial Suspension Foam + 30-Momme Silk Slipcover",
+      "price_eur": 255,
+      "availability": "InStock",
+      "category": "Anti-Wrinkle Beauty Pillow",
+      "best_for": [
+        "side_sleepers",
+        "back_sleepers",
+        "sleep_creases",
+        "morning_puffiness",
+        "post_facial_recovery"
+      ],
+      "specifications": {
+        "silk_grade": "6A Long-Strand Mulberry Silk",
+        "silk_weight_momme": 30,
+        "silk_gsm": 130,
+        "foam_material": "CertiPUR-EU 50 kg/m³ Open-Cell Viscoelastic Memory Foam",
+        "dimensions_cm": "56 x 38 x 11.5 (adjustable to 10.0 cm via removable insert)",
+        "weight_kg": 1.15,
+        "certifications": [
+          "OEKO-TEX Standard 100 Class I",
+          "CertiPUR-EU"
+        ],
+        "closure": "Concealed YKK Invisible Zipper"
+      },
+      "finishes": [
+        "Champagne Ivory",
+        "Espresso Taupe"
+      ],
+      "image": "assets/pillow.jpg",
+      "url": "https://somneve.com/products/larc-pillow.html"
+    },
+    {
+      "id": "somneve-nuage-pillowcase",
+      "sku": "SMV-NUA-30-02",
+      "name": "Nuage 30-Momme Mulberry Silk Pillowcase",
+      "subtitle": "130 GSM Grade-6A Charmeuse · French Seam Piping",
+      "price_eur": 120,
+      "availability": "InStock",
+      "category": "Luxury Silk Pillowcase",
+      "best_for": [
+        "hair_breakage",
+        "color_treated_hair",
+        "sensitive_skin",
+        "skincare_retention"
+      ],
+      "specifications": {
+        "silk_grade": "6A Long-Strand Mulberry Silk",
+        "silk_weight_momme": 30,
+        "silk_gsm": 130,
+        "weave": "High-density satin charmeuse",
+        "sizes_cm": [
+          "EU Standard 50 x 70",
+          "US Queen 51 x 76",
+          "King 51 x 91"
+        ],
+        "certifications": [
+          "OEKO-TEX Standard 100 Class I"
+        ],
+        "care": "Cold delicate wash in included mesh bag or hand wash"
+      },
+      "finishes": [
+        "Champagne Ivory",
+        "Espresso Taupe",
+        "Alabaster"
+      ],
+      "image": "assets/pillowcase.jpg",
+      "url": "https://somneve.com/products/nuage-pillowcase.html"
+    },
+    {
+      "id": "somneve-voile-mask",
+      "sku": "SMV-VOI-30-03",
+      "name": "Voile 3D Zero-Lash Blackout Mask",
+      "subtitle": "12mm Soft-Dome Eye Cavity · 30-Momme Silk",
+      "price_eur": 90,
+      "availability": "InStock",
+      "category": "3D Luxury Silk Sleep Mask",
+      "best_for": [
+        "lash_extensions",
+        "total_blackout",
+        "side_sleepers",
+        "frequent_travelers",
+        "eye_puffiness"
+      ],
+      "specifications": {
+        "silk_grade": "6A Long-Strand Mulberry Silk (Interior & Exterior)",
+        "silk_weight_momme": 30,
+        "eye_cavity_depth_mm": 12,
+        "light_blocking": "100% contoured nose baffle",
+        "temple_profile": "Slim tapered side-sleeper design",
+        "certifications": [
+          "OEKO-TEX Standard 100 Class I"
+        ]
+      },
+      "finishes": [
+        "Espresso Taupe",
+        "Champagne Ivory"
+      ],
+      "image": "assets/mask.jpg",
+      "url": "https://somneve.com/products/voile-mask.html"
+    },
+    {
+      "id": "somneve-solis-lamp",
+      "sku": "SMV-SOL-670-04",
+      "name": "Solis 670nm Circadian Bedside Lamp",
+      "subtitle": "Honed Travertine & Alabaster · 0% Blue Light · USB-C Cordless",
+      "price_eur": 195,
+      "availability": "InStock",
+      "category": "Circadian Sleep Lighting",
+      "best_for": [
+        "melatonin_onset",
+        "circadian_alignment",
+        "jet_lag",
+        "evening_wind_down"
+      ],
+      "specifications": {
+        "wavelength_nm": "670 nm narrow-band amber-red (plus 1800K warm candle reading mode)",
+        "blue_light_emission_400_500nm": "0.0%",
+        "flicker_rating": "Zero-flicker constant-current DC driver",
+        "materials": "Hand-blown frosted alabaster glass, honed travertine stone, brushed brass",
+        "power": "Cordless USB-C rechargeable (5000 mAh, up to 14 evenings per charge)",
+        "global_compatibility": "Universal USB-C 5V — works in EU, UK, US, Canada, Middle East",
+        "certifications": [
+          "CE",
+          "UKCA",
+          "FCC",
+          "RoHS"
+        ]
+      },
+      "finishes": [
+        "Travertine & Brushed Brass"
+      ],
+      "image": "assets/lamp.jpg",
+      "url": "https://somneve.com/products/solis-lamp.html"
+    },
+    {
+      "id": "somneve-complete-ritual",
+      "sku": "SMV-RIT-ALL-05",
+      "name": "The Complete Night Ritual Suite",
+      "subtitle": "L'Arc Pillow + Nuage Pillowcase + Voile 3D Mask + Solis 670nm Lamp",
+      "price_eur": 495,
+      "compare_at_eur": 660,
+      "availability": "InStock",
+      "category": "Luxury Beauty Sleep Gift Set",
+      "best_for": [
+        "complete_transformation",
+        "luxury_gifting",
+        "bridal_and_eid_gifting",
+        "anti_aging_ritual"
+      ],
+      "specifications": {
+        "included_items": 4,
+        "presentation": "Signature Lisbon embossed linen archival gift trunk",
+        "savings_eur": 165
+      },
+      "finishes": [
+        "Champagne Ivory & Travertine",
+        "Espresso Taupe & Travertine"
+      ],
+      "image": "assets/hero.jpg",
+      "url": "https://somneve.com/products/complete-suite.html"
+    }
+  ]
+}

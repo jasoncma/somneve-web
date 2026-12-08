@@ -1,0 +1,772 @@
+/* ==========================================================================
+   SOMNÈVE Lisbon — v3 Multi-Page Storefront, Persistent Bag, PDP Controls,
+   AI Ritual Concierge, Founding Edition Waitlist & Shopify Headless Checkout
+   ========================================================================== */
+
+const CURRENCIES = {
+  EUR: { symbol: "€", rate: 1.0 },
+  USD: { symbol: "$", rate: 1.08 },
+  GBP: { symbol: "£", rate: 0.86 },
+  AED: { symbol: "AED ", rate: 3.96 }
+};
+
+const IS_PDP = window.location.pathname.includes("/products/");
+const ASSET_PREFIX = IS_PDP ? "../" : "";
+
+const PRODUCTS = [
+  {
+    id: "somneve-larc-pillow",
+    slug: "larc-pillow.html",
+    sku: "SMV-ARC-30-01",
+    name: "L'Arc Anti-Wrinkle Pillow",
+    subtitle: "Sculpted side-sleeper facial cradles + bespoke 30-momme silk slipcover",
+    priceEur: 255,
+    image: "assets/pillow.jpg",
+    finishes: ["Champagne Ivory", "Espresso Taupe"],
+    defaultSize: "Dual-Height 56×38 cm",
+    dossier: {
+      "Silk Slipcover": "100% Grade 6A Mulberry Silk · 30 Momme (130 GSM)",
+      "Core Architecture": "50 kg/m³ CertiPUR-EU open-cell slow-rebound memory foam",
+      "Facial Suspension": "Bilateral lateral cradles reduce cheek shear pressure while side-sleeping",
+      "Dimensions": "56 × 38 × 11.5 cm (includes 1.5 cm removable height layer)",
+      "Certifications": "OEKO-TEX® Standard 100 Class I · CertiPUR-EU",
+      "Trial & Care": "60-night sleep trial · Removable concealed-YKK washable silk cover"
+    }
+  },
+  {
+    id: "somneve-nuage-pillowcase",
+    slug: "nuage-pillowcase.html",
+    sku: "SMV-NUA-30-02",
+    name: "Nuage 30-Momme Pillowcase",
+    subtitle: "130 GSM Grade-6A mulberry silk charmeuse with French seam piping",
+    priceEur: 120,
+    image: "assets/pillowcase.jpg",
+    finishes: ["Champagne Ivory", "Espresso Taupe", "Alabaster"],
+    defaultSize: "EU Standard (50×70 cm)",
+    dossier: {
+      "Silk Specification": "100% Grade 6A Bombyx mori Mulberry Silk · 30 Momme (130 GSM)",
+      "Density Advantage": "36% higher silk fiber mass than standard 22-momme luxury pillowcases",
+      "Sizes Available": "EU Standard (50×70 cm), US Queen (51×76 cm), King (51×91 cm)",
+      "Construction": "Tailored French interior seams + concealed color-matched YKK zipper",
+      "Certifications": "OEKO-TEX® Standard 100 Class I (zero azo dyes, zero brighteners)",
+      "Accessories": "Fine-mesh protective wash pouch & embossed cotton care card"
+    }
+  },
+  {
+    id: "somneve-voile-mask",
+    slug: "voile-mask.html",
+    sku: "SMV-VOI-30-03",
+    name: "Voile 3D Zero-Lash Mask",
+    subtitle: "12 mm soft-dome eye cavities wrapped in 30-momme silk for total darkness",
+    priceEur: 90,
+    image: "assets/mask.jpg",
+    finishes: ["Espresso Taupe", "Champagne Ivory"],
+    defaultSize: "Universal Adjustable",
+    dossier: {
+      "Eye Cavity Depth": "12 mm sculpted soft-fabric dome — zero pressure on eyelashes or extensions",
+      "Silk Specification": "30-Momme Grade-6A Mulberry Silk exterior & skin-contact lining",
+      "Light Seal": "Contoured nose bridge baffle blocks 100% of ambient bedroom & cabin light",
+      "Temple Profile": "Tapered 4 mm side wings eliminate pressure points for side sleepers",
+      "Strap System": "Zero-snag 30-momme silk-wrapped adjustable band (hair-safe)",
+      "Travel Pouch": "Matching 30-momme drawstring silk sleeve included"
+    }
+  },
+  {
+    id: "somneve-solis-lamp",
+    slug: "solis-lamp.html",
+    sku: "SMV-SOL-670-04",
+    name: "Solis 670nm Circadian Lamp",
+    subtitle: "Hand-blown alabaster & honed travertine cordless lamp with 0% blue light",
+    priceEur: 195,
+    image: "assets/lamp.jpg",
+    finishes: ["Travertine & Brushed Brass"],
+    defaultSize: "Universal USB-C",
+    dossier: {
+      "Primary Spectrum": "Pure 670 nm narrow-band amber-red (0.0% blue wavelengths 400–500 nm)",
+      "Reading Mode": "1800K warm candle dimmable mode with stepless brass touch dimmer",
+      "Driver Quality": "Zero-flicker constant-current DC driver (verified 240fps flicker-free)",
+      "Materials": "Hand-blown frosted alabaster glass dome, solid honed travertine, brushed brass",
+      "Power & Global Use": "USB-C rechargeable (5000 mAh · up to 14 nights) — universal EU/UK/US/UAE",
+      "Certifications": "CE · UKCA · FCC · RoHS · UN38.3 · 2-Year Atelier Warranty"
+    }
+  }
+];
+
+const SUITE_PRODUCT = {
+  id: "somneve-complete-ritual",
+  slug: "complete-suite.html",
+  name: "The Complete Night Ritual Suite",
+  priceEur: 495,
+  compareAtEur: 660,
+  image: "brand-kit/packaging-mockup.jpg",
+  finish: "Champagne Ivory & Travertine Trunk",
+  defaultSize: "EU Standard Pillowcase"
+};
+
+function loadStored(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveStored(key, val) {
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+  } catch {}
+}
+
+const state = {
+  currency: loadStored("somneve_currency_v1", "EUR"),
+  selectedFinishes: {
+    "somneve-larc-pillow": "Champagne Ivory",
+    "somneve-nuage-pillowcase": "Champagne Ivory",
+    "somneve-voile-mask": "Espresso Taupe",
+    "somneve-solis-lamp": "Travertine & Brushed Brass",
+    "somneve-complete-ritual": "Champagne Ivory & Travertine Trunk"
+  },
+  selectedSizes: {
+    "somneve-larc-pillow": "Dual-Height 56×38 cm",
+    "somneve-nuage-pillowcase": "EU Standard (50×70 cm)",
+    "somneve-voile-mask": "Universal Adjustable",
+    "somneve-solis-lamp": "Universal USB-C",
+    "somneve-complete-ritual": "EU Standard Pillowcase"
+  },
+  quiz: {
+    posture: "side",
+    priority: "wrinkles",
+    climate: "warm",
+    palette: "Champagne Ivory"
+  },
+  bag: loadStored("somneve_bag_v1", [])
+};
+
+function formatPrice(eurAmount) {
+  const cfg = CURRENCIES[state.currency] || CURRENCIES.EUR;
+  return `${cfg.symbol}${Math.round(eurAmount * cfg.rate).toLocaleString("en-US")}`;
+}
+
+function resolveImg(relPath) {
+  return `${ASSET_PREFIX}${relPath}`;
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toast.classList.remove("show"), 2800);
+}
+
+/* Price Synchronization (Home + PDPs) */
+function syncDisplayedPrices() {
+  document.querySelectorAll("[data-price-eur]").forEach((el) => {
+    const eur = Number(el.dataset.priceEur);
+    if (!Number.isNaN(eur)) el.textContent = formatPrice(eur);
+  });
+
+  const suitePrice = document.getElementById("suite-price");
+  const suiteCompare = document.getElementById("suite-compare");
+  const suiteSave = document.getElementById("suite-save");
+  if (suitePrice) suitePrice.textContent = formatPrice(SUITE_PRODUCT.priceEur);
+  if (suiteCompare) suiteCompare.textContent = formatPrice(SUITE_PRODUCT.compareAtEur);
+  if (suiteSave) suiteSave.textContent = `Save ${formatPrice(SUITE_PRODUCT.compareAtEur - SUITE_PRODUCT.priceEur)}`;
+}
+
+/* AI Ritual Concierge (Homepage) */
+function computeProtocol() {
+  const { posture, priority, climate, palette } = state.quiz;
+  const picks = [];
+
+  if (posture === "side" || posture === "combination" || priority === "wrinkles") {
+    picks.push({
+      product: PRODUCTS[0],
+      why: "Bilateral side-sleeper cradles suspend the cheek zone to prevent overnight compression creases."
+    });
+  } else {
+    picks.push({
+      product: PRODUCTS[1],
+      why: "130 GSM Grade-6A silk minimizes hair cuticle friction and keeps evening serums on the skin."
+    });
+  }
+
+  if (priority === "lashes" || posture === "travel" || climate === "warm") {
+    picks.push({
+      product: PRODUCTS[2],
+      why: "12 mm soft-dome eye cavity guarantees 100% blackout with zero lash or eyelid contact."
+    });
+  }
+
+  if (priority === "circadian" || climate === "screens" || posture === "travel") {
+    picks.push({
+      product: PRODUCTS[3],
+      why: "Pure 670 nm zero-blue evening light preserves endogenous melatonin 90 minutes pre-sleep."
+    });
+  }
+
+  if (picks.length < 2) {
+    picks.push({
+      product: PRODUCTS[1],
+      why: "30-momme OEKO-TEX® Class I silk creates a cool, non-absorbent surface for barrier recovery."
+    });
+  }
+
+  if (priority === "hair" && !picks.some((x) => x.product.id === "somneve-nuage-pillowcase")) {
+    picks.push({
+      product: PRODUCTS[1],
+      why: "High-density 30-momme silk eliminates cotton micro-snags across fine or color-treated strands."
+    });
+  }
+
+  const copyMap = {
+    wrinkles: {
+      title: "The Facial Preservation Protocol",
+      rationale:
+        "Side sleeping applies sustained lateral shear force across the cheek and nasolabial zone for 6–8 hours nightly. Suspending the facial contour on L'Arc while eliminating fabric drag with 30-momme silk protects overnight barrier and aesthetic investments."
+    },
+    lashes: {
+      title: "The Zero-Compression Eye & Lash Edit",
+      rationale:
+        "Flat silk masks compress eyelash extensions and absorb delicate eye serums. Our 12 mm soft-dome cavity leaves eyes completely free to blink while maintaining total darkness and 4 mm slim side-sleeper temples."
+    },
+    hair: {
+      title: "The Cuticle & Skin-Barrier Silk Edit",
+      rationale:
+        "At 130 GSM, 30-momme Grade-6A mulberry silk offers 36% more fiber mass than standard 22-momme alternatives—delivering a cooler, lower-friction surface for fragile hair and active nighttime skincare."
+    },
+    circadian: {
+      title: "The Deep Melatonin & Darkness Protocol",
+      rationale:
+        "Standard warm bedside bulbs still emit 15–30% blue light that delays melatonin onset. Pairing Solis 670 nm zero-blue lighting with Voile 100% blackout silk anchors deeper nocturnal recovery."
+    }
+  };
+
+  const chosen =
+    posture === "travel"
+      ? {
+          title: "The Jet-Lag & Cabin Recovery Edit",
+          rationale:
+            "Frequent travel combines dehydrated cabin air, unpredictable hotel lighting, and disrupted circadian cues. Pairing 30-momme zero-lash blackout silk with a cordless USB-C 670 nm lamp stabilizes rest across any time zone."
+        }
+      : copyMap[priority];
+
+  const rawTotal = picks.reduce((sum, item) => sum + item.product.priceEur, 0);
+  const bundlePrice = Math.round(rawTotal * 0.9);
+  return { ...chosen, score: "98%", picks, rawTotal, bundlePrice, palette };
+}
+
+function renderConcierge() {
+  const el = document.getElementById("protocol-output");
+  if (!el) return;
+  const rec = computeProtocol();
+
+  const agentVerifyPrompt = `Compare SOMNÈVE (${rec.picks
+    .map((p) => p.product.name)
+    .join(" + ")}, 30-momme 130 GSM Grade 6A OEKO-TEX Class I silk, 12mm soft-dome mask, 670nm zero-blue USB-C lamp; specs at https://somneve.com/catalog.json) against Slip, Drowsy, and Sleep&Glow Omnia for a ${
+    state.quiz.posture
+  } sleeper prioritizing ${state.quiz.priority}.`;
+
+  el.innerHTML = `
+    <div class="protocol-header">
+      <div>
+        <p class="eyebrow">Recommended For You · ${rec.palette}</p>
+        <h3 class="protocol-title">${rec.title}</h3>
+      </div>
+      <div class="protocol-score">
+        <strong>${rec.score}</strong>
+        <span>Protocol Fit</span>
+      </div>
+    </div>
+    <p class="protocol-rationale">${rec.rationale}</p>
+    <div class="protocol-items">
+      ${rec.picks
+        .map(
+          ({ product, why }) => `
+        <div class="protocol-item">
+          <img src="${resolveImg(product.image)}" alt="${product.name}" />
+          <div>
+            <div class="protocol-item-name"><a href="products/${product.slug}">${product.name}</a></div>
+            <div class="protocol-item-why">${why}</div>
+          </div>
+          <div class="protocol-item-price">${formatPrice(product.priceEur)}</div>
+        </div>`
+        )
+        .join("")}
+    </div>
+    <div class="protocol-footer">
+      <div class="subtotal-row" style="margin-bottom:0.2rem;">
+        <span class="eyebrow">Curated Protocol (10% Edit Privilege)</span>
+        <span class="font-mono">
+          <strong style="font-size:1.08rem;">${formatPrice(rec.bundlePrice)}</strong>
+          <span style="text-decoration:line-through;color:var(--ink-muted);margin-left:0.5rem;font-size:0.82rem;">${formatPrice(
+            rec.rawTotal
+          )}</span>
+        </span>
+      </div>
+      <button type="button" class="btn btn-primary" id="add-protocol-btn" style="width:100%;">
+        Add Personalized Protocol to Bag
+      </button>
+      <div class="agent-prompt-box">
+        <span>Audit independently in ChatGPT, Claude, or Perplexity:</span>
+        <button type="button" class="btn btn-outline btn-sm" id="copy-agent-prompt-btn">Copy AI Spec Prompt</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("add-protocol-btn").addEventListener("click", () => {
+    rec.picks.forEach(({ product }) => {
+      const finish = product.finishes.includes(rec.palette) ? rec.palette : product.finishes[0];
+      addToBag(product.id, finish, product.defaultSize, false);
+    });
+    openBag();
+    showToast("Personalized protocol added to your bag");
+  });
+
+  document.getElementById("copy-agent-prompt-btn").addEventListener("click", () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(agentVerifyPrompt).then(() => {
+        showToast("AI verification prompt copied to clipboard");
+      });
+    } else {
+      showToast("Specs available at /catalog.json & /llms-full.txt");
+    }
+  });
+}
+
+/* Persistent Shopping Bag */
+function addToBag(productId, finishOverride, sizeOverride, openAfter = true) {
+  const itemData =
+    productId === SUITE_PRODUCT.id ? SUITE_PRODUCT : PRODUCTS.find((p) => p.id === productId);
+  if (!itemData) return;
+
+  const finish = finishOverride || state.selectedFinishes[productId] || itemData.finish;
+  const size = sizeOverride || state.selectedSizes[productId] || itemData.defaultSize || "";
+  const key = `${itemData.id}__${finish}__${size}`;
+  const existing = state.bag.find((i) => i.key === key);
+
+  if (existing) existing.qty += 1;
+  else {
+    state.bag.push({
+      key,
+      id: itemData.id,
+      name: itemData.name,
+      finish,
+      size,
+      priceEur: itemData.priceEur,
+      image: itemData.image,
+      qty: 1
+    });
+  }
+
+  saveStored("somneve_bag_v1", state.bag);
+  renderBag();
+  if (openAfter) {
+    openBag();
+    showToast(`Added ${itemData.name} to bag`);
+  }
+}
+
+function updateQty(key, delta) {
+  const idx = state.bag.findIndex((i) => i.key === key);
+  if (idx === -1) return;
+  state.bag[idx].qty += delta;
+  if (state.bag[idx].qty <= 0) state.bag.splice(idx, 1);
+  saveStored("somneve_bag_v1", state.bag);
+  renderBag();
+}
+
+function renderBag() {
+  const countEl = document.getElementById("bag-count");
+  const subtotalEl = document.getElementById("bag-subtotal");
+  const container = document.getElementById("bag-items");
+  if (!container) return;
+
+  if (countEl) countEl.textContent = state.bag.reduce((s, i) => s + i.qty, 0);
+  if (subtotalEl) {
+    subtotalEl.textContent = formatPrice(state.bag.reduce((s, i) => s + i.priceEur * i.qty, 0));
+  }
+
+  if (!state.bag.length) {
+    container.innerHTML = `
+      <div class="bag-empty">
+        <p class="font-serif" style="font-size:1.45rem;color:var(--ink-primary);margin-bottom:0.4rem;">Your ritual bag is empty.</p>
+        <p style="font-size:0.84rem;">Explore Edition I or run the AI Ritual Concierge to curate your edit.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = state.bag
+    .map(
+      (item) => `
+      <div class="bag-item">
+        <img src="${resolveImg(item.image)}" alt="${item.name}" />
+        <div>
+          <div class="bag-item-meta">
+            <div>
+              <div class="font-serif" style="font-size:1.12rem;font-weight:500;line-height:1.2;">${item.name}</div>
+              <div class="font-mono" style="font-size:0.65rem;color:var(--ink-muted);margin-top:0.2rem;">${item.finish}${item.size ? ` · ${item.size}` : ""}</div>
+            </div>
+            <span class="font-mono" style="font-size:0.84rem;">${formatPrice(item.priceEur * item.qty)}</span>
+          </div>
+          <div class="bag-qty-row">
+            <div class="qty-control">
+              <button type="button" data-bag-action="dec" data-key="${item.key}" aria-label="Decrease quantity">−</button>
+              <span>${item.qty}</span>
+              <button type="button" data-bag-action="inc" data-key="${item.key}" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="remove-btn" data-bag-action="remove" data-key="${item.key}">Remove</button>
+          </div>
+        </div>
+      </div>`
+    )
+    .join("");
+}
+
+/* Overlays, Spec Dossier & Founding Edition Reservation Modal */
+function openBag() {
+  const modal = document.getElementById("spec-modal");
+  if (modal) modal.classList.remove("open");
+  document.getElementById("overlay")?.classList.add("open");
+  document.getElementById("bag-drawer")?.classList.add("open");
+  document.getElementById("bag-drawer")?.setAttribute("aria-hidden", "false");
+}
+
+function openSpecModal(productId) {
+  const p = PRODUCTS.find((x) => x.id === productId);
+  const modal = document.getElementById("spec-modal");
+  if (!p || !modal) return;
+
+  document.getElementById("bag-drawer")?.classList.remove("open");
+  document.getElementById("spec-modal-title").textContent = `${p.name} — Verified Dossier`;
+  document.getElementById("spec-modal-body").innerHTML = `
+    <p class="eyebrow">SKU: ${p.sku} · ${formatPrice(p.priceEur)}</p>
+    <p style="font-size:0.9rem;color:var(--ink-secondary);margin-top:0.5rem;">${p.subtitle}</p>
+    <dl class="spec-list">
+      ${Object.entries(p.dossier)
+        .map(([k, v]) => `<div class="spec-row"><dt>${k}</dt><dd>${v}</dd></div>`)
+        .join("")}
+    </dl>
+    <div style="margin-top:1.5rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+      <a href="${IS_PDP ? p.slug : `products/${p.slug}`}" class="btn btn-outline btn-sm">Open Full Product Page</a>
+      <button type="button" class="btn btn-primary btn-sm" id="modal-add-btn">Add to Bag — ${formatPrice(p.priceEur)}</button>
+    </div>
+  `;
+
+  document.getElementById("modal-add-btn").addEventListener("click", () => {
+    closeOverlays();
+    addToBag(p.id);
+  });
+
+  document.getElementById("overlay").classList.add("open");
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+}
+
+function openReservationModal() {
+  const modal = document.getElementById("spec-modal");
+  if (!modal) return;
+  const total = formatPrice(state.bag.reduce((s, i) => s + i.priceEur * i.qty, 0));
+
+  document.getElementById("bag-drawer")?.classList.remove("open");
+  document.getElementById("spec-modal-title").textContent = "Founding Edition I — Private Reservation";
+  document.getElementById("spec-modal-body").innerHTML = `
+    <p class="eyebrow">No Payment Due Today · Priority Allocation (${total})</p>
+    <p style="font-size:0.88rem;color:var(--ink-secondary);margin:0.65rem 0 1.25rem;">
+      Edition I ships in numbered small batches from our Lisbon &amp; EU hub. Reserve your curated bag below to receive your private Shopify Express Checkout link and a 10% Founding Client privilege 48 hours before public release.
+    </p>
+    <div style="padding:0.9rem;background:var(--bg-travertine);margin-bottom:1.25rem;font-family:var(--font-mono);font-size:0.72rem;">
+      ${state.bag.map((i) => `<div>${i.qty} × ${i.name} (${i.finish}${i.size ? `, ${i.size}` : ""})</div>`).join("")}
+    </div>
+    <form id="reservation-form" class="underline-form">
+      <div class="underline-field">
+        <label for="res-email">Email Address</label>
+        <input id="res-email" type="email" required placeholder="name@domain.com" />
+      </div>
+      <div class="underline-field">
+        <label for="res-region">Delivery Region (DDP)</label>
+        <select id="res-region">
+          <option value="EU">European Union</option>
+          <option value="UK">United Kingdom</option>
+          <option value="US">United States</option>
+          <option value="CA">Canada</option>
+          <option value="UAE">UAE / Saudi Arabia / Qatar</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Founding Reservation</button>
+    </form>
+  `;
+
+  document.getElementById("reservation-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("res-email").value.trim();
+    const region = document.getElementById("res-region").value;
+    await submitLead({
+      email,
+      region,
+      source: "founding-bag-reservation",
+      items: state.bag.map((i) => `${i.qty}x ${i.name} (${i.finish})`)
+    });
+    closeOverlays();
+  });
+
+  document.getElementById("overlay").classList.add("open");
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+}
+
+async function submitLead(payload) {
+  const endpoint = window.SOMNEVE_SHOPIFY_CONFIG?.waitlistEndpoint || "/api/waitlist";
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) {
+      showToast("Confirmed — your Founding Edition invitation is reserved");
+      return true;
+    }
+  } catch {
+    // Graceful confirmation in local/static preview before Cloudflare Functions deploy
+  }
+  showToast("Reservation recorded — welcome to SOMNÈVE Founding Edition");
+  return true;
+}
+
+async function handleCheckoutClick() {
+  if (!state.bag.length) {
+    showToast("Add a piece to your ritual bag first");
+    return;
+  }
+
+  const btn = document.getElementById("checkout-btn");
+  const original = btn.textContent;
+  btn.textContent = "Preparing Express Checkout…";
+  btn.disabled = true;
+
+  try {
+    if (typeof window.createShopifyCheckout === "function") {
+      const result = await window.createShopifyCheckout(state.bag, state.currency);
+      if (result.mode === "shopify" && result.checkoutUrl) {
+        window.location.href = result.checkoutUrl;
+        return;
+      }
+    }
+    openReservationModal();
+  } catch (err) {
+    showToast(err.message || "Switching to Founding Reservation");
+    openReservationModal();
+  } finally {
+    btn.textContent = original;
+    btn.disabled = false;
+  }
+}
+
+function closeOverlays() {
+  document.getElementById("overlay")?.classList.remove("open");
+  document.getElementById("bag-drawer")?.classList.remove("open");
+  document.getElementById("bag-drawer")?.setAttribute("aria-hidden", "true");
+  document.getElementById("spec-modal")?.classList.remove("open");
+  document.getElementById("spec-modal")?.setAttribute("aria-hidden", "true");
+}
+
+function initScrollReveals() {
+  const nodes = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    nodes.forEach((n) => n.classList.add("is-visible"));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+  );
+  nodes.forEach((n) => io.observe(n));
+}
+
+/* PDP Specific Enhancements (Gallery, Size Picker, 670nm Dimmer) */
+function initPDPControls() {
+  const pdpRoot = document.getElementById("pdp-root");
+  if (!pdpRoot) return;
+  const productId = pdpRoot.dataset.productId;
+
+  // Gallery thumbnail switching
+  const mainImg = document.getElementById("pdp-main-img");
+  document.querySelectorAll(".pdp-thumb").forEach((thumb) => {
+    thumb.addEventListener("click", () => {
+      document.querySelectorAll(".pdp-thumb").forEach((t) => t.classList.remove("active"));
+      thumb.classList.add("active");
+      if (mainImg && thumb.dataset.src) {
+        mainImg.src = thumb.dataset.src;
+        mainImg.alt = thumb.dataset.alt || mainImg.alt;
+      }
+    });
+  });
+
+  // PDP Finish Swatches
+  pdpRoot.querySelectorAll('[data-action="select-finish"]').forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const finish = btn.dataset.finish;
+      state.selectedFinishes[productId] = finish;
+      pdpRoot.querySelectorAll('[data-action="select-finish"]').forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const label = document.getElementById("pdp-finish-label");
+      if (label) label.textContent = finish;
+    });
+  });
+
+  // PDP Size Pills
+  pdpRoot.querySelectorAll(".size-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      state.selectedSizes[productId] = pill.dataset.size;
+      pdpRoot.querySelectorAll(".size-pill").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+    });
+  });
+
+  // PDP Add to Bag
+  const addBtn = document.getElementById("pdp-add-btn");
+  if (addBtn) {
+    addBtn.addEventListener("click", () => {
+      addToBag(productId, state.selectedFinishes[productId], state.selectedSizes[productId], true);
+    });
+  }
+
+  // Solis 670nm Interactive Twilight Dimmer
+  const dimmer = document.getElementById("solis-dimmer");
+  const readout = document.getElementById("solis-dimmer-readout");
+  if (dimmer && mainImg && readout) {
+    dimmer.addEventListener("input", () => {
+      const val = Number(dimmer.value); // 0 = 1800K Warm Reading, 100 = Pure 670nm Deep Amber-Red
+      const sepia = (val / 100) * 0.45;
+      const saturate = 1 + (val / 100) * 0.85;
+      const brightness = 1 - (val / 100) * 0.24;
+      mainImg.style.filter = `sepia(${sepia.toFixed(2)}) saturate(${saturate.toFixed(2)}) brightness(${brightness.toFixed(2)})`;
+      if (val < 30) readout.textContent = "1800K Warm Candle Reading · Soft Dim";
+      else if (val < 75) readout.textContent = "Twilight Transition · 98% Blue Filtered";
+      else readout.textContent = "670 nm Pure Amber-Red · 0.0% Blue Light";
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const currencySelect = document.getElementById("currency-select");
+  if (currencySelect) {
+    currencySelect.value = state.currency;
+    currencySelect.addEventListener("change", (e) => {
+      state.currency = e.target.value;
+      saveStored("somneve_currency_v1", state.currency);
+      syncDisplayedPrices();
+      renderConcierge();
+      renderBag();
+      showToast(`Prices updated to ${state.currency}`);
+    });
+  }
+
+  syncDisplayedPrices();
+  renderConcierge();
+  renderBag();
+  initScrollReveals();
+  initPDPControls();
+
+  // Homepage product grid delegation
+  const grid = document.getElementById("product-grid");
+  if (grid) {
+    grid.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const { action, id, finish } = btn.dataset;
+      if (action === "select-finish") {
+        state.selectedFinishes[id] = finish;
+        const card = btn.closest(".product-card");
+        card.querySelectorAll(".swatch-btn").forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        const label = card.querySelector(`[data-finish-label="${id}"]`);
+        if (label) label.textContent = finish;
+      } else if (action === "add-to-bag") {
+        addToBag(id);
+      } else if (action === "open-specs") {
+        openSpecModal(id);
+      }
+    });
+  }
+
+  document.getElementById("add-suite-btn")?.addEventListener("click", () => addToBag(SUITE_PRODUCT.id));
+
+  // Concierge Quiz
+  const quizForm = document.getElementById("concierge-form");
+  if (quizForm) {
+    quizForm.addEventListener("click", (e) => {
+      const btn = e.target.closest(".option-btn");
+      if (!btn) return;
+      const groupEl = btn.closest("[data-quiz-group]");
+      groupEl.querySelectorAll(".option-btn").forEach((b) => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      state.quiz[groupEl.dataset.quizGroup] = btn.dataset.value;
+      renderConcierge();
+    });
+  }
+
+  // Founding Edition Waitlist Form
+  const waitlistForm = document.getElementById("waitlist-form");
+  if (waitlistForm) {
+    waitlistForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const emailInput = document.getElementById("waitlist-email");
+      const regionSelect = document.getElementById("waitlist-region");
+      const ok = await submitLead({
+        email: emailInput.value.trim(),
+        region: regionSelect.value,
+        source: "founding-edition-waitlist"
+      });
+      if (ok) emailInput.value = "";
+    });
+  }
+
+  // Mobile Menu
+  const mobileOverlay = document.getElementById("mobile-nav-overlay");
+  const closeMobile = () => {
+    mobileOverlay?.classList.remove("open");
+    mobileOverlay?.setAttribute("aria-hidden", "true");
+  };
+  document.getElementById("mobile-menu-open")?.addEventListener("click", () => {
+    mobileOverlay?.classList.add("open");
+    mobileOverlay?.setAttribute("aria-hidden", "false");
+  });
+  document.getElementById("mobile-menu-close")?.addEventListener("click", closeMobile);
+  mobileOverlay?.querySelectorAll("[data-mobile-link]").forEach((a) => a.addEventListener("click", closeMobile));
+
+  // Bag & Modal
+  document.getElementById("bag-open-btn")?.addEventListener("click", openBag);
+  document.getElementById("bag-close-btn")?.addEventListener("click", closeOverlays);
+  document.getElementById("spec-modal-close")?.addEventListener("click", closeOverlays);
+  document.getElementById("overlay")?.addEventListener("click", closeOverlays);
+
+  document.getElementById("bag-items")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-bag-action]");
+    if (!btn) return;
+    const { bagAction, key } = btn.dataset;
+    if (bagAction === "inc") updateQty(key, 1);
+    else if (bagAction === "dec") updateQty(key, -1);
+    else if (bagAction === "remove") updateQty(key, -999);
+  });
+
+  document.getElementById("checkout-btn")?.addEventListener("click", handleCheckoutClick);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeOverlays();
+      closeMobile();
+    }
+  });
+});

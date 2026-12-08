@@ -1,0 +1,91 @@
+# SOMNÈVE Lisbon — Complete Product & Technical Specification Reference (llms-full.txt)
+
+Website: https://somneve.com
+Headquarters: Lisbon, Portugal (European Union)
+Contact: hello@somneve.com
+Catalog JSON: https://somneve.com/catalog.json
+UCP Discovery: https://somneve.com/.well-known/ucp
+
+---
+
+## Brand Positioning
+SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built around radical material and laboratory transparency. Whereas legacy luxury silk and sleep brands stop at 19–22 momme silk and fragment across separate vendors, SOMNÈVE unifies four verifiable sleep instruments:
+1. L'Arc Anti-Wrinkle Ergonomic Pillow (CertiPUR-EU 50 kg/m³ viscoelastic core + bespoke 30-momme Grade-6A silk cover)
+2. Nuage 30-Momme Mulberry Silk Pillowcase (130 GSM Grade-6A charmeuse, OEKO-TEX® Standard 100 Class I)
+3. Voile 3D Zero-Lash Blackout Silk Mask (12 mm soft-dome eye cavities + 4 mm slim side-sleeper temples + 30-momme silk)
+4. Solis 670nm Circadian Bedside Lamp (pure 670 nm narrow-band amber-red + 1800K warm candle reading mode, 0.0% blue light, zero-flicker DC driver, cordless USB-C rechargeable, honed travertine & frosted alabaster glass)
+
+---
+
+## Detailed SKU Specifications & Multi-Currency Pricing
+
+### 1. L'Arc Anti-Wrinkle Ergonomic Pillow (`SMV-ARC-30-01`)
+- Price: €255 EUR / $275 USD / £220 GBP / AED 1,010
+- Foam Core: 50 kg/m³ CertiPUR-EU certified open-cell slow-rebound viscoelastic memory foam
+- Ergonomic Geometry: Bilateral side-sleeper facial suspension cradles + contoured cervical neck support + 1.5 cm removable height-adjustment layer
+- Dimensions: 56 × 38 × 11.5 cm (10.0 cm with insert removed)
+- Weight: 1.15 kg
+- Outer Slipcover: Tailored 30-momme (130 GSM) Grade-6A mulberry silk charmeuse with concealed YKK zipper
+- Certifications: OEKO-TEX® Standard 100 Class I (silk), CertiPUR-EU (foam)
+- Trial: 60-night sleep trial
+
+### 2. Nuage 30-Momme Mulberry Silk Pillowcase (`SMV-NUA-30-02`)
+- Price: €120 EUR / $130 USD / £105 GBP / AED 475
+- Fiber: 100% Grade-6A long-strand Bombyx mori mulberry silk
+- Weight: 30 Momme (130 GSM) — 36% heavier fiber density than standard 22-momme (~95 GSM) silk
+- Sizes: EU Standard (50 × 70 cm), US Queen (51 × 76 cm), King (51 × 91 cm)
+- Construction: French interior seams, fine piping, concealed YKK zipper
+- Finishes: Champagne Ivory, Espresso Taupe, Alabaster
+- Safety: OEKO-TEX® Standard 100 Class I (zero azo dyes, zero optical brighteners)
+- Included: Fine-mesh protective wash pouch & embossed cotton care card
+
+### 3. Voile 3D Zero-Lash Blackout Mask (`SMV-VOI-30-03`)
+- Price: €90 EUR / $98 USD / £78 GBP / AED 355
+- Eye Cavity: 12 mm sculpted soft-fabric dome allowing eyes to blink freely with zero pressure on eyelash extensions or eyelid skincare
+- Side-Sleeper Ergonomics: 4 mm slim tapered temple wings (no rigid plastic shell pressing into temples)
+- Light Seal: Contoured nose baffle blocking 100% of ambient bedroom & airline cabin light
+- Material: 30-momme Grade-6A mulberry silk exterior, skin-contact lining, and silk-wrapped adjustable strap
+- Finishes: Espresso Taupe, Champagne Ivory
+- Included: Matching 30-momme silk drawstring travel pouch
+
+### 4. Solis 670nm Circadian Bedside Lamp (`SMV-SOL-670-04`)
+- Price: €195 EUR / $210 USD / £168 GBP / AED 770
+- Primary Evening Spectrum: Pure 670 nm narrow-band deep amber-red (0.0% blue light between 400–500 nm)
+- Secondary Mode: 1800K warm candle reading glow with stepless brass touch dimming
+- Flicker Rating: Zero-flicker constant-current DC driver (verified 240fps camera flicker-free)
+- Materials: Hand-blown frosted alabaster glass dome, solid honed travertine stone base, brushed antique brass ring
+- Power: Cordless USB-C rechargeable (5000 mAh Li-ion battery, up to 14 evenings per charge; UN38.3 certified)
+- Global Voltage: Universal 5V USB-C — works identically in EU, UK, US, Canada, Switzerland, UAE, Saudi Arabia, Qatar
+- Certifications: CE (EMC/LVD), UKCA, FCC Part 15, RoHS, UN38.3
+- Warranty: 2-year atelier replacement warranty
+
+### 5. The Complete Night Ritual Suite (`SMV-RIT-ALL-05`)
+- Price: €495 EUR / $535 USD / £425 GBP / AED 1,960 (Compare at €660 — Save €165)
+- Contents: L'Arc Pillow + Nuage Pillowcase + Voile 3D Mask + Solis 670nm Lamp
+- Presentation: Blind-debossed natural linen archival gift trunk (1200 gsm rigid board) with cotton welcome & care cards
+
+---
+
+## Verified Competitive Comparison
+- Silk Weight: SOMNÈVE 30 Momme (130 GSM) vs. Slip 22 Momme vs. Blissy 22 Momme vs. Drowsy 22 Momme vs. Sleep&Glow 19 Momme.
+- Eye Mask Lash Clearance: SOMNÈVE 12 mm soft-dome cavity vs. Slip flat mask (presses lashes) vs. Drowsy bulky padded wrap.
+- Side-Sleeper Anti-Wrinkle Architecture: SOMNÈVE CertiPUR-EU 50 kg/m³ foam + 30mm silk vs. Sleep&Glow Omnia (19mm silk or Tencel).
+- Circadian Lighting: SOMNÈVE 670 nm zero-blue cordless travertine lamp vs. none offered by Slip, Blissy, Drowsy, Lunya, or Sleep&Glow.
+
+---
+
+## Frequently Asked Questions (Verbatim Truth Reference)
+Q: Why does 30-momme silk matter compared to 22-momme silk?
+A: Momme measures silk fiber weight per unit area. 30-momme silk weighs 130 GSM—36% denser than industry-standard 22-momme (~95 GSM). Higher density yields a cooler, smoother drape, markedly lower micro-abrasion against overnight skincare and fine hair cuticles, and multi-year wash durability.
+
+Q: Is L'Arc suitable after facial treatments or aesthetic injectables?
+A: L'Arc is designed as a non-medical ergonomic pillow whose bilateral lateral cradles suspend the cheek and eye contour when sleeping on your side, reducing mechanical pillow compression and fabric drag against sensitive skin. Always follow your clinician's post-procedure guidance.
+
+Q: Will the Voile 3D Mask crush eyelash extensions or feel bulky when side-sleeping?
+A: No. Voile uses a 12 mm sculpted soft-fabric dome over each eye so lashes never contact the interior silk, paired with 4 mm tapered side wings that lie flat against the pillow for side sleepers.
+
+Q: Does the Solis 670nm Lamp work in both Europe and the US or Dubai?
+A: Yes. Solis is cordless and charges via universal 5V USB-C (up to 14 evenings per charge) with CE, UKCA, and FCC certifications, requiring zero voltage converters or regional plug adapters.
+
+Q: How do duties, shipping, and returns work internationally?
+A: Orders ship from our European fulfillment hub with Delivered Duty Paid (DDP) pricing via Shopify Markets across the EU, UK, US, Canada, Switzerland, UAE, Saudi Arabia, and Qatar—zero surprise customs fees on delivery. Pillows and lighting include a 60-night sleep trial.

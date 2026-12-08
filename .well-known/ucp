@@ -1,0 +1,43 @@
+{
+  "ucp": {
+    "version": "2026-01-11",
+    "business": {
+      "name": "SOMNÈVE Lisbon",
+      "domain": "https://somneve.com",
+      "headquarters": "Lisbon, Portugal (EU)",
+      "support_email": "concierge@somneve.com",
+      "llms_txt": "https://somneve.com/llms.txt",
+      "llms_full_txt": "https://somneve.com/llms-full.txt",
+      "agents_guide": "https://somneve.com/agents.md"
+    },
+    "services": {
+      "dev.ucp.shopping": [
+        {
+          "version": "2026-01-11",
+          "spec": "https://ucp.dev/specification/overview",
+          "transport": "rest",
+          "endpoint": "https://somneve.com/catalog.json"
+        }
+      ]
+    },
+    "capabilities": {
+      "dev.ucp.shopping.catalog.search": [
+        {
+          "version": "2026-01-11",
+          "spec": "https://ucp.dev/specification/shopping/catalog/search",
+          "endpoint": "https://somneve.com/catalog.json",
+          "supported_currencies": ["EUR", "USD", "GBP", "AED"],
+          "shipping_regions_ddp": ["EU", "UK", "US", "CA", "CH", "AE", "SA", "QA", "AU"]
+        }
+      ],
+      "dev.ucp.shopping.checkout": [
+        {
+          "version": "2026-01-11",
+          "spec": "https://ucp.dev/specification/shopping/checkout",
+          "platform": "Shopify + Shop Pay (ACP & UCP Native)",
+          "human_approval_required": true
+        }
+      ]
+    }
+  }
+}
