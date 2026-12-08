@@ -181,17 +181,37 @@ const state = {
   bag: loadStored("somneve_bag_v1", [])
 };
 
-function formatPrice(eurAmount, productId) {
-  const fixed = fixedAmount(eurAmount, productId);
-  if (fixed != null) {
-    const symbol = state.currency === "CAD" ? "CA$" : "$";
-    return `${symbol}${Number(fixed).toLocaleString("en-US")}`;
-  }
-  if (state.currency === "USD" || state.currency === "CAD") {
-    return `€${eurAmount}`;
-  }
+function formatMoney(currency, amount) {
+  const rounded = Math.round(amount);
+  if (currency === "USD") return `$${rounded.toLocaleString("en-US")}`;
+  if (currency === "CAD") return `CA$${rounded.toLocaleString("en-US")}`;
+  if (currency === "EUR") return `€${rounded.toLocaleString("en-US")}`;
+  const cfg = CURRENCIES[currency] || CURRENCIES.EUR;
+  return `${cfg.symbol}${rounded.toLocaleString("en-US")}`;
+}
+
+function lineAmount(productId, eurUnit, qty = 1) {
+  const fixed = fixedAmount(eurUnit, productId);
+  if (fixed != null) return { currency: state.currency, amount: fixed * qty };
+  if (state.currency === "USD" || state.currency === "CAD") return { currency: "EUR", amount: eurUnit * qty };
   const cfg = CURRENCIES[state.currency] || CURRENCIES.EUR;
-  return `${cfg.symbol}${Math.round(eurAmount * cfg.rate).toLocaleString("en-US")}`;
+  return { currency: state.currency, amount: Math.round(eurUnit * qty * cfg.rate) };
+}
+
+function formatLines(lines, discount = 1) {
+  const parts = lines.map((line) => lineAmount(line.id, line.eur, line.qty || 1));
+  const currencies = [...new Set(parts.map((part) => part.currency))];
+  if (currencies.length === 1) {
+    const total = parts.reduce((sum, part) => sum + part.amount, 0) * discount;
+    return formatMoney(currencies[0], total);
+  }
+  return currencies
+    .map((currency) => formatMoney(currency, parts.filter((part) => part.currency === currency).reduce((sum, part) => sum + part.amount, 0) * discount))
+    .join(" + ");
+}
+
+function formatPrice(eurAmount, productId) {
+  return formatLines([{ id: productId, eur: eurAmount, qty: 1 }]);
 }
 
 function resolveImg(relPath) {
@@ -217,7 +237,7 @@ function syncDisplayedPrices() {
   const suitePrice = document.getElementById("suite-price");
   const suiteCompare = document.getElementById("suite-compare");
   const suiteSave = document.getElementById("suite-save");
-  if (suitePrice) suitePrice.textContent = formatPrice(SUITE_PRODUCT.priceEur);
+  if (suitePrice) suitePrice.textContent = formatPrice(SUITE_PRODUCT.priceEur, SUITE_PRODUCT.id);
   if (suiteCompare) suiteCompare.textContent = formatPrice(SUITE_PRODUCT.compareAtEur);
   if (suiteSave) suiteSave.textContent = `Save ${formatPrice(SUITE_PRODUCT.compareAtEur - SUITE_PRODUCT.priceEur)}`;
 }
@@ -337,7 +357,7 @@ function renderConcierge() {
             <div class="protocol-item-name"><a href="/products/${product.slug}">${product.name}</a></div>
             <div class="protocol-item-why">${why}</div>
           </div>
-          <div class="protocol-item-price">${formatPrice(product.priceEur)}</div>
+          <div class="protocol-item-price">${formatPrice(product.priceEur, product.id)}</div>
         </div>`
         )
         .join("")}
@@ -346,9 +366,9 @@ function renderConcierge() {
       <div class="subtotal-row" style="margin-bottom:0.2rem;">
         <span class="eyebrow">Curated Protocol (10% Edit Privilege)</span>
         <span class="font-mono">
-          <strong style="font-size:1.08rem;">${formatPrice(rec.bundlePrice)}</strong>
-          <span style="text-decoration:line-through;color:var(--ink-muted);margin-left:0.5rem;font-size:0.82rem;">${formatPrice(
-            rec.rawTotal
+          <strong style="font-size:1.08rem;">${formatLines(rec.picks.map(({ product }) => ({ id: product.id, eur: product.priceEur })), 0.9)}</strong>
+          <span style="text-decoration:line-through;color:var(--ink-muted);margin-left:0.5rem;font-size:0.82rem;">${formatLines(
+            rec.picks.map(({ product }) => ({ id: product.id, eur: product.priceEur }))
           )}</span>
         </span>
       </div>
@@ -444,7 +464,7 @@ function renderBag() {
 
   if (countEl) countEl.textContent = state.bag.reduce((s, i) => s + i.qty, 0);
   if (subtotalEl) {
-    subtotalEl.textContent = formatPrice(state.bag.reduce((s, i) => s + i.priceEur * i.qty, 0));
+    subtotalEl.textContent = formatLines(state.bag.map((item) => ({ id: item.id, eur: item.priceEur, qty: item.qty })));
   }
   syncMobileBagBar();
 
@@ -469,7 +489,7 @@ function renderBag() {
               <div class="font-serif" style="font-size:1.12rem;font-weight:500;line-height:1.2;">${item.name}</div>
               <div class="font-mono" style="font-size:0.65rem;color:var(--ink-muted);margin-top:0.2rem;">${item.finish}${item.size ? ` · ${item.size}` : ""}</div>
             </div>
-            <span class="font-mono" style="font-size:0.84rem;">${formatPrice(item.priceEur * item.qty)}</span>
+            <span class="font-mono" style="font-size:0.84rem;">${formatLines([{ id: item.id, eur: item.priceEur, qty: item.qty }])}</span>
           </div>
           <div class="bag-qty-row">
             <div class="qty-control">
@@ -489,7 +509,6 @@ function syncMobileBagBar() {
   if (document.getElementById("pdp-root")) return;
   let bar = document.getElementById("mobile-bag-bar");
   const totalQty = state.bag.reduce((s, i) => s + i.qty, 0);
-  const totalEur = state.bag.reduce((s, i) => s + i.priceEur * i.qty, 0);
 
   if (!bar && totalQty > 0) {
     bar = document.createElement("button");
@@ -512,7 +531,7 @@ function syncMobileBagBar() {
   const qtyEl = document.getElementById("mobile-bag-bar-qty");
   const totEl = document.getElementById("mobile-bag-bar-total");
   if (qtyEl) qtyEl.textContent = `${totalQty} ${totalQty === 1 ? "Piece" : "Pieces"} in Bag`;
-  if (totEl) totEl.textContent = formatPrice(totalEur);
+  if (totEl) totEl.textContent = formatLines(state.bag.map((item) => ({ id: item.id, eur: item.priceEur, qty: item.qty })));
   bar.classList.toggle("visible", totalQty > 0);
   document.body.classList.toggle("has-sticky-bar", totalQty > 0);
 }
@@ -535,7 +554,7 @@ function openSpecModal(productId) {
   document.getElementById("bag-drawer")?.classList.remove("open");
   document.getElementById("spec-modal-title").textContent = `${p.name} Details`;
   document.getElementById("spec-modal-body").innerHTML = `
-    <p class="eyebrow">SKU: ${p.sku} · ${formatPrice(p.priceEur)}</p>
+    <p class="eyebrow">SKU: ${p.sku} · ${formatPrice(p.priceEur, p.id)}</p>
     <p style="font-size:0.9rem;color:var(--ink-secondary);margin-top:0.5rem;">${p.subtitle}</p>
     <dl class="spec-list">
       ${Object.entries(p.dossier)
@@ -544,7 +563,7 @@ function openSpecModal(productId) {
     </dl>
     <div style="margin-top:1.5rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
       <a href="/products/${p.slug}" class="btn btn-outline btn-sm">Open Full Product Page</a>
-      <button type="button" class="btn btn-primary btn-sm" id="modal-add-btn">Add to Bag · ${formatPrice(p.priceEur)}</button>
+      <button type="button" class="btn btn-primary btn-sm" id="modal-add-btn">Add to Bag · ${formatPrice(p.priceEur, p.id)}</button>
     </div>
   `;
 
@@ -562,7 +581,7 @@ function openSpecModal(productId) {
 function openReservationModal() {
   const modal = document.getElementById("spec-modal");
   if (!modal) return;
-  const total = formatPrice(state.bag.reduce((s, i) => s + i.priceEur * i.qty, 0));
+  const total = formatLines(state.bag.map((item) => ({ id: item.id, eur: item.priceEur, qty: item.qty })));
 
   document.getElementById("bag-drawer")?.classList.remove("open");
   document.getElementById("spec-modal-title").textContent = "Edition I Early Access Reservation";
@@ -697,7 +716,7 @@ function updateStickyPDPBar(productId) {
 
   const priceEl = document.getElementById("mobile-sticky-price");
   const variantEl = document.getElementById("mobile-sticky-variant");
-  if (priceEl) priceEl.textContent = formatPrice(itemData.priceEur);
+  if (priceEl) priceEl.textContent = formatPrice(itemData.priceEur, productId);
   if (variantEl) {
     const finish = state.selectedFinishes[productId] || itemData.finish || "";
     variantEl.textContent = finish;
@@ -798,7 +817,7 @@ function initPDPControls() {
       <div class="mobile-sticky-meta">
         <div class="mobile-sticky-name">${itemData.name}</div>
         <div class="mobile-sticky-sub">
-          <span class="mobile-sticky-price" id="mobile-sticky-price">${formatPrice(itemData.priceEur)}</span>
+          <span class="mobile-sticky-price" id="mobile-sticky-price">${formatPrice(itemData.priceEur, productId)}</span>
           <span>·</span>
           <span id="mobile-sticky-variant">${state.selectedFinishes[productId] || itemData.finish || ""}</span>
         </div>
@@ -929,8 +948,11 @@ document.addEventListener("DOMContentLoaded", () => {
       if (data && data.products) PRICES = data;
       syncDisplayedPrices();
       syncShippingCopy();
+      renderConcierge();
       renderBag();
       applyShipRestrictions();
+      const pricedPdp = document.getElementById("pdp-root");
+      if (pricedPdp) updateStickyPDPBar(pricedPdp.dataset.productId);
     })
     .catch(() => {});
 
