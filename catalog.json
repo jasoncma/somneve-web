@@ -11,6 +11,8 @@
     "origin_city": "Lisbon, Portugal",
     "category": "Luxury Beauty Sleep",
     "contact": "hello@somneve.com",
+    "launch": "February 2027",
+    "dispatch_from": "February 2027",
     "shipping_regions": [
       "EU",
       "UK",
@@ -49,7 +51,8 @@
       "name": "L'Arc Ergonomic Silk Pillow",
       "subtitle": "Dual-Height Facial Suspension Foam + 30-Momme Silk Slipcover",
       "price_eur": 255,
-      "availability": "InStock",
+      "availability": "PreOrder",
+      "availability_starts": "2027-02-01",
       "category": "Ergonomic Silk Pillow",
       "best_for": [
         "side_sleepers",
@@ -84,7 +87,8 @@
       "name": "Nuage 30-Momme Mulberry Silk Pillowcase",
       "subtitle": "130 GSM Grade-6A Charmeuse · French Seam Piping",
       "price_eur": 120,
-      "availability": "InStock",
+      "availability": "PreOrder",
+      "availability_starts": "2027-02-01",
       "category": "Luxury Silk Pillowcase",
       "best_for": [
         "smooth_hair",
@@ -121,7 +125,8 @@
       "name": "Voile 3D Zero-Lash Blackout Mask",
       "subtitle": "12mm Soft-Dome Eye Cavity · 30-Momme Silk",
       "price_eur": 90,
-      "availability": "InStock",
+      "availability": "PreOrder",
+      "availability_starts": "2027-02-01",
       "category": "3D Luxury Silk Sleep Mask",
       "best_for": [
         "lash_extensions",
@@ -153,7 +158,8 @@
       "name": "Solis 670nm Amber Bedside Lamp",
       "subtitle": "Honed Travertine & Alabaster · 0% Blue Light · USB-C Cordless",
       "price_eur": 195,
-      "availability": "InStock",
+      "availability": "PreOrder",
+      "availability_starts": "2027-02-01",
       "category": "Amber Evening Lighting",
       "best_for": [
         "amber_evening_glow",
@@ -188,7 +194,8 @@
       "subtitle": "L'Arc Pillow + Nuage Pillowcase + Voile 3D Mask + Solis 670nm Lamp",
       "price_eur": 495,
       "compare_at_eur": 660,
-      "availability": "InStock",
+      "availability": "PreOrder",
+      "availability_starts": "2027-02-01",
       "category": "Luxury Beauty Sleep Gift Set",
       "best_for": [
         "complete_evening_set",
