@@ -48,15 +48,30 @@ async function post(env, body, fetchImpl) {
 const signup = { email: "Guest@Example.com", region: "EU", source: "founding-edition-waitlist" };
 
 const store = new Map();
-const saved = await post({ SOMNEVE_WAITLIST: memoryKv(store) }, signup);
+const saved = await post({ WAITLIST_KV: memoryKv(store) }, signup);
 assert.equal(saved.status, 200);
 assert.equal(saved.json.ok, true);
 assert.equal(saved.calls.length, 0, "Klaviyo must be skipped when KLAVIYO_API_KEY is unset");
 assert.equal(store.size, 1);
 assert.ok(store.has("lead:guest@example.com"));
 
+const aliasStore = new Map();
+const aliasSaved = await post({ SOMNEVE_WAITLIST: memoryKv(aliasStore) }, signup);
+assert.equal(aliasSaved.status, 200);
+assert.ok(aliasStore.has("lead:guest@example.com"));
+
+const preferred = new Map();
+const aliasIgnored = new Map();
+const preferredSaved = await post({
+  WAITLIST_KV: memoryKv(preferred),
+  SOMNEVE_WAITLIST: memoryKv(aliasIgnored)
+}, signup);
+assert.equal(preferredSaved.status, 200);
+assert.equal(preferred.size, 1);
+assert.equal(aliasIgnored.size, 0);
+
 const thrown = await post({
-  SOMNEVE_WAITLIST: memoryKv(new Map(), { throwOnPut: true }),
+  WAITLIST_KV: memoryKv(new Map(), { throwOnPut: true }),
   KLAVIYO_API_KEY: SECRET,
   KLAVIYO_LIST_ID: LIST
 }, signup);
@@ -68,7 +83,7 @@ assert.equal(JSON.stringify(thrown.json).includes(SECRET), false);
 
 const klaviyoCalls = [];
 const withKlaviyo = await post({
-  SOMNEVE_WAITLIST: memoryKv(new Map()),
+  WAITLIST_KV: memoryKv(new Map()),
   KLAVIYO_API_KEY: SECRET,
   KLAVIYO_LIST_ID: LIST
 }, signup, async () => new Response(null, { status: 202 }));
@@ -85,7 +100,7 @@ assert.equal(payload.data.relationships.list.data.id, LIST);
 klaviyoCalls.push(payload);
 
 const klaviyoDown = await post({
-  SOMNEVE_WAITLIST: memoryKv(new Map()),
+  WAITLIST_KV: memoryKv(new Map()),
   KLAVIYO_API_KEY: SECRET,
   KLAVIYO_LIST_ID: LIST
 }, signup, async () => new Response("no", { status: 400 }));
@@ -96,17 +111,23 @@ const missingKv = await post({ KLAVIYO_API_KEY: SECRET, KLAVIYO_LIST_ID: LIST },
 assert.equal(missingKv.status, 503);
 assert.equal(missingKv.calls.length, 0);
 
-const badEmail = await post({ SOMNEVE_WAITLIST: memoryKv(new Map()) }, { email: "not-an-email" });
+const badEmail = await post({ WAITLIST_KV: memoryKv(new Map()) }, { email: "not-an-email" });
 assert.equal(badEmail.status, 400);
 
 const check = await onRequestGet({
   request: request("GET", "https://preview.example/api/waitlist?check=1"),
-  env: { SOMNEVE_WAITLIST: {}, KLAVIYO_API_KEY: SECRET, KLAVIYO_LIST_ID: LIST }
+  env: { WAITLIST_KV: {}, KLAVIYO_API_KEY: SECRET, KLAVIYO_LIST_ID: LIST }
 });
 const checkBody = await check.json();
 assert.deepEqual(checkBody, { kv: true, klaviyo_key: true, klaviyo_list: true });
 assert.equal(JSON.stringify(checkBody).includes(SECRET), false);
 assert.equal(JSON.stringify(checkBody).includes(LIST), false);
+
+const aliasCheck = await onRequestGet({
+  request: request("GET", "https://preview.example/api/waitlist?check=1"),
+  env: { SOMNEVE_WAITLIST: {} }
+});
+assert.deepEqual(await aliasCheck.json(), { kv: true, klaviyo_key: false, klaviyo_list: false });
 
 const emptyCheck = await onRequestGet({
   request: request("GET", "https://preview.example/api/waitlist?check=1"),

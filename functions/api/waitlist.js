@@ -1,15 +1,17 @@
 /**
  * Cloudflare Pages Function: POST /api/waitlist
- * Saves a Founding Edition signup to the SOMNEVE_WAITLIST KV binding.
+ * Saves a Founding Edition signup to KV.
  *
  * Cloudflare Pages settings (names only, never commit the values):
- *  - SOMNEVE_WAITLIST: KV namespace binding. Required for a successful save.
+ *  - WAITLIST_KV: KV namespace binding used by the Pages project. Preferred.
+ *  - SOMNEVE_WAITLIST: accepted if WAITLIST_KV is not bound. Either one is enough.
  *  - KLAVIYO_API_KEY: secret. If it is not set, Klaviyo is skipped and the KV save still stands.
  *  - KLAVIYO_LIST_ID: Klaviyo list id. Used only when KLAVIYO_API_KEY is set.
  *    The list uses double opt-in, so this call does not bypass the confirmation email.
  *  - RESEND_API_KEY + NOTIFY_EMAIL: optional founder note. A mail failure does not undo the save.
  *
  * GET /api/waitlist?check=1 returns { kv, klaviyo_key, klaviyo_list } as booleans.
+ * kv is true when WAITLIST_KV or SOMNEVE_WAITLIST is present.
  * That check does not call Klaviyo and does not write to KV.
  */
 
@@ -26,10 +28,15 @@ function json(body, status) {
   return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
 }
 
+export function waitlistKv(env) {
+  const source = env || {};
+  return source.WAITLIST_KV || source.SOMNEVE_WAITLIST || null;
+}
+
 export function waitlistConfigFlags(env) {
   const source = env || {};
   return {
-    kv: Boolean(source.SOMNEVE_WAITLIST),
+    kv: Boolean(waitlistKv(source)),
     klaviyo_key: Boolean(source.KLAVIYO_API_KEY),
     klaviyo_list: Boolean(source.KLAVIYO_LIST_ID)
   };
@@ -65,13 +72,14 @@ export async function onRequestPost(context) {
       createdAt: new Date().toISOString()
     };
 
-    if (!env.SOMNEVE_WAITLIST || typeof env.SOMNEVE_WAITLIST.put !== "function") {
+    const kv = waitlistKv(env);
+    if (!kv || typeof kv.put !== "function") {
       console.error(JSON.stringify({ event: "waitlist_kv_missing" }));
       return json({ ok: false, error: SAVE_ERROR }, 503);
     }
 
     try {
-      await env.SOMNEVE_WAITLIST.put(`lead:${email}`, JSON.stringify(record));
+      await kv.put(`lead:${email}`, JSON.stringify(record));
     } catch (err) {
       console.error(JSON.stringify({ event: "waitlist_kv_write_failed" }));
       return json({ ok: false, error: SAVE_ERROR }, 503);

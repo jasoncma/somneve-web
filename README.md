@@ -11,7 +11,7 @@ Production-ready editorial luxury storefront built on **Path 1 (Cloudflare Pages
   - `products/solis-lamp.html`
   - `products/complete-suite.html`
 - `shopify-config.js` — Drop-in Shopify Storefront API (`cartCreate`) checkout config (runs Founding Edition Private Reservation mode when `enabled: false`, switches to live Shop Pay / Apple Pay / Shopify Markets DDP the instant you paste your Shopify token + variant IDs and set `enabled: true`)
-- `functions/api/waitlist.js`: Cloudflare Pages Function (`POST /api/waitlist`). Saves each signup to the `SOMNEVE_WAITLIST` KV binding. Optionally subscribes with `KLAVIYO_API_KEY` and `KLAVIYO_LIST_ID`.
+- `functions/api/waitlist.js`: Cloudflare Pages Function (`POST /api/waitlist`). Saves each signup to the `WAITLIST_KV` binding, or `SOMNEVE_WAITLIST` if that is the name bound instead. Optionally subscribes with `KLAVIYO_API_KEY` and `KLAVIYO_LIST_ID`.
 - `styles.css` & `app.js` — Kinetic Luxe Vanilla CSS + persistent cross-page shopping bag & AI Sleep Concierge
 - `DESIGN.md` — Complete design tokens, Pantone TCX/C codes, and layout rules
 - `favicon.svg` + `brand-kit/` — Production vector SVGs + archival packaging & tactile material board
@@ -24,9 +24,9 @@ npx wrangler pages deploy . --project-name somneve
 ```
 1. Attach **`somneve.com`** and **`www.somneve.com`** in **Cloudflare Pages → somneve → Custom domains**.
 2. **Disable AI Bot Blocking:** In **Cloudflare Dashboard → Security → Bots**, ensure **Block AI Bots / AI Labyrinth** is **OFF** so ChatGPT, Perplexity, Claude, and Google AI Shopping can read `/.well-known/ucp`, `/catalog.json`, and `/products/*.html`.
-3. **Waitlist (Cloudflare Pages settings).** Bind a KV namespace as `SOMNEVE_WAITLIST`. If that write fails, `/api/waitlist` returns an error and the form keeps the email. Optional env vars, set in Cloudflare and never committed:
+3. **Waitlist (Cloudflare Pages settings).** The project already binds KV as `WAITLIST_KV`. The function uses `WAITLIST_KV`, and also accepts `SOMNEVE_WAITLIST` if that is the name on the binding. No new binding is required. If the write fails, `/api/waitlist` returns an error and the form keeps the email. Optional env vars, set in Cloudflare and never committed:
    - `KLAVIYO_API_KEY`: private Klaviyo key. If it is not set, Klaviyo is skipped and the KV save still stands.
    - `KLAVIYO_LIST_ID`: Klaviyo list id. The list uses double opt-in. Used only when `KLAVIYO_API_KEY` is set.
    - `RESEND_API_KEY` and `NOTIFY_EMAIL`: optional founder note.
-   - `GET /api/waitlist?check=1` returns `{ kv, klaviyo_key, klaviyo_list }` as booleans only. It does not call Klaviyo or write to KV.
+   - `GET /api/waitlist?check=1` returns `{ kv, klaviyo_key, klaviyo_list }` as booleans only. `kv` is true when either KV binding is present. It does not call Klaviyo or write to KV.
 4. **Activate Live Shopify Checkout:** Edit `shopify-config.js` with your `storeDomain`, `storefrontAccessToken`, and Shopify `variantIds`, then set `enabled: true`.
