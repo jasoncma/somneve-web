@@ -3,7 +3,7 @@
 Website: https://somneve.com
 Headquarters: Lisbon, Portugal (European Union)
 Contact: hello@somneve.com
-Launch: Waitlist opens 1 February 2027. Public launch 2 February 2027.
+Launch: Waitlist early access 1 February 2027. Public launch 2 February 2027.
 Dispatch: from 1 February 2027.
 Shipping: Duties and taxes are included. We ship to EMEA (Europe, the Middle East and Africa), the United States, and Canada. EMEA express shipping is included. Shipping to the United States and Canada is calculated at checkout. The Solis lamp and the Complete Suite ship within EMEA only for now.
 Catalog JSON: https://somneve.com/catalog.json
@@ -91,4 +91,4 @@ Q: Does the Solis 670nm Lamp work in both Europe and the US or Dubai?
 A: Yes. Solis is cordless and charges via universal 5V USB-C (up to 14 evenings per charge) with CE, UKCA, and FCC certifications, requiring zero voltage converters or regional plug adapters.
 
 Q: How do duties, shipping, and returns work?
-A: Waitlist opens 1 February 2027. Public launch 2 February 2027. Duties and taxes are included. We ship to EMEA: Europe, the Middle East and Africa. Express courier takes 1 to 4 business days. Shipping to the United States and Canada is calculated at checkout. The Solis lamp and the Complete Suite ship within EMEA only for now. Pillows and lamps include a 60-night sleep trial.
+A: Waitlist early access 1 February 2027. Public launch 2 February 2027. Duties and taxes are included. We ship to EMEA: Europe, the Middle East and Africa. Express courier takes 1 to 4 business days. Shipping to the United States and Canada is calculated at checkout. The Solis lamp and the Complete Suite ship within EMEA only for now. Pillows and lamps include a 60-night sleep trial.
