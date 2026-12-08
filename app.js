@@ -156,6 +156,32 @@ function resolveImg(relPath) {
   return `${ASSET_PREFIX}${relPath}`;
 }
 
+const FOUNDING_MAX_AGE_MS = 48 * 60 * 60 * 1000;
+
+async function initFoundingCounter() {
+  const nodes = document.querySelectorAll("[data-founding-counter]");
+  if (!nodes.length) return;
+  try {
+    const response = await fetch("/founding.json", { headers: { Accept: "application/json" } });
+    if (!response.ok) return;
+    const data = await response.json();
+    const updated = Date.parse(data && data.updated_at);
+    if (!Number.isFinite(updated)) return;
+    const age = Date.now() - updated;
+    if (age < -60 * 1000 || age >= FOUNDING_MAX_AGE_MS) return;
+    const total = Number(data.total);
+    const remaining = Number(data.remaining);
+    if (!Number.isInteger(total) || !Number.isInteger(remaining) || total < 0 || remaining < 0) return;
+    const text = `Founding edition: ${remaining} of ${total} remaining`;
+    nodes.forEach((el) => {
+      el.textContent = text;
+      el.hidden = false;
+    });
+  } catch {
+    // Leave the line hidden when the file is missing or stale.
+  }
+}
+
 function showToast(message) {
   const toast = document.getElementById("toast");
   if (!toast) return;
@@ -806,6 +832,7 @@ document.addEventListener("DOMContentLoaded", () => {
   syncDisplayedPrices();
   renderConcierge();
   renderBag();
+  initFoundingCounter();
   initScrollReveals();
   initPDPControls();
 

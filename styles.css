@@ -2690,3 +2690,17 @@ body.no-scroll {
   }
 }
 
+.founding-line {
+  margin: 0 0 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.founding-line-hero {
+  margin: -1.15rem 0 1.6rem;
+  color: rgba(244, 239, 230, 0.78);
+}
+

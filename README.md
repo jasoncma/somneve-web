@@ -26,3 +26,9 @@ npx wrangler pages deploy . --project-name somneve
 2. **Disable AI Bot Blocking:** In **Cloudflare Dashboard → Security → Bots**, ensure **Block AI Bots / AI Labyrinth** is **OFF** so ChatGPT, Perplexity, Claude, and Google AI Shopping can read `/.well-known/ucp`, `/catalog.json`, and `/products/*.html`.
 3. **Optional Waitlist Env Vars (Cloudflare Pages → Settings → Environment Variables):** Add `KLAVIYO_API_KEY` + `KLAVIYO_LIST_ID` (or `RESEND_API_KEY` + `NOTIFY_EMAIL`, or KV binding `WAITLIST_KV`) to store Founding Edition signups automatically.
 4. **Activate Live Shopify Checkout:** Edit `shopify-config.js` with your `storeDomain`, `storefrontAccessToken`, and Shopify `variantIds`, then set `enabled: true`.
+
+## Founding counter
+
+`founding.json` is the static count (`total`, `claimed`, `remaining`, `updated_at`). The homepage and product pages include the line "Founding edition: 100 of 100 remaining" as a hidden element. JavaScript shows it only after `/founding.json` loads and `updated_at` is under 48 hours old.
+
+`workers/founding-counter/` is a separate scheduled Worker. It is not deployed with this site. It counts Shopify orders tagged `founding` that are paid or card secured, and writes the JSON to the `SOMNEVE_FOUNDING` KV key `founding.json`. The Admin API token is a Worker secret only. See `workers/founding-counter/README.md` for the deploy steps.

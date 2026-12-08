@@ -1,0 +1,32 @@
+# SOMNÈVE founding counter. Not deployed with the Pages site.
+# Jason creates the KV namespace, replaces the id below, sets the Admin
+# API token with `npx wrangler secret put SHOPIFY_ADMIN_TOKEN`, and deploys.
+name = "somneve-founding-counter"
+main = "src/index.js"
+compatibility_date = "2026-12-08"
+compatibility_flags = ["nodejs_compat"]
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 1
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+SHOPIFY_STORE_DOMAIN = "ai0jbz-rs.myshopify.com"
+SHOPIFY_API_VERSION = "2026-10"
+FOUNDING_TOTAL = "100"
+FOUNDING_TAG = "founding"
+
+# Same namespace id must be bound on the Pages project as SOMNEVE_FOUNDING.
+[[kv_namespaces]]
+binding = "SOMNEVE_FOUNDING"
+id = "replace-with-kv-namespace-id"

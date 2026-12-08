@@ -7,9 +7,14 @@ def fail(msg): fails.append(msg); print("FAIL", msg)
 def read(p): return io.open(p, encoding="utf-8").read()
 
 # 1. JSON files parse
-for f in ["catalog.json", ".well-known/ucp"]:
+for f in ["catalog.json", ".well-known/ucp", "founding.json"]:
     try: json.loads(read(f))
     except Exception as e: fail("%s: invalid JSON (%s)" % (f, e))
+founding = json.loads(read("founding.json"))
+for key in ("total", "claimed", "remaining", "updated_at"):
+    if key not in founding: fail("founding.json missing %s" % key)
+if founding.get("remaining") != founding.get("total", 0) - founding.get("claimed", 0):
+    fail("founding.json remaining does not match total minus claimed")
 cat = json.loads(read("catalog.json"))
 ucp = json.loads(read(".well-known/ucp"))
 if ucp["ucp"]["business"]["support_email"] != "hello@somneve.com": fail("ucp support_email must be hello@somneve.com")
