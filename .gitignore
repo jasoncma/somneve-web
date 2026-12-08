@@ -14,3 +14,4 @@ out/
 coverage/
 *.tsbuildinfo
 .DS_Store
+.wrangler/
