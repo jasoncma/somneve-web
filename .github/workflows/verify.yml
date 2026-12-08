@@ -1,0 +1,95 @@
+name: Verify storefront
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      test_waitlist:
+        description: "Also POST one test signup to the LIVE /api/waitlist (manual runs only)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: Static checks (JSON, JSON-LD, links, prices, secrets)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate site files
+        run: python3 .github/scripts/validate_site.py
+
+  shopify:
+    name: Shopify Storefront API (token header, fail on errors)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Query products and create a cart with the public Storefront token
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Public Storefront token, domain and version come from shopify-config.js (the token is public by design).
+          TOKEN=$(sed -n 's/.*storefrontAccessToken: *"\([^"]*\)".*/\1/p' shopify-config.js | head -1)
+          DOMAIN=$(sed -n 's/.*storeDomain: *"\([^"]*\)".*/\1/p' shopify-config.js | head -1)
+          VERSION=$(sed -n 's/.*apiVersion: *"\([^"]*\)".*/\1/p' shopify-config.js | head -1)
+          VARIANT=$(sed -n 's/.*"default": *"\(gid:\/\/shopify\/ProductVariant\/[0-9]*\)".*/\1/p' shopify-config.js | head -1)
+          [ -n "$TOKEN" ] && [ -n "$DOMAIN" ] && [ -n "$VERSION" ] && [ -n "$VARIANT" ] || { echo "::error::could not read Shopify config"; exit 1; }
+          URL="https://$DOMAIN/api/$VERSION/graphql.json"
+
+          gql() { # $1 = JSON request body; prints response, fails on HTTP error or any GraphQL "errors"
+            local out
+            out=$(curl -sS --fail-with-body -H "Content-Type: application/json" -H "X-Shopify-Storefront-Access-Token: $TOKEN" --data "$1" "$URL")
+            echo "$out" | jq -e '(.errors // []) | length == 0' >/dev/null || { echo "::error::GraphQL errors: $(echo "$out" | jq -c '.errors')" >&2; exit 1; }
+            echo "$out"
+          }
+
+          products=$(gql '{"query":"{ products(first:20) { nodes { handle variants(first:10) { nodes { id availableForSale } } } } }"}')
+          count=$(echo "$products" | jq '.data.products.nodes | length')
+          echo "products returned: $count"
+          [ "$count" -ge 5 ] || { echo "::error::expected at least 5 products, got $count"; exit 1; }
+
+          body=$(jq -nc --arg v "$VARIANT" '{query:"mutation($input: CartInput!){ cartCreate(input:$input){ cart { checkoutUrl totalQuantity } userErrors { field message } } }", variables:{input:{lines:[{merchandiseId:$v,quantity:1}], buyerIdentity:{countryCode:"PT"}}}}')
+          cart=$(gql "$body")
+          echo "$cart" | jq -e '(.data.cartCreate.userErrors | length) == 0 and (.data.cartCreate.cart.totalQuantity == 1)' >/dev/null || { echo "::error::cartCreate failed: $(echo "$cart" | jq -c '.data.cartCreate.userErrors')"; exit 1; }
+          echo "$cart" | jq -r '.data.cartCreate.cart.checkoutUrl' | grep -Eq '^https://' || { echo "::error::no checkoutUrl"; exit 1; }
+          echo "cartCreate OK (checkout URL not printed)"
+
+  live:
+    name: Live site endpoints (post-merge / manual)
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check public endpoints (no redirect-following)
+        shell: bash
+        run: |
+          fail=0
+          check() { # $1 = path, $2 = expected status
+            code=$(curl -sS -o /dev/null -w "%{http_code}" "https://somneve.com$1")
+            if [ "$code" = "$2" ]; then echo "ok   $1 -> $code"; else echo "::error::$1 expected $2 got $code"; fail=1; fi
+          }
+          for r in / /.well-known/ucp /catalog.json /llms.txt /llms-full.txt /agents.md /robots.txt /sitemap.xml \
+                   /products/larc-pillow.html /products/nuage-pillowcase.html /products/voile-mask.html /products/solis-lamp.html /products/complete-suite.html; do
+            check "$r" 200
+          done
+          check /does-not-exist 404
+          code=$(curl -sS -o /dev/null -w "%{http_code} %{redirect_url}" http://somneve.com/)
+          if [ "$code" = "301 https://somneve.com/" ]; then echo "ok   http:// -> $code"; else echo "::error::http://somneve.com/ expected '301 https://somneve.com/' got '$code'"; fail=1; fi
+          curl -sS https://somneve.com/.well-known/ucp | jq -e . >/dev/null || { echo "::error::ucp is not valid JSON"; fail=1; }
+          curl -sS https://somneve.com/catalog.json | jq -e '.products | length == 5' >/dev/null || { echo "::error::catalog.json should list 5 products"; fail=1; }
+          exit $fail
+
+  waitlist-smoke:
+    name: Waitlist POST smoke test (manual only)
+    if: github.event_name == 'workflow_dispatch' && inputs.test_waitlist
+    runs-on: ubuntu-latest
+    steps:
+      - name: POST one test signup to the live waitlist
+        shell: bash
+        run: |
+          curl -sS --fail-with-body -H 'Content-Type: application/json' \
+            --data '{"email":"ci-smoke+${{ github.run_id }}@example.invalid","region":"EU","source":"ci-manual-smoke-test"}' \
+            -w '\nstatus=%{http_code}\n' https://somneve.com/api/waitlist

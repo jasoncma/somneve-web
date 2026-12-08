@@ -75,7 +75,7 @@
         "Champagne Ivory",
         "Espresso Taupe"
       ],
-      "image": "assets/pillow.jpg",
+      "image": "https://somneve.com/assets/pillow.jpg",
       "url": "https://somneve.com/products/larc-pillow.html"
     },
     {
@@ -112,7 +112,7 @@
         "Espresso Taupe",
         "Alabaster"
       ],
-      "image": "assets/pillowcase.jpg",
+      "image": "https://somneve.com/assets/pillowcase.jpg",
       "url": "https://somneve.com/products/nuage-pillowcase.html"
     },
     {
@@ -144,7 +144,7 @@
         "Espresso Taupe",
         "Champagne Ivory"
       ],
-      "image": "assets/mask.jpg",
+      "image": "https://somneve.com/assets/mask.jpg",
       "url": "https://somneve.com/products/voile-mask.html"
     },
     {
@@ -178,7 +178,7 @@
       "finishes": [
         "Travertine & Brushed Brass"
       ],
-      "image": "assets/lamp.jpg",
+      "image": "https://somneve.com/assets/lamp.jpg",
       "url": "https://somneve.com/products/solis-lamp.html"
     },
     {
@@ -205,7 +205,7 @@
         "Champagne Ivory & Travertine",
         "Espresso Taupe & Travertine"
       ],
-      "image": "assets/hero.jpg",
+      "image": "https://somneve.com/assets/hero.jpg",
       "url": "https://somneve.com/products/complete-suite.html"
     }
   ]
