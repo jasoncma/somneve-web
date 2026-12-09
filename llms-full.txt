@@ -56,9 +56,8 @@ SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built aroun
 - Secondary Mode: 1800K warm candle reading glow with stepless brass touch dimming
 - Flicker Rating: Zero-flicker constant-current DC driver (verified 240fps camera flicker-free)
 - Materials: Hand-blown frosted alabaster glass dome, solid honed travertine stone base, brushed antique brass ring
-- Power: Cordless USB-C rechargeable (5000 mAh Li-ion battery, up to 14 evenings per charge; UN38.3 certified)
+- Power: Cordless USB-C rechargeable (5000 mAh Li-ion battery, up to 14 evenings per charge)
 - Global Voltage: Universal 5V USB-C, works identically in EU, UK, US, Canada, Switzerland, UAE, Saudi Arabia, Qatar
-- Certifications: CE (EMC/LVD), UKCA, FCC Part 15, RoHS, UN38.3
 - Warranty: 2-year atelier replacement warranty
 
 ### 5. The Complete Night Ritual Suite (`SMV-RIT-ALL-05`)
@@ -87,7 +86,7 @@ Q: Will the Voile 3D Mask crush eyelash extensions or feel bulky when side-sleep
 A: No. Voile uses a 12 mm sculpted soft-fabric dome over each eye so lashes never contact the interior silk, paired with 4 mm tapered side wings that lie flat against the pillow for side sleepers.
 
 Q: Does the Solis 670nm Lamp work in both Europe and the US or Dubai?
-A: Yes. Solis is cordless and charges via universal 5V USB-C (up to 14 evenings per charge) with CE, UKCA, and FCC certifications, requiring zero voltage converters or regional plug adapters.
+A: Yes. Solis is cordless and charges via universal 5V USB-C (up to 14 evenings per charge), requiring zero voltage converters or regional plug adapters.
 
 ## Valentine's Day, reserved
 Page: https://somneve.com/valentines
