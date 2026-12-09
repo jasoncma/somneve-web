@@ -133,6 +133,7 @@
       pdp_acc_specs: "Materials & Specifications",
       pdp_acc_care: "Care & Longevity",
       pdp_acc_shipping: "Shipping & 60-Night Trial",
+      pdp_acc_shipping_plain: "Shipping & Returns",
       pdp_pair_eyebrow: "Complete Your Sanctuary",
       pdp_pair_title: "Pair With Edition I",
       pdp_view_details: "View Details",
@@ -264,6 +265,7 @@
       pdp_acc_specs: "Matières & Caractéristiques",
       pdp_acc_care: "Entretien & Durabilité",
       pdp_acc_shipping: "Livraison & Essai 60 Nuits",
+      pdp_acc_shipping_plain: "Livraison & Retours",
       pdp_pair_eyebrow: "Complétez Votre Chambre",
       pdp_pair_title: "Associer à l'Édition I",
       pdp_view_details: "Voir la Pièce",
@@ -395,6 +397,7 @@
       pdp_acc_specs: "Materiales y Especificaciones",
       pdp_acc_care: "Cuidado y Durabilidad",
       pdp_acc_shipping: "Envío y Prueba de 60 Noches",
+      pdp_acc_shipping_plain: "Envío y devoluciones",
       pdp_pair_eyebrow: "Completa Tu Descanso",
       pdp_pair_title: "Combina Con Edición I",
       pdp_view_details: "Ver Detalles",
@@ -526,6 +529,7 @@
       pdp_acc_specs: "Materiais e Especificações",
       pdp_acc_care: "Cuidados e Longevidade",
       pdp_acc_shipping: "Envio e Teste de 60 Noites",
+      pdp_acc_shipping_plain: "Envio e devoluções",
       pdp_pair_eyebrow: "Complete o Seu Quarto",
       pdp_pair_title: "Combine Com a Edição I",
       pdp_view_details: "Ver Detalhes",
@@ -657,6 +661,7 @@
       pdp_acc_specs: "Materialien & Spezifikationen",
       pdp_acc_care: "Pflege & Langlebigkeit",
       pdp_acc_shipping: "Versand & 60 Nächte Testen",
+      pdp_acc_shipping_plain: "Versand & Rückgabe",
       pdp_pair_eyebrow: "Vervollständigen Sie Ihr Ritual",
       pdp_pair_title: "Passend aus Edition I",
       pdp_view_details: "Details ansehen",
@@ -788,6 +793,7 @@
       pdp_acc_specs: "الخامات والمواصفات",
       pdp_acc_care: "العناية والمتانة",
       pdp_acc_shipping: "الشحن وتجربة 60 ليلة",
+      pdp_acc_shipping_plain: "الشحن والإرجاع",
       pdp_pair_eyebrow: "أكملي غرفتك",
       pdp_pair_title: "ينسجم مع الإصدار الأول",
       pdp_view_details: "عرض التفاصيل",
@@ -1101,7 +1107,8 @@
       if (accs.length >= 3) {
         writeHtml(accs[0], `${t("pdp_acc_specs")} <span>+</span>`);
         writeHtml(accs[1], `${t("pdp_acc_care")} <span>+</span>`);
-        writeHtml(accs[2], `${t("pdp_acc_shipping")} <span>+</span>`);
+        const trialShipping = /larc-pillow|solis-lamp|complete-suite/.test(location.pathname || "");
+        writeHtml(accs[2], `${t(trialShipping ? "pdp_acc_shipping" : "pdp_acc_shipping_plain")} <span>+</span>`);
       }
       const pairSec = document.querySelector("#pdp-root > section:last-of-type");
       if (pairSec) {
