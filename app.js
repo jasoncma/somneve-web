@@ -441,11 +441,23 @@ function syncDisplayedPrices() {
   const suiteCompare = document.getElementById("suite-compare");
   const suiteSave = document.getElementById("suite-save");
   const suiteCurrency = SUITE_COMPARE[state.currency] != null ? state.currency : "EUR";
+  const compareText = formatMoney(suiteCurrency, SUITE_COMPARE[suiteCurrency]);
+  const saveKey = { EUR: "saveEur", GBP: "saveGbp", AED: "saveAed" }[suiteCurrency];
   if (suitePrice) suitePrice.textContent = formatPrice(SUITE_PRODUCT.priceEur, SUITE_PRODUCT.id);
-  if (suiteCompare) suiteCompare.textContent = formatMoney(suiteCurrency, SUITE_COMPARE[suiteCurrency]);
-  if (suiteSave) suiteSave.textContent = `Save ${formatMoney(suiteCurrency, SUITE_SAVE[suiteCurrency])}`;
+  if (suiteCompare) suiteCompare.textContent = compareText;
+  document.querySelectorAll("[data-suite-compare]").forEach((el) => {
+    el.textContent = compareText;
+  });
+  if (suiteSave && !suiteSave.hasAttribute("data-save-eur")) {
+    suiteSave.textContent = `Save ${formatMoney(suiteCurrency, SUITE_SAVE[suiteCurrency])}`;
+  }
   document.querySelectorAll("[data-suite-save]").forEach((el) => {
     el.textContent = formatMoney(suiteCurrency, SUITE_SAVE[suiteCurrency]);
+  });
+  document.querySelectorAll("[data-save-eur]").forEach((el) => {
+    const marked = Number(el.dataset[saveKey]);
+    const amount = Number.isFinite(marked) ? marked : SUITE_SAVE[suiteCurrency];
+    el.textContent = `Save ${formatMoney(suiteCurrency, amount)}`;
   });
 }
 
