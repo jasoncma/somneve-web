@@ -150,3 +150,10 @@ The SOMNÈVE Journal. Notes on silk, light and rest from our studio in Lisbon. P
    URL: https://somneve.com/journal/bedroom-like-a-luxury-hotel/
    A great hotel room is dark, cool, quiet and soft to the touch. Here is how to bring that home, with what sleep experts say about each part.
    Summary: The short answer. The best hotel rooms get four things right: they are dark, cool, quiet and lovely to touch. You can copy all four at home with blackout curtains or a mask, a cooler room at night, a little help with noise, and bedding you look forward to. Add a warm, low lamp for the last hour of the evening and the room starts to feel like a retreat.
+
+## Policy pages
+Draft pages, pending legal review.
+Privacy: https://somneve.com/privacy/
+Terms: https://somneve.com/terms/
+Shipping: https://somneve.com/shipping/
+Returns: https://somneve.com/returns/

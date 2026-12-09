@@ -25,6 +25,12 @@ const SUITE_SAVE = { EUR: 165, GBP: 132, AED: 637 };
 
 let PRICES = null;
 const EMEA_ONLY_IDS = new Set(["somneve-solis-lamp", "somneve-complete-ritual"]);
+const SET_PIECE_IDS = new Set([
+  "somneve-larc-pillow",
+  "somneve-nuage-pillowcase",
+  "somneve-voile-mask",
+  "somneve-solis-lamp"
+]);
 
 function marketIsUsOrCa() {
   return state.currency === "USD" || state.currency === "CAD";
@@ -455,6 +461,80 @@ function formatPrice(eurAmount, productId) {
   return formatLines([{ id: productId, eur: eurAmount, qty: 1 }]);
 }
 
+function tr(key, vars) {
+  const i18n = window.SOMNEVE_I18N;
+  if (i18n && typeof i18n.t === "function") return i18n.t(key, vars);
+  return key;
+}
+
+function setPieceQty(bag) {
+  return bag.reduce((sum, item) => (SET_PIECE_IDS.has(item.id) ? sum + (item.qty || 1) : sum), 0);
+}
+
+function bagTotals() {
+  const currency = state.currency || "EUR";
+  const discount = setPieceQty(state.bag) >= 3;
+  let raw = 0;
+  let net = 0;
+  if (!state.bag.length) return { ok: false, currency, raw: 0, net: 0 };
+  for (const item of state.bag) {
+    const line = lineAmount(item.id, item.priceEur, item.qty || 1);
+    if (!line || line.currency !== currency) return { ok: false, currency, raw: 0, net: 0 };
+    const rate = discount && SET_PIECE_IDS.has(item.id) ? 0.88 : 1;
+    raw += line.amount;
+    net += line.amount * rate;
+  }
+  return {
+    ok: true,
+    currency,
+    raw: Math.round(raw * 100) / 100,
+    net: Math.round(net * 100) / 100
+  };
+}
+
+function publishedShipping(currency, goods) {
+  if (currency === "USD") {
+    const free = goods >= 500;
+    return { amount: free ? 0 : 59, text: free ? tr("bag_shipping_free") : formatMoney("USD", 59) };
+  }
+  if (currency === "CAD") {
+    const free = goods >= 650;
+    return { amount: free ? 0 : 79, text: free ? tr("bag_shipping_free") : formatMoney("CAD", 79) };
+  }
+  return { amount: 0, text: tr("bag_shipping_complimentary") };
+}
+
+function updateBagEstimate() {
+  const subtotalEl = document.getElementById("bag-subtotal");
+  const shippingEl = document.getElementById("bag-shipping");
+  const totalEl = document.getElementById("bag-estimated-total");
+  const dutiesEl = document.getElementById("bag-duties");
+  const shipLabel = document.getElementById("bag-shipping-label");
+  const totalLabel = document.getElementById("bag-total-label");
+  if (shipLabel) shipLabel.textContent = tr("bag_shipping_label");
+  if (totalLabel) totalLabel.textContent = tr("bag_estimated_total");
+  if (dutiesEl) dutiesEl.textContent = tr("bag_duties_included");
+  const currency = state.currency || "EUR";
+  if (!state.bag.length) {
+    const zero = formatMoney(currency, 0);
+    if (subtotalEl) subtotalEl.textContent = zero;
+    if (shippingEl) shippingEl.textContent = "";
+    if (totalEl) totalEl.textContent = zero;
+    return;
+  }
+  const totals = bagTotals();
+  if (!totals.ok) {
+    const fallback = formatLines(state.bag.map((item) => ({ id: item.id, eur: item.priceEur, qty: item.qty })));
+    if (subtotalEl) subtotalEl.textContent = fallback;
+    if (totalEl) totalEl.textContent = fallback;
+    return;
+  }
+  const ship = publishedShipping(totals.currency, totals.net);
+  if (subtotalEl) subtotalEl.textContent = formatMoney(totals.currency, totals.net);
+  if (shippingEl) shippingEl.textContent = ship.text;
+  if (totalEl) totalEl.textContent = formatMoney(totals.currency, Math.round((totals.net + ship.amount) * 100) / 100);
+}
+
 function syncShipNote(block, missing) {
   if (!block) return;
   let note = block.querySelector(":scope > .region-ship-note");
@@ -857,14 +937,11 @@ function swapBagForSuite() {
 
 function renderBag() {
   const countEl = document.getElementById("bag-count");
-  const subtotalEl = document.getElementById("bag-subtotal");
   const container = document.getElementById("bag-items");
   if (!container) return;
 
   if (countEl) countEl.textContent = state.bag.reduce((s, i) => s + i.qty, 0);
-  if (subtotalEl) {
-    subtotalEl.textContent = formatLines(state.bag.map((item) => ({ id: item.id, eur: item.priceEur, qty: item.qty })));
-  }
+  updateBagEstimate();
   syncMobileBagBar();
 
   if (!state.bag.length) {
@@ -934,7 +1011,12 @@ function syncMobileBagBar() {
   const qtyEl = document.getElementById("mobile-bag-bar-qty");
   const totEl = document.getElementById("mobile-bag-bar-total");
   if (qtyEl) qtyEl.textContent = `${totalQty} ${totalQty === 1 ? "Piece" : "Pieces"} in Bag`;
-  if (totEl) totEl.textContent = formatLines(state.bag.map((item) => ({ id: item.id, eur: item.priceEur, qty: item.qty })));
+  if (totEl) {
+    const totals = bagTotals();
+    totEl.textContent = totals.ok
+      ? formatMoney(totals.currency, totals.net)
+      : formatLines(state.bag.map((item) => ({ id: item.id, eur: item.priceEur, qty: item.qty })));
+  }
   bar.classList.toggle("visible", totalQty > 0);
   document.body.classList.toggle("has-sticky-bar", totalQty > 0);
 }
@@ -991,7 +1073,10 @@ function openSpecModal(productId) {
 function openReservationModal() {
   const modal = document.getElementById("spec-modal");
   if (!modal) return;
-  const total = formatLines(state.bag.map((item) => ({ id: item.id, eur: item.priceEur, qty: item.qty })));
+  const totalsForReserve = bagTotals();
+  const total = totalsForReserve.ok
+    ? formatMoney(totalsForReserve.currency, totalsForReserve.net)
+    : formatLines(state.bag.map((item) => ({ id: item.id, eur: item.priceEur, qty: item.qty })));
 
   document.getElementById("bag-drawer")?.classList.remove("open");
   document.getElementById("spec-modal-title").textContent = "Edition I Early Access Reservation";
@@ -1150,7 +1235,10 @@ async function handleCheckoutClick() {
     if (typeof window.createShopifyCheckout === "function") {
       const manualCurrency = hasManualCurrency() || Boolean(queryCurrency());
       const buyerCountry = manualCurrency ? "" : (document.documentElement.getAttribute("data-geo-country") || "");
-      const result = await window.createShopifyCheckout(state.bag, state.currency, buyerCountry);
+      const result = await window.createShopifyCheckout(state.bag, state.currency, buyerCountry, {
+        note: loadStored("somneve_gift_note_v1", ""),
+        giftRecipient: loadStored("somneve_gift_recipient_v1", "") === "yes"
+      });
       if (result.mode === "shopify" && result.checkoutUrl) {
         try {
           if (window.SOMNEVE_ANALYTICS && typeof window.SOMNEVE_ANALYTICS.beginCheckout === "function") {
@@ -1879,15 +1967,13 @@ function bagProgressHtml() {
   const totalQty = state.bag.reduce((s, i) => s + (i.qty || 1), 0);
   if (cur === "USD" || cur === "CAD") {
     const threshold = cur === "USD" ? 500 : 650;
-    const total = state.bag.reduce((s, item) => {
-      const unit = listedAmount(item.id, cur);
-      return s + (unit != null ? unit : item.priceEur) * (item.qty || 1);
-    }, 0);
-    const pct = Math.min(100, Math.round((total / threshold) * 100));
-    const remaining = Math.max(0, threshold - total);
+    const totals = bagTotals();
+    const goods = totals.ok ? totals.net : 0;
+    const pct = Math.min(100, Math.round((goods / threshold) * 100));
+    const remaining = Math.max(0, Math.round((threshold - goods) * 100) / 100);
     const msg = remaining > 0
-      ? `Add ${formatMoney(cur, remaining)} more for complimentary express delivery (${formatMoney(cur, threshold)}+). Duties included.`
-      : `Complimentary express delivery & duties unlocked.`;
+      ? tr("bag_ship_progress", { amount: formatMoney(cur, remaining) })
+      : tr("bag_ship_unlocked");
     return `
       <div class="bag-progress">
         <p class="bag-progress-text">${msg}</p>
@@ -1935,6 +2021,7 @@ function bagCompanionHtml() {
 
 function bagGiftNoteHtml() {
   const savedNote = loadStored("somneve_gift_note_v1", "");
+  const shipElse = loadStored("somneve_gift_recipient_v1", "") === "yes";
   const checked = savedNote ? "checked" : "";
   const openCls = savedNote ? " is-open" : "";
   const safeVal = String(savedNote || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -1942,11 +2029,15 @@ function bagGiftNoteHtml() {
     <div class="bag-gift-wrap">
       <label class="bag-gift-toggle">
         <input type="checkbox" id="bag-gift-checkbox" ${checked} />
-        <span>Add a gift note on the cotton card (complimentary)</span>
+        <span>${tr("bag_gift_label")}</span>
       </label>
       <div class="bag-gift-field${openCls}" id="bag-gift-field">
-        <textarea id="bag-gift-textarea" rows="2" maxlength="220" placeholder="Write a note for the cotton card.">${safeVal}</textarea>
+        <textarea id="bag-gift-textarea" rows="2" maxlength="220" placeholder="${tr("bag_gift_placeholder")}">${safeVal}</textarea>
       </div>
+      <label class="bag-gift-toggle bag-ship-else">
+        <input type="checkbox" id="bag-ship-else" ${shipElse ? "checked" : ""} />
+        <span>${tr("bag_ship_else")}</span>
+      </label>
     </div>`;
 }
 
@@ -1973,6 +2064,12 @@ function bindBagEnhancements(container) {
     });
     ta.addEventListener("input", () => {
       saveStored("somneve_gift_note_v1", ta.value.trim());
+    });
+  }
+  const shipElse = container.querySelector("#bag-ship-else");
+  if (shipElse) {
+    shipElse.addEventListener("change", () => {
+      saveStored("somneve_gift_recipient_v1", shipElse.checked ? "yes" : "");
     });
   }
 }

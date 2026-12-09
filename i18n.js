@@ -115,6 +115,18 @@
       footer_bottom_left: "© 2026 SOMNÈVE · Designed in Lisbon · EMEA, the United States, and Canada",
       bag_subtotal_label: "Estimated Subtotal",
       bag_subtotal_note: "Complimentary express shipping · Duties included · 60-night trial.",
+      bag_ship_progress: "You are {amount} away from free shipping.",
+      bag_ship_unlocked: "Free shipping unlocked.",
+      bag_shipping_label: "Shipping",
+      bag_shipping_complimentary: "Complimentary",
+      bag_shipping_free: "Free shipping",
+      bag_duties_included: "Duties included",
+      bag_estimated_total: "Estimated total",
+      bag_gift_label: "Add a gift note on the cotton card (complimentary)",
+      bag_gift_placeholder: "Write a note for the cotton card.",
+      bag_ship_else: "Ship to someone else",
+      pdp_promise_60: "60-night trial. Free returns with a prepaid label in every box. Duties included.",
+      pdp_promise_30: "30-day returns. Free returns with a prepaid label in every box. Duties included.",
       bag_checkout: "Reserve with email",
       bag_empty_title: "Your bag is empty.",
       bag_empty_body: "Explore Edition I to build your evening routine.",
@@ -247,6 +259,18 @@
       footer_bottom_left: "© 2026 SOMNÈVE · Imaginé à Lisbonne · EMEA, États-Unis et Canada",
       bag_subtotal_label: "Sous-total Estimé",
       bag_subtotal_note: "Livraison express offerte · Douanes incluses · Essai 60 nuits.",
+      bag_ship_progress: "Plus que {amount} pour la livraison offerte.",
+      bag_ship_unlocked: "Livraison offerte atteinte.",
+      bag_shipping_label: "Livraison",
+      bag_shipping_complimentary: "Offerte",
+      bag_shipping_free: "Livraison offerte",
+      bag_duties_included: "Droits inclus",
+      bag_estimated_total: "Total estimé",
+      bag_gift_label: "Ajouter un mot sur la carte en coton (offert)",
+      bag_gift_placeholder: "Écrivez un mot pour la carte en coton.",
+      bag_ship_else: "Envoyer à quelqu'un d'autre",
+      pdp_promise_60: "Essai de 60 nuits. Retours offerts avec une étiquette prépayée dans chaque boîte. Droits inclus.",
+      pdp_promise_30: "Retours sous 30 jours. Retours offerts avec une étiquette prépayée dans chaque boîte. Droits inclus.",
       bag_checkout: "Réserver par e-mail",
       bag_empty_title: "Votre panier est vide.",
       bag_empty_body: "Découvrez l'Édition I pour composer votre rituel du soir.",
@@ -379,6 +403,18 @@
       footer_bottom_left: "© 2026 SOMNÈVE · Diseñado en Lisboa · EMEA, Estados Unidos y Canadá",
       bag_subtotal_label: "Subtotal Estimado",
       bag_subtotal_note: "Envío exprés gratuito · Aduanas incluidas · Prueba de 60 noches.",
+      bag_ship_progress: "Te faltan {amount} para el envío gratuito.",
+      bag_ship_unlocked: "Envío gratuito desbloqueado.",
+      bag_shipping_label: "Envío",
+      bag_shipping_complimentary: "De cortesía",
+      bag_shipping_free: "Envío gratuito",
+      bag_duties_included: "Aranceles incluidos",
+      bag_estimated_total: "Total estimado",
+      bag_gift_label: "Añadir una nota en la tarjeta de algodón (de cortesía)",
+      bag_gift_placeholder: "Escribe una nota para la tarjeta de algodón.",
+      bag_ship_else: "Enviar a otra persona",
+      pdp_promise_60: "Prueba de 60 noches. Devoluciones gratuitas con una etiqueta prepagada en cada caja. Aranceles incluidos.",
+      pdp_promise_30: "Devoluciones en 30 días. Devoluciones gratuitas con una etiqueta prepagada en cada caja. Aranceles incluidos.",
       bag_checkout: "Reservar con el correo",
       bag_empty_title: "Tu bolsa está vacía.",
       bag_empty_body: "Explora la Edición I para crear tu rutina nocturna.",
@@ -511,6 +547,18 @@
       footer_bottom_left: "© 2026 SOMNÈVE · Desenhado em Lisboa · EMEA, Estados Unidos e Canadá",
       bag_subtotal_label: "Subtotal Estimado",
       bag_subtotal_note: "Envio expresso gratuito · Taxas incluídas · Teste de 60 noites.",
+      bag_ship_progress: "Faltam {amount} para o envio gratuito.",
+      bag_ship_unlocked: "Envio gratuito desbloqueado.",
+      bag_shipping_label: "Envio",
+      bag_shipping_complimentary: "Oferta da casa",
+      bag_shipping_free: "Envio gratuito",
+      bag_duties_included: "Taxas incluídas",
+      bag_estimated_total: "Total estimado",
+      bag_gift_label: "Acrescentar uma nota no cartão de algodão (oferta)",
+      bag_gift_placeholder: "Escreva uma nota para o cartão de algodão.",
+      bag_ship_else: "Enviar para outra pessoa",
+      pdp_promise_60: "Teste de 60 noites. Devoluções gratuitas com uma etiqueta pré-paga em cada caixa. Taxas incluídas.",
+      pdp_promise_30: "Devoluções em 30 dias. Devoluções gratuitas com uma etiqueta pré-paga em cada caixa. Taxas incluídas.",
       bag_checkout: "Reservar por e-mail",
       bag_empty_title: "O seu saco está vazio.",
       bag_empty_body: "Explore a Edição I para criar o seu ritual noturno.",
@@ -643,6 +691,18 @@
       footer_bottom_left: "© 2026 SOMNÈVE · Entworfen in Lissabon · EMEA, Vereinigte Staaten und Kanada",
       bag_subtotal_label: "Geschätzte Zwischensumme",
       bag_subtotal_note: "Kostenloser Expressversand · Zölle inklusive · 60 Nächte testen.",
+      bag_ship_progress: "Noch {amount} bis zum kostenlosen Versand.",
+      bag_ship_unlocked: "Kostenloser Versand erreicht.",
+      bag_shipping_label: "Versand",
+      bag_shipping_complimentary: "Kostenlos",
+      bag_shipping_free: "Kostenloser Versand",
+      bag_duties_included: "Zölle inklusive",
+      bag_estimated_total: "Geschätzte Summe",
+      bag_gift_label: "Eine Notiz auf die Baumwollkarte setzen (kostenlos)",
+      bag_gift_placeholder: "Schreiben Sie eine Notiz für die Baumwollkarte.",
+      bag_ship_else: "An jemand anderen senden",
+      pdp_promise_60: "60 Nächte zur Probe. Kostenlose Rücksendung mit einem vorfrankierten Etikett in jeder Schachtel. Zölle inklusive.",
+      pdp_promise_30: "30 Tage Rückgabe. Kostenlose Rücksendung mit einem vorfrankierten Etikett in jeder Schachtel. Zölle inklusive.",
       bag_checkout: "Mit E-Mail reservieren",
       bag_empty_title: "Ihre Tasche ist leer.",
       bag_empty_body: "Entdecken Sie Edition I für Ihre Abendroutine.",
@@ -775,6 +835,18 @@
       footer_bottom_left: "© 2026 SOMNÈVE · صُمم في لشبونة · EMEA وأمريكا وكندا",
       bag_subtotal_label: "المجموع التقديري",
       bag_subtotal_note: "شحن سريع مجاني · شامل الجمارك · تجربة 60 ليلة.",
+      bag_ship_progress: "يتبقى {amount} للشحن المجاني.",
+      bag_ship_unlocked: "تم فتح الشحن المجاني.",
+      bag_shipping_label: "الشحن",
+      bag_shipping_complimentary: "مجاني",
+      bag_shipping_free: "شحن مجاني",
+      bag_duties_included: "الرسوم مشمولة",
+      bag_estimated_total: "المجموع التقديري",
+      bag_gift_label: "أضف ملاحظة على بطاقة القطن (مجاناً)",
+      bag_gift_placeholder: "اكتب ملاحظة لبطاقة القطن.",
+      bag_ship_else: "الشحن إلى شخص آخر",
+      pdp_promise_60: "تجربة 60 ليلة. إرجاع مجاني مع ملصق مدفوع مسبقاً في كل صندوق. الرسوم مشمولة.",
+      pdp_promise_30: "إرجاع خلال 30 يوماً. إرجاع مجاني مع ملصق مدفوع مسبقاً في كل صندوق. الرسوم مشمولة.",
       bag_checkout: "احجز بالبريد",
       bag_empty_title: "حقيبتك فارغة حالياً.",
       bag_empty_body: "استكشفي الإصدار الأول لبناء روتينك المسائي.",
@@ -941,7 +1013,10 @@
     setText(".mobile-menu-btn > span:last-child", "menu");
     setText("#bag-open-btn > span:first-child", "bag");
     setText("#bag-drawer .drawer-header h3", "your_bag");
-    setText("#bag-drawer .subtotal-row .eyebrow", "bag_subtotal_label");
+    setText("#bag-subtotal-label", "bag_subtotal_label");
+    setText("#bag-shipping-label", "bag_shipping_label");
+    setText("#bag-total-label", "bag_estimated_total");
+    setText("#bag-duties", "bag_duties_included");
     setText("#bag-drawer .subtotal-note", "bag_subtotal_note");
     setText("#reserve-btn", "bag_checkout");
     setText("[data-i18n-currency-label]", "currency_label");
@@ -1094,6 +1169,8 @@
       setText(".pdp-price-bar .eyebrow", "pdp_duties");
       setText("#pdp-add-btn", "add_to_bag");
       setText("#mobile-sticky-add", "add_to_bag");
+      const promiseKey = /larc-pillow|solis-lamp/.test(location.pathname || "") ? "pdp_promise_60" : "pdp_promise_30";
+      setText(".pdp-promise", promiseKey);
       const optBlocks = document.querySelectorAll(".pdp-option-block");
       if (optBlocks[0]) {
         const lbl = optBlocks[0].querySelector(".eyebrow");
