@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="preload" as="image" href="../assets/opt/pillow-960.avif" imagesrcset="../assets/opt/pillow-320.avif 320w, ../assets/opt/pillow-640.avif 640w, ../assets/opt/pillow-960.avif 960w, ../assets/opt/pillow-1152.avif 1152w" imagesizes="(max-width: 900px) 100vw, 58vw" type="image/avif" fetchpriority="high" />
   <title>L'Arc Ergonomic Silk Pillow | SOMNÈVE Lisbon</title>
   <meta name="description" content="A contoured CertiPUR-EU memory foam pillow shaped for side sleepers, with less pressure on your cheek as you sleep on your side. It comes wrapped in a removable 30-momme Grade-6A mulberry silk cover that feels gentle on your skin." />
   <link rel="canonical" href="https://somneve.com/products/larc-pillow.html" />
@@ -11,9 +12,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#F6F2EB" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/cormorant-garamond-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/inter-300.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../styles.css" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "L'Arc Ergonomic Silk Pillow", "sku": "SMV-ARC-30-01", "brand": {"@type": "Brand", "name": "SOMNÈVE"}, "image": "https://somneve.com/assets/pillow.jpg", "description": "A contoured CertiPUR-EU memory foam pillow shaped for side sleepers, with less pressure on your cheek as you sleep on your side. It comes wrapped in a removable 30-momme Grade-6A mulberry silk cover that feels gentle on your skin.", "additionalProperty": [{"@type": "PropertyValue", "name": "Silk Slipcover", "value": "100% Grade-6A Mulberry Silk · 30 Momme (130 GSM)"}, {"@type": "PropertyValue", "name": "Foam Core", "value": "50 kg/m³ CertiPUR-EU open-cell slow-rebound viscoelastic memory foam"}, {"@type": "PropertyValue", "name": "Facial Suspension", "value": "Bilateral lateral cheek cradles + contoured cervical neck bolster"}, {"@type": "PropertyValue", "name": "Dimensions", "value": "56 × 38 × 11.5 cm (removable 1.5 cm height layer included)"}, {"@type": "PropertyValue", "name": "Certifications", "value": "OEKO-TEX® Standard 100 Class I · CertiPUR-EU"}], "offers": {"@type": "Offer", "priceCurrency": "EUR", "price": "255.00", "availability": "https://schema.org/PreOrder", "availabilityStarts": "2027-02-01", "url": "https://somneve.com/products/larc-pillow.html", "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 60}, "shippingDetails": [{"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "EUR"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": ["PT", "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "RO", "SK", "SI", "ES", "SE", "GB", "CH", "NO", "IS", "AE", "SA", "QA", "KW", "BH", "OM", "IL", "ZA"]}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 1, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 4, "unitCode": "DAY"}}}, {"@type": "OfferShippingDetails", "name": "Shipping USD 59 to the United States. Free on orders from USD 500. Duties and taxes included.", "shippingRate": {"@type": "MonetaryAmount", "value": "59", "currency": "USD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "US"}}, {"@type": "OfferShippingDetails", "name": "Shipping CAD 79 to Canada. Free on orders from CAD 650. Duties and taxes included.", "shippingRate": {"@type": "MonetaryAmount", "value": "79", "currency": "CAD"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "CA"}}]}}</script>
 </head>
@@ -101,13 +102,33 @@
     <section class="pdp-shell">
       <div class="pdp-gallery">
         <div class="pdp-main-frame">
-          <img id="pdp-main-img" src="../assets/pillow.jpg" alt="L'Arc Ergonomic Silk Pillow in Champagne Ivory 30-momme silk" />
+          <picture class="media-frame">
+          <source type="image/avif" srcset="../assets/opt/pillow-320.avif 320w, ../assets/opt/pillow-640.avif 640w, ../assets/opt/pillow-960.avif 960w, ../assets/opt/pillow-1152.avif 1152w" sizes="(max-width: 900px) 100vw, 58vw" />
+          <source type="image/webp" srcset="../assets/opt/pillow-320.webp 320w, ../assets/opt/pillow-640.webp 640w, ../assets/opt/pillow-960.webp 960w, ../assets/opt/pillow-1152.webp 1152w" sizes="(max-width: 900px) 100vw, 58vw" />
+          <img id="pdp-main-img" src="../assets/opt/pillow-960.jpg" srcset="../assets/opt/pillow-320.jpg 320w, ../assets/opt/pillow-640.jpg 640w, ../assets/opt/pillow-960.jpg 960w, ../assets/opt/pillow-1152.jpg 1152w" sizes="(max-width: 900px) 100vw, 58vw" width="1152" height="864" alt="L'Arc Ergonomic Silk Pillow in Champagne Ivory 30-momme silk" decoding="sync" fetchpriority="high" />
+        </picture>
         </div>
         <div class="pdp-thumbs">
-          <button type="button" class="pdp-thumb active" data-src="../assets/pillow.jpg" data-alt="L'Arc Ergonomic Silk Pillow in Champagne Ivory 30-momme silk" aria-label="View image 1"><img src="../assets/pillow.jpg" alt="L'Arc Ergonomic Silk Pillow in Champagne Ivory 30-momme silk" /></button>
-<button type="button" class="pdp-thumb " data-src="../assets/hero.jpg" data-alt="L'Arc styled inside a Lisbon twilight bedroom" aria-label="View image 2"><img src="../assets/hero.jpg" alt="L'Arc styled inside a Lisbon twilight bedroom" /></button>
-<button type="button" class="pdp-thumb " data-src="../brand-kit/packaging-mockup.jpg" data-alt="Blind-debossed archival linen gift presentation" aria-label="View image 3"><img src="../brand-kit/packaging-mockup.jpg" alt="Blind-debossed archival linen gift presentation" /></button>
-<button type="button" class="pdp-thumb " data-src="../brand-kit/brand-board.jpg" data-alt="Champagne Ivory & Espresso Taupe 30-momme silk swatches" aria-label="View image 4"><img src="../brand-kit/brand-board.jpg" alt="Champagne Ivory & Espresso Taupe 30-momme silk swatches" /></button>
+          <button type="button" class="pdp-thumb active" data-src="../assets/opt/pillow-960.jpg" data-alt="L'Arc Ergonomic Silk Pillow in Champagne Ivory 30-momme silk" aria-label="View image 1" data-base="../assets/opt/pillow" data-widths="320,640,960,1152"><picture class="media-frame">
+          <source type="image/avif" srcset="../assets/opt/pillow-320.avif 320w, ../assets/opt/pillow-640.avif 640w, ../assets/opt/pillow-960.avif 960w, ../assets/opt/pillow-1152.avif 1152w" sizes="(max-width: 900px) 22vw, 140px" />
+          <source type="image/webp" srcset="../assets/opt/pillow-320.webp 320w, ../assets/opt/pillow-640.webp 640w, ../assets/opt/pillow-960.webp 960w, ../assets/opt/pillow-1152.webp 1152w" sizes="(max-width: 900px) 22vw, 140px" />
+          <img src="../assets/opt/pillow-960.jpg" srcset="../assets/opt/pillow-320.jpg 320w, ../assets/opt/pillow-640.jpg 640w, ../assets/opt/pillow-960.jpg 960w, ../assets/opt/pillow-1152.jpg 1152w" sizes="(max-width: 900px) 22vw, 140px" width="1152" height="864" alt="L'Arc Ergonomic Silk Pillow in Champagne Ivory 30-momme silk" decoding="async" />
+        </picture></button>
+<button type="button" class="pdp-thumb " data-src="../assets/opt/hero-960.jpg" data-alt="L'Arc styled inside a Lisbon twilight bedroom" aria-label="View image 2" data-base="../assets/opt/hero" data-widths="320,640,960,1344"><picture class="media-frame">
+          <source type="image/avif" srcset="../assets/opt/hero-320.avif 320w, ../assets/opt/hero-640.avif 640w, ../assets/opt/hero-960.avif 960w, ../assets/opt/hero-1344.avif 1344w" sizes="(max-width: 900px) 22vw, 140px" />
+          <source type="image/webp" srcset="../assets/opt/hero-320.webp 320w, ../assets/opt/hero-640.webp 640w, ../assets/opt/hero-960.webp 960w, ../assets/opt/hero-1344.webp 1344w" sizes="(max-width: 900px) 22vw, 140px" />
+          <img src="../assets/opt/hero-960.jpg" srcset="../assets/opt/hero-320.jpg 320w, ../assets/opt/hero-640.jpg 640w, ../assets/opt/hero-960.jpg 960w, ../assets/opt/hero-1344.jpg 1344w" sizes="(max-width: 900px) 22vw, 140px" width="1344" height="756" alt="L'Arc styled inside a Lisbon twilight bedroom" decoding="async" />
+        </picture></button>
+<button type="button" class="pdp-thumb " data-src="../assets/opt/packaging-mockup-960.jpg" data-alt="Blind-debossed archival linen gift presentation" aria-label="View image 3" data-base="../assets/opt/packaging-mockup" data-widths="320,640,960,1344"><picture class="media-frame">
+          <source type="image/avif" srcset="../assets/opt/packaging-mockup-320.avif 320w, ../assets/opt/packaging-mockup-640.avif 640w, ../assets/opt/packaging-mockup-960.avif 960w, ../assets/opt/packaging-mockup-1344.avif 1344w" sizes="(max-width: 900px) 22vw, 140px" />
+          <source type="image/webp" srcset="../assets/opt/packaging-mockup-320.webp 320w, ../assets/opt/packaging-mockup-640.webp 640w, ../assets/opt/packaging-mockup-960.webp 960w, ../assets/opt/packaging-mockup-1344.webp 1344w" sizes="(max-width: 900px) 22vw, 140px" />
+          <img src="../assets/opt/packaging-mockup-960.jpg" srcset="../assets/opt/packaging-mockup-320.jpg 320w, ../assets/opt/packaging-mockup-640.jpg 640w, ../assets/opt/packaging-mockup-960.jpg 960w, ../assets/opt/packaging-mockup-1344.jpg 1344w" sizes="(max-width: 900px) 22vw, 140px" width="1344" height="756" alt="Blind-debossed archival linen gift presentation" decoding="async" />
+        </picture></button>
+<button type="button" class="pdp-thumb " data-src="../assets/opt/brand-board-960.jpg" data-alt="Champagne Ivory & Espresso Taupe 30-momme silk swatches" aria-label="View image 4" data-base="../assets/opt/brand-board" data-widths="320,640,960,1344"><picture class="media-frame">
+          <source type="image/avif" srcset="../assets/opt/brand-board-320.avif 320w, ../assets/opt/brand-board-640.avif 640w, ../assets/opt/brand-board-960.avif 960w, ../assets/opt/brand-board-1344.avif 1344w" sizes="(max-width: 900px) 22vw, 140px" />
+          <source type="image/webp" srcset="../assets/opt/brand-board-320.webp 320w, ../assets/opt/brand-board-640.webp 640w, ../assets/opt/brand-board-960.webp 960w, ../assets/opt/brand-board-1344.webp 1344w" sizes="(max-width: 900px) 22vw, 140px" />
+          <img src="../assets/opt/brand-board-960.jpg" srcset="../assets/opt/brand-board-320.jpg 320w, ../assets/opt/brand-board-640.jpg 640w, ../assets/opt/brand-board-960.jpg 960w, ../assets/opt/brand-board-1344.jpg 1344w" sizes="(max-width: 900px) 22vw, 140px" width="1344" height="756" alt="Champagne Ivory & Espresso Taupe 30-momme silk swatches" decoding="async" />
+        </picture></button>
         </div>
         
       </div>
@@ -182,7 +203,11 @@
         <a href="../index.html#concierge" class="btn btn-outline btn-sm">Run AI Ritual Concierge</a>
       </div>
       <div class="product-grid"><article class="product-card">
-          <a href="/products/nuage-pillowcase.html" class="product-image-wrap"><img src="../assets/pillowcase.jpg" alt="Nuage 30-Momme Pillowcase" decoding="async" /></a>
+          <a href="/products/nuage-pillowcase.html" class="product-image-wrap"><picture class="media-frame">
+          <source type="image/avif" srcset="../assets/opt/pillowcase-320.avif 320w, ../assets/opt/pillowcase-640.avif 640w, ../assets/opt/pillowcase-960.avif 960w, ../assets/opt/pillowcase-1152.avif 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <source type="image/webp" srcset="../assets/opt/pillowcase-320.webp 320w, ../assets/opt/pillowcase-640.webp 640w, ../assets/opt/pillowcase-960.webp 960w, ../assets/opt/pillowcase-1152.webp 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <img src="../assets/opt/pillowcase-960.jpg" srcset="../assets/opt/pillowcase-320.jpg 320w, ../assets/opt/pillowcase-640.jpg 640w, ../assets/opt/pillowcase-960.jpg 960w, ../assets/opt/pillowcase-1152.jpg 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" width="1152" height="864" alt="Nuage 30-Momme Pillowcase" decoding="async" loading="lazy" />
+        </picture></a>
           <div class="product-body">
             <div class="product-top-row">
               <h3 class="product-name"><a href="/products/nuage-pillowcase.html" class="product-title-link">Nuage 30-Momme Pillowcase</a></h3>
@@ -194,7 +219,11 @@
           </div>
         </article>
 <article class="product-card">
-          <a href="/products/voile-mask.html" class="product-image-wrap"><img src="../assets/mask.jpg" alt="Voile 3D Zero-Lash Mask" decoding="async" /></a>
+          <a href="/products/voile-mask.html" class="product-image-wrap"><picture class="media-frame">
+          <source type="image/avif" srcset="../assets/opt/mask-320.avif 320w, ../assets/opt/mask-640.avif 640w, ../assets/opt/mask-960.avif 960w, ../assets/opt/mask-1152.avif 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <source type="image/webp" srcset="../assets/opt/mask-320.webp 320w, ../assets/opt/mask-640.webp 640w, ../assets/opt/mask-960.webp 960w, ../assets/opt/mask-1152.webp 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <img src="../assets/opt/mask-960.jpg" srcset="../assets/opt/mask-320.jpg 320w, ../assets/opt/mask-640.jpg 640w, ../assets/opt/mask-960.jpg 960w, ../assets/opt/mask-1152.jpg 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" width="1152" height="864" alt="Voile 3D Zero-Lash Mask" decoding="async" loading="lazy" />
+        </picture></a>
           <div class="product-body">
             <div class="product-top-row">
               <h3 class="product-name"><a href="/products/voile-mask.html" class="product-title-link">Voile 3D Zero-Lash Mask</a></h3>
@@ -206,7 +235,11 @@
           </div>
         </article>
 <article class="product-card">
-          <a href="/products/solis-lamp.html" class="product-image-wrap"><img src="../assets/lamp.jpg" alt="Solis 670nm Amber Lamp" decoding="async" /></a>
+          <a href="/products/solis-lamp.html" class="product-image-wrap"><picture class="media-frame">
+          <source type="image/avif" srcset="../assets/opt/lamp-320.avif 320w, ../assets/opt/lamp-640.avif 640w, ../assets/opt/lamp-960.avif 960w, ../assets/opt/lamp-1152.avif 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <source type="image/webp" srcset="../assets/opt/lamp-320.webp 320w, ../assets/opt/lamp-640.webp 640w, ../assets/opt/lamp-960.webp 960w, ../assets/opt/lamp-1152.webp 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" />
+          <img src="../assets/opt/lamp-960.jpg" srcset="../assets/opt/lamp-320.jpg 320w, ../assets/opt/lamp-640.jpg 640w, ../assets/opt/lamp-960.jpg 960w, ../assets/opt/lamp-1152.jpg 1152w" sizes="(max-width: 768px) 92vw, (max-width: 1120px) 46vw, 23vw" width="1152" height="864" alt="Solis 670nm Amber Lamp" decoding="async" loading="lazy" />
+        </picture></a>
           <div class="product-body">
             <div class="product-top-row">
               <h3 class="product-name"><a href="/products/solis-lamp.html" class="product-title-link">Solis 670nm Amber Lamp</a></h3>
