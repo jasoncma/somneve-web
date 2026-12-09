@@ -3460,12 +3460,6 @@ body.no-scroll {
     margin-bottom: 1.35rem;
   }
 
-  @media (max-width: 400px) {
-    .hero-content-minimal .hero-lead {
-      font-size: 0.75rem;
-    }
-  }
-
   .hero-content-minimal .hero-ctas {
     align-items: stretch;
     gap: 0.9rem;
