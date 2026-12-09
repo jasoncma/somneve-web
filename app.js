@@ -6,9 +6,43 @@
 const CURRENCIES = {
   EUR: { symbol: "€", rate: 1.0 },
   USD: { symbol: "$", rate: 1.08 },
+  CAD: { symbol: "CA$", rate: 1.5 },
   GBP: { symbol: "£", rate: 0.86 },
   AED: { symbol: "AED ", rate: 3.96 }
 };
+
+let PRICES = null;
+const EMEA_ONLY_IDS = new Set(["somneve-solis-lamp", "somneve-complete-ritual"]);
+
+function marketIsUsOrCa() {
+  return state.currency === "USD" || state.currency === "CAD";
+}
+
+function fixedAmount(eurAmount, productId) {
+  if (!PRICES || (state.currency !== "USD" && state.currency !== "CAD")) return null;
+  const products = PRICES.products || {};
+  const row = (productId && products[productId]) || Object.values(products).find((item) => item.eur === eurAmount);
+  if (!row) return null;
+  const amount = state.currency === "USD" ? row.usd : row.cad;
+  return amount == null ? null : amount;
+}
+
+function usCaShippingText() {
+  if (state.currency === "USD") {
+    return "Shipping USD 59 to the United States. Free on orders from USD 500. Duties and taxes included.";
+  }
+  if (state.currency === "CAD") {
+    return "Shipping CAD 79 to Canada. Free on orders from CAD 650. Duties and taxes included.";
+  }
+  return "Shipping USD 59 to the United States, CAD 79 to Canada. Free on orders from USD 500 or CAD 650. Duties and taxes included.";
+}
+
+function syncShippingCopy() {
+  const text = usCaShippingText();
+  document.querySelectorAll(".us-ca-ship").forEach((el) => {
+    el.textContent = text;
+  });
+}
 
 // PDP detection works whether the page is served at /products/<slug>.html or /<slug>.
 const PDP_SLUGS = ["larc-pillow", "nuage-pillowcase", "voile-mask", "solis-lamp", "complete-suite"];
@@ -84,13 +118,13 @@ const PRODUCTS = [
     priceEur: 195,
     image: "assets/lamp.jpg",
     finishes: ["Travertine & Brushed Brass"],
-    defaultSize: "Universal USB-C",
+    defaultSize: "Cordless USB-C",
     dossier: {
       "Primary Spectrum": "Pure 670 nm amber-red glow (0.0% blue light between 400 and 500 nm)",
       "Reading Mode": "1800K warm candle dimmable mode with stepless brass touch dimmer",
       "Driver Quality": "Zero-flicker constant-current DC driver (verified 240fps flicker-free)",
       "Materials": "Hand-blown frosted alabaster glass dome, solid honed travertine, brushed brass",
-      "Power & Global Use": "USB-C rechargeable (5000 mAh, up to 14 nights) for EU, UK, US, and UAE",
+      "Power": "USB-C rechargeable (5000 mAh, up to 14 nights). No plug adapter needed.",
       "Warranty": "2-Year Atelier Warranty"
     }
   }
@@ -135,7 +169,7 @@ const state = {
     "somneve-larc-pillow": "Dual-Height 56×38 cm",
     "somneve-nuage-pillowcase": "EU Standard (50×70 cm)",
     "somneve-voile-mask": "Universal Adjustable",
-    "somneve-solis-lamp": "Universal USB-C",
+    "somneve-solis-lamp": "Cordless USB-C",
     "somneve-complete-ritual": "EU Standard Pillowcase"
   },
   quiz: {
@@ -147,9 +181,37 @@ const state = {
   bag: loadStored("somneve_bag_v1", [])
 };
 
-function formatPrice(eurAmount) {
+function formatMoney(currency, amount) {
+  const rounded = Math.round(amount);
+  if (currency === "USD") return `$${rounded.toLocaleString("en-US")}`;
+  if (currency === "CAD") return `CA$${rounded.toLocaleString("en-US")}`;
+  if (currency === "EUR") return `€${rounded.toLocaleString("en-US")}`;
+  const cfg = CURRENCIES[currency] || CURRENCIES.EUR;
+  return `${cfg.symbol}${rounded.toLocaleString("en-US")}`;
+}
+
+function lineAmount(productId, eurUnit, qty = 1) {
+  const fixed = fixedAmount(eurUnit, productId);
+  if (fixed != null) return { currency: state.currency, amount: fixed * qty };
+  if (state.currency === "USD" || state.currency === "CAD") return { currency: "EUR", amount: eurUnit * qty };
   const cfg = CURRENCIES[state.currency] || CURRENCIES.EUR;
-  return `${cfg.symbol}${Math.round(eurAmount * cfg.rate).toLocaleString("en-US")}`;
+  return { currency: state.currency, amount: Math.round(eurUnit * qty * cfg.rate) };
+}
+
+function formatLines(lines, discount = 1) {
+  const parts = lines.map((line) => lineAmount(line.id, line.eur, line.qty || 1));
+  const currencies = [...new Set(parts.map((part) => part.currency))];
+  if (currencies.length === 1) {
+    const total = parts.reduce((sum, part) => sum + part.amount, 0) * discount;
+    return formatMoney(currencies[0], total);
+  }
+  return currencies
+    .map((currency) => formatMoney(currency, parts.filter((part) => part.currency === currency).reduce((sum, part) => sum + part.amount, 0) * discount))
+    .join(" + ");
+}
+
+function formatPrice(eurAmount, productId) {
+  return formatLines([{ id: productId, eur: eurAmount, qty: 1 }]);
 }
 
 function resolveImg(relPath) {
@@ -176,13 +238,13 @@ function showToast(message) {
 function syncDisplayedPrices() {
   document.querySelectorAll("[data-price-eur]").forEach((el) => {
     const eur = Number(el.dataset.priceEur);
-    if (!Number.isNaN(eur)) el.textContent = formatPrice(eur);
+    if (!Number.isNaN(eur)) el.textContent = formatPrice(eur, el.dataset.sku);
   });
 
   const suitePrice = document.getElementById("suite-price");
   const suiteCompare = document.getElementById("suite-compare");
   const suiteSave = document.getElementById("suite-save");
-  if (suitePrice) suitePrice.textContent = formatPrice(SUITE_PRODUCT.priceEur);
+  if (suitePrice) suitePrice.textContent = formatPrice(SUITE_PRODUCT.priceEur, SUITE_PRODUCT.id);
   if (suiteCompare) suiteCompare.textContent = formatPrice(SUITE_PRODUCT.compareAtEur);
   if (suiteSave) suiteSave.textContent = `Save ${formatPrice(SUITE_PRODUCT.compareAtEur - SUITE_PRODUCT.priceEur)}`;
 }
@@ -302,7 +364,7 @@ function renderConcierge() {
             <div class="protocol-item-name"><a href="/products/${product.slug}">${product.name}</a></div>
             <div class="protocol-item-why">${why}</div>
           </div>
-          <div class="protocol-item-price">${formatPrice(product.priceEur)}</div>
+          <div class="protocol-item-price">${formatPrice(product.priceEur, product.id)}</div>
         </div>`
         )
         .join("")}
@@ -311,9 +373,9 @@ function renderConcierge() {
       <div class="subtotal-row" style="margin-bottom:0.2rem;">
         <span class="eyebrow">Curated Protocol (10% Edit Privilege)</span>
         <span class="font-mono">
-          <strong style="font-size:1.08rem;">${formatPrice(rec.bundlePrice)}</strong>
-          <span style="text-decoration:line-through;color:var(--ink-muted);margin-left:0.5rem;font-size:0.82rem;">${formatPrice(
-            rec.rawTotal
+          <strong style="font-size:1.08rem;">${formatLines(rec.picks.map(({ product }) => ({ id: product.id, eur: product.priceEur })), 0.9)}</strong>
+          <span style="text-decoration:line-through;color:var(--ink-muted);margin-left:0.5rem;font-size:0.82rem;">${formatLines(
+            rec.picks.map(({ product }) => ({ id: product.id, eur: product.priceEur }))
           )}</span>
         </span>
       </div>
@@ -348,10 +410,22 @@ function renderConcierge() {
 }
 
 /* Persistent Shopping Bag */
+function applyShipRestrictions() {
+  const blocked = marketIsUsOrCa();
+  document.querySelectorAll("[data-ship-emea-only]").forEach((btn) => {
+    btn.disabled = blocked;
+    btn.setAttribute("aria-disabled", blocked ? "true" : "false");
+  });
+}
+
 function addToBag(productId, finishOverride, sizeOverride, openAfter = true) {
   const itemData =
     productId === SUITE_PRODUCT.id ? SUITE_PRODUCT : PRODUCTS.find((p) => p.id === productId);
   if (!itemData) return;
+  if (marketIsUsOrCa() && EMEA_ONLY_IDS.has(productId)) {
+    showToast("Ships within EMEA only for now");
+    return;
+  }
 
   const finish = finishOverride || state.selectedFinishes[productId] || itemData.finish;
   const size = sizeOverride || state.selectedSizes[productId] || itemData.defaultSize || "";
@@ -397,7 +471,7 @@ function renderBag() {
 
   if (countEl) countEl.textContent = state.bag.reduce((s, i) => s + i.qty, 0);
   if (subtotalEl) {
-    subtotalEl.textContent = formatPrice(state.bag.reduce((s, i) => s + i.priceEur * i.qty, 0));
+    subtotalEl.textContent = formatLines(state.bag.map((item) => ({ id: item.id, eur: item.priceEur, qty: item.qty })));
   }
   syncMobileBagBar();
 
@@ -422,7 +496,7 @@ function renderBag() {
               <div class="font-serif" style="font-size:1.12rem;font-weight:500;line-height:1.2;">${item.name}</div>
               <div class="font-mono" style="font-size:0.65rem;color:var(--ink-muted);margin-top:0.2rem;">${item.finish}${item.size ? ` · ${item.size}` : ""}</div>
             </div>
-            <span class="font-mono" style="font-size:0.84rem;">${formatPrice(item.priceEur * item.qty)}</span>
+            <span class="font-mono" style="font-size:0.84rem;">${formatLines([{ id: item.id, eur: item.priceEur, qty: item.qty }])}</span>
           </div>
           <div class="bag-qty-row">
             <div class="qty-control">
@@ -442,7 +516,6 @@ function syncMobileBagBar() {
   if (document.getElementById("pdp-root")) return;
   let bar = document.getElementById("mobile-bag-bar");
   const totalQty = state.bag.reduce((s, i) => s + i.qty, 0);
-  const totalEur = state.bag.reduce((s, i) => s + i.priceEur * i.qty, 0);
 
   if (!bar && totalQty > 0) {
     bar = document.createElement("button");
@@ -465,7 +538,7 @@ function syncMobileBagBar() {
   const qtyEl = document.getElementById("mobile-bag-bar-qty");
   const totEl = document.getElementById("mobile-bag-bar-total");
   if (qtyEl) qtyEl.textContent = `${totalQty} ${totalQty === 1 ? "Piece" : "Pieces"} in Bag`;
-  if (totEl) totEl.textContent = formatPrice(totalEur);
+  if (totEl) totEl.textContent = formatLines(state.bag.map((item) => ({ id: item.id, eur: item.priceEur, qty: item.qty })));
   bar.classList.toggle("visible", totalQty > 0);
   document.body.classList.toggle("has-sticky-bar", totalQty > 0);
 }
@@ -488,7 +561,7 @@ function openSpecModal(productId) {
   document.getElementById("bag-drawer")?.classList.remove("open");
   document.getElementById("spec-modal-title").textContent = `${p.name} Details`;
   document.getElementById("spec-modal-body").innerHTML = `
-    <p class="eyebrow">SKU: ${p.sku} · ${formatPrice(p.priceEur)}</p>
+    <p class="eyebrow">SKU: ${p.sku} · ${formatPrice(p.priceEur, p.id)}</p>
     <p style="font-size:0.9rem;color:var(--ink-secondary);margin-top:0.5rem;">${p.subtitle}</p>
     <dl class="spec-list">
       ${Object.entries(p.dossier)
@@ -497,7 +570,7 @@ function openSpecModal(productId) {
     </dl>
     <div style="margin-top:1.5rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
       <a href="/products/${p.slug}" class="btn btn-outline btn-sm">Open Full Product Page</a>
-      <button type="button" class="btn btn-primary btn-sm" id="modal-add-btn">Add to Bag · ${formatPrice(p.priceEur)}</button>
+      <button type="button" class="btn btn-primary btn-sm" id="modal-add-btn">Add to Bag · ${formatPrice(p.priceEur, p.id)}</button>
     </div>
   `;
 
@@ -515,14 +588,14 @@ function openSpecModal(productId) {
 function openReservationModal() {
   const modal = document.getElementById("spec-modal");
   if (!modal) return;
-  const total = formatPrice(state.bag.reduce((s, i) => s + i.priceEur * i.qty, 0));
+  const total = formatLines(state.bag.map((item) => ({ id: item.id, eur: item.priceEur, qty: item.qty })));
 
   document.getElementById("bag-drawer")?.classList.remove("open");
   document.getElementById("spec-modal-title").textContent = "Edition I Early Access Reservation";
   document.getElementById("spec-modal-body").innerHTML = `
     <p class="eyebrow">No Payment Due Today · Priority Allocation (${total})</p>
     <p style="font-size:0.88rem;color:var(--ink-secondary);margin:0.65rem 0 1.25rem;">
-      Edition I launches in February 2027. We dispatch from February 2027, in small batches from our Lisbon and EU hub. Reserve your bag to receive a private checkout link and 10% off, 48 hours before the public opening.
+      Waitlist early access 1 February 2027. Public launch 2 February 2027. We dispatch from 1 February 2027, in small batches from our Lisbon and EU hub. Reserve your bag for a private checkout link and 10% off before the public opening. We ship across EMEA.
     </p>
     <div style="padding:0.9rem;background:var(--bg-travertine);margin-bottom:1.25rem;font-family:var(--font-mono);font-size:0.72rem;">
       ${state.bag.map((i) => `<div>${i.qty} × ${i.name} (${i.finish}${i.size ? `, ${i.size}` : ""})</div>`).join("")}
@@ -533,13 +606,9 @@ function openReservationModal() {
         <input id="res-email" type="email" required placeholder="name@domain.com" />
       </div>
       <div class="underline-field">
-        <label for="res-region">Delivery Region (DDP)</label>
+        <label for="res-region">Delivery country</label>
         <select id="res-region">
-          <option value="EU">European Union</option>
-          <option value="UK">United Kingdom</option>
-          <option value="US">United States</option>
-          <option value="CA">Canada</option>
-          <option value="UAE">UAE / Saudi Arabia / Qatar</option>
+          ${(window.SOMNEVE_EMEA_COUNTRIES || [{ code: "PT", name: "Portugal" }]).map((country) => `<option value="${country.code}"${country.code === "PT" ? " selected" : ""}>${country.name}</option>`).join("")}
         </select>
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Founding Reservation</button>
@@ -586,6 +655,10 @@ async function submitLead(payload) {
 async function handleCheckoutClick() {
   if (!state.bag.length) {
     showToast("Add a piece to your ritual bag first");
+    return;
+  }
+  if (marketIsUsOrCa() && state.bag.some((item) => EMEA_ONLY_IDS.has(item.id))) {
+    showToast("Ships within EMEA only for now");
     return;
   }
 
@@ -650,7 +723,7 @@ function updateStickyPDPBar(productId) {
 
   const priceEl = document.getElementById("mobile-sticky-price");
   const variantEl = document.getElementById("mobile-sticky-variant");
-  if (priceEl) priceEl.textContent = formatPrice(itemData.priceEur);
+  if (priceEl) priceEl.textContent = formatPrice(itemData.priceEur, productId);
   if (variantEl) {
     const finish = state.selectedFinishes[productId] || itemData.finish || "";
     variantEl.textContent = finish;
@@ -773,18 +846,19 @@ function initPDPControls() {
       <div class="mobile-sticky-meta">
         <div class="mobile-sticky-name">${itemData.name}</div>
         <div class="mobile-sticky-sub">
-          <span class="mobile-sticky-price" id="mobile-sticky-price">${formatPrice(itemData.priceEur)}</span>
+          <span class="mobile-sticky-price" id="mobile-sticky-price">${formatPrice(itemData.priceEur, productId)}</span>
           <span>·</span>
           <span id="mobile-sticky-variant">${state.selectedFinishes[productId] || itemData.finish || ""}</span>
         </div>
       </div>
-      <button type="button" class="btn btn-primary mobile-sticky-cta" id="mobile-sticky-add">Add to Bag</button>
+      <button type="button" class="btn btn-primary mobile-sticky-cta" id="mobile-sticky-add"${EMEA_ONLY_IDS.has(productId) ? " data-ship-emea-only" : ""}>Add to Bag</button>
     `;
     document.body.appendChild(bar);
     updateStickyPDPBar(productId);
     document.getElementById("mobile-sticky-add").addEventListener("click", () => {
       addToBag(productId, state.selectedFinishes[productId], state.selectedSizes[productId], true);
     });
+    applyShipRestrictions();
 
     const footerEl = document.querySelector("footer.site-footer");
     let passedAddBtn = false;
@@ -852,6 +926,8 @@ function setCurrency(nextCurrency, announce = true) {
   });
 
   syncDisplayedPrices();
+  syncShippingCopy();
+  applyShipRestrictions();
   renderConcierge();
   renderBag();
   const pdpRoot = document.getElementById("pdp-root");
@@ -1023,10 +1099,25 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   syncDisplayedPrices();
+  syncShippingCopy();
+  applyShipRestrictions();
   renderConcierge();
   renderBag();
   initScrollReveals();
   initPDPControls();
+  fetch("/prices.json")
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (data && data.products) PRICES = data;
+      syncDisplayedPrices();
+      syncShippingCopy();
+      renderConcierge();
+      renderBag();
+      applyShipRestrictions();
+      const pricedPdp = document.getElementById("pdp-root");
+      if (pricedPdp) updateStickyPDPBar(pricedPdp.dataset.productId);
+    })
+    .catch(() => {});
 
   // Homepage product grid delegation
   const grid = document.getElementById("product-grid");
