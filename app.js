@@ -259,30 +259,48 @@ function getFinishThumb(productId, finish, fallback) {
   return fallback;
 }
 
+function finishAssetBase(base) {
+  return `/${String(base || "").replace(/^\/+/, "")}`;
+}
+
+// WebKit keeps the previous <picture> candidate when only srcset changes.
+// Rewriting type from dataset.origType and reattaching the source forces a repaint.
+function repaintPictureSource(source, srcset, type) {
+  source.srcset = srcset;
+  if (type) source.setAttribute("type", type);
+  const picture = source.parentNode;
+  if (picture && picture.tagName === "PICTURE") {
+    picture.insertBefore(source, source.nextSibling);
+  }
+}
+
 function swapPictureToFinish(imgEl, productId, finish) {
   const media = getFinishMedia(productId, finish);
   if (!imgEl || !media) return;
-  const prefix = IS_PDP ? "../" : "";
-  const base = `${prefix}${media.base}`;
+  const base = finishAssetBase(media.base);
   const srcsetFor = (ext) => media.widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(", ");
   const fallbackWidth = media.widths.includes(960) ? 960 : media.widths[media.widths.length - 1];
   const targetSrc = `${base}-${fallbackWidth}.jpg`;
-  if (imgEl.getAttribute("src") === targetSrc) return;
+  if (imgEl.dataset.activeFinishSrc === targetSrc) return;
 
   const applySwap = () => {
     const picture = imgEl.closest("picture");
     if (picture) {
       picture.querySelectorAll("source").forEach((source) => {
+        if (!source.dataset.origType) {
+          source.dataset.origType = source.getAttribute("type") || "image/webp";
+        }
+        source.removeAttribute("media");
         if (media.hasModern) {
-          const type = source.getAttribute("type") || "";
-          const ext = type.includes("avif") ? "avif" : "webp";
-          source.removeAttribute("media");
-          source.srcset = srcsetFor(ext);
+          const origType = source.dataset.origType;
+          const ext = origType.includes("avif") ? "avif" : "webp";
+          repaintPictureSource(source, srcsetFor(ext), origType);
         } else {
-          source.setAttribute("media", "not all");
+          repaintPictureSource(source, srcsetFor("jpg"), "image/jpeg");
         }
       });
     }
+    imgEl.dataset.activeFinishSrc = targetSrc;
     imgEl.srcset = srcsetFor("jpg");
     imgEl.src = targetSrc;
     imgEl.width = media.width;
@@ -313,8 +331,7 @@ const preloadedFinishUrls = new Set();
 function preloadFinishMedia(productId, finish) {
   const media = getFinishMedia(productId, finish);
   if (!media) return;
-  const prefix = IS_PDP ? "../" : "";
-  const url = `${prefix}${media.base}-960.jpg`;
+  const url = `${finishAssetBase(media.base)}-960.jpg`;
   if (preloadedFinishUrls.has(url)) return;
   preloadedFinishUrls.add(url);
   const img = new Image();
@@ -526,6 +543,9 @@ function syncDisplayedPrices() {
   document.querySelectorAll("[data-suite-save]").forEach((el) => {
     el.hidden = suiteMissing;
     if (!suiteMissing) el.textContent = formatMoney(suiteCurrency, SUITE_SAVE[suiteCurrency]);
+    const strip = el.closest(".pdp-proof-strip");
+    const chip = el.parentElement;
+    if (strip && chip && chip.parentElement === strip && chip !== el) chip.hidden = suiteMissing;
   });
   document.querySelectorAll(".eyebrow").forEach((eyebrow) => {
     const save = eyebrow.querySelector("[data-save-eur]");
@@ -935,17 +955,75 @@ function swapBagForSuite() {
   showToast("Your bag now holds the Complete Suite.");
 }
 
+const RITUAL_PIECE_IDS = new Set([
+  "somneve-larc-pillow",
+  "somneve-nuage-pillowcase",
+  "somneve-voile-mask",
+  "somneve-solis-lamp"
+]);
+
+function ritualBagQuote() {
+  const groups = new Map();
+  let eligibleUnits = 0;
+  state.bag.forEach((item) => {
+    const qty = item.qty || 1;
+    if (RITUAL_PIECE_IDS.has(item.id)) eligibleUnits += qty;
+    const part = lineAmount(item.id, item.priceEur, qty);
+    if (!part) return;
+    const group = groups.get(part.currency) || { eligible: 0, other: 0 };
+    if (RITUAL_PIECE_IDS.has(item.id)) group.eligible += part.amount;
+    else group.other += part.amount;
+    groups.set(part.currency, group);
+  });
+  const currencies = [...groups.keys()];
+  if (!currencies.length) {
+    return { totalText: formatLines([]), saveText: "", discounted: false };
+  }
+  const discounted = eligibleUnits >= 3;
+  const parts = currencies.map((currency) => {
+    const group = groups.get(currency);
+    const rate = discounted ? 0.88 : 1;
+    const finalAmount = group.eligible * rate + group.other;
+    const save = group.eligible - group.eligible * rate;
+    return { currency, finalAmount, save };
+  });
+  const totalText = parts.map((part) => formatMoney(part.currency, part.finalAmount)).join(" + ");
+  const saveText = discounted
+    ? parts.filter((part) => part.save > 0.004).map((part) => `Save ${formatMoney(part.currency, part.save)}`).join(" + ")
+    : "";
+  return { totalText, saveText, discounted: Boolean(saveText) };
+}
+
+function syncBagTotals(quote) {
+  const subtotalEl = document.getElementById("bag-subtotal");
+  if (subtotalEl) subtotalEl.textContent = quote.totalText;
+  const row = subtotalEl ? subtotalEl.closest(".subtotal-row") : null;
+  const footer = row ? row.parentElement : null;
+  if (!footer) return;
+  let discountRow = footer.querySelector(".bag-ritual-discount");
+  if (!quote.discounted) {
+    if (discountRow) discountRow.remove();
+    return;
+  }
+  if (!discountRow) {
+    discountRow = document.createElement("div");
+    discountRow.className = "bag-ritual-discount";
+    discountRow.innerHTML = '<span class="eyebrow">12% off</span><span class="font-mono" data-bag-ritual-save></span>';
+    footer.insertBefore(discountRow, row);
+  }
+  const saveEl = discountRow.querySelector("[data-bag-ritual-save]");
+  if (saveEl) saveEl.textContent = quote.saveText;
+}
+
 function renderBag() {
   const countEl = document.getElementById("bag-count");
-  const subtotalEl = document.getElementById("bag-subtotal");
   const container = document.getElementById("bag-items");
   if (!container) return;
 
+  const quote = ritualBagQuote();
   if (countEl) countEl.textContent = state.bag.reduce((s, i) => s + i.qty, 0);
-  if (subtotalEl) {
-    subtotalEl.textContent = formatLines(state.bag.map((item) => ({ id: item.id, eur: item.priceEur, qty: item.qty })));
-  }
-  syncMobileBagBar();
+  syncBagTotals(quote);
+  syncMobileBagBar(quote);
 
   if (!state.bag.length) {
     container.innerHTML = `
@@ -987,10 +1065,11 @@ function renderBag() {
   bindBagEnhancements(container);
 }
 
-function syncMobileBagBar() {
+function syncMobileBagBar(quote) {
   if (document.getElementById("pdp-root")) return;
   let bar = document.getElementById("mobile-bag-bar");
   const totalQty = state.bag.reduce((s, i) => s + i.qty, 0);
+  const totalText = quote ? quote.totalText : ritualBagQuote().totalText;
 
   const checkoutOn = window.SOMNEVE_SHOPIFY_CONFIG && window.SOMNEVE_SHOPIFY_CONFIG.enabled === true;
   if (!bar && totalQty > 0) {
@@ -1014,7 +1093,7 @@ function syncMobileBagBar() {
   const qtyEl = document.getElementById("mobile-bag-bar-qty");
   const totEl = document.getElementById("mobile-bag-bar-total");
   if (qtyEl) qtyEl.textContent = `${totalQty} ${totalQty === 1 ? "Piece" : "Pieces"} in Bag`;
-  if (totEl) totEl.textContent = formatLines(state.bag.map((item) => ({ id: item.id, eur: item.priceEur, qty: item.qty })));
+  if (totEl) totEl.textContent = totalText;
   bar.classList.toggle("visible", totalQty > 0);
   document.body.classList.toggle("has-sticky-bar", totalQty > 0);
 }
@@ -1332,13 +1411,17 @@ function initPDPControls() {
       if (picture) {
         const jpgOnly = thumb.dataset.jpgOnly === "1";
         picture.querySelectorAll("source").forEach((source) => {
+          if (!source.dataset.origType) {
+            const currentType = source.getAttribute("type") || "";
+            source.dataset.origType = currentType && currentType !== "image/jpeg" ? currentType : "image/webp";
+          }
           if (jpgOnly) {
             source.setAttribute("media", "not all");
           } else {
-            const type = source.getAttribute("type") || "";
-            const ext = type.includes("avif") ? "avif" : "webp";
+            const origType = source.dataset.origType;
+            const ext = origType.includes("avif") ? "avif" : "webp";
             source.removeAttribute("media");
-            source.srcset = srcsetFor(ext);
+            repaintPictureSource(source, srcsetFor(ext), origType);
           }
         });
       }
@@ -1883,6 +1966,12 @@ function initAmbientVideos() {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
 
+  const heroSlot = document.getElementById("hero-media-slot");
+  if (heroSlot && heroSlot.dataset.ambientVideo) {
+    const hero = heroSlot.closest(".hero-cinema");
+    if (hero) hero.classList.add("hero-has-video");
+  }
+
   function mountSlot(slot) {
     if (slot.dataset.videoMounted === "1") return;
     slot.dataset.videoMounted = "1";
@@ -1893,13 +1982,27 @@ function initAmbientVideos() {
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;
+    video.autoplay = true;
     video.playsInline = true;
     video.setAttribute("muted", "");
+    video.setAttribute("autoplay", "");
     video.setAttribute("playsinline", "");
     video.setAttribute("loop", "");
     video.preload = "metadata";
     if (slot.dataset.poster) video.poster = slot.dataset.poster;
-    video.src = src;
+    const webm = slot.dataset.ambientWebm;
+    if (webm) {
+      const webmSource = document.createElement("source");
+      webmSource.src = webm;
+      webmSource.type = "video/webm";
+      video.appendChild(webmSource);
+      const mp4Source = document.createElement("source");
+      mp4Source.src = src;
+      mp4Source.type = "video/mp4";
+      video.appendChild(mp4Source);
+    } else {
+      video.src = src;
+    }
 
     const markReady = () => {
       video.classList.add("is-ready");
@@ -1908,6 +2011,7 @@ function initAmbientVideos() {
     };
     video.addEventListener("canplay", markReady, { once: true });
     slot.appendChild(video);
+    if (webm) video.load();
 
     if ("IntersectionObserver" in window) {
       const playObs = new IntersectionObserver(
@@ -2301,7 +2405,7 @@ function initRitualBuilder() {
       const thumb = card.querySelector(".rb-thumb");
       const media = getFinishMedia(id, fin);
       if (thumb && media) {
-        thumb.src = `${media.base}-640.jpg`;
+        thumb.src = `${finishAssetBase(media.base)}-640.jpg`;
         thumb.alt = media.alt;
       }
     }
