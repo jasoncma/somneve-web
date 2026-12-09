@@ -231,21 +231,69 @@ input {
   padding: 0 clamp(1.25rem, 4.2vw, 3.75rem);
 }
 
-/* Announcement Bar */
+/* Announcement bar
+   One reserved line. Each message is its own row in a track, and the
+   track steps so only one row sits in the window. Rows are never
+   stacked in view and never overlaid. Height is fixed so rotation
+   does not shift the page. With reduced motion, or before the
+   animation, the first message stays put. */
 .announcement-bar {
+  --announce-h: 2.5rem;
   background-color: var(--bg-espresso);
   color: var(--ink-on-dark);
-  padding: 0.62rem 1.25rem;
+  height: var(--announce-h);
+  min-height: var(--announce-h);
+  overflow: hidden;
   text-align: center;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
-.announcement-bar span {
-  opacity: 0.55;
-  margin: 0 0.65rem;
+.announcement-track {
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--announce-h) * 3);
+  animation: announcement-rotate 18s linear infinite;
+}
+
+.announcement-item {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: var(--announce-h);
+  margin: 0;
+  padding: 0 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+@keyframes announcement-rotate {
+  0%, 32.999% { transform: translateY(0); }
+  33%, 65.999% { transform: translateY(-33.3333%); }
+  66%, 100% { transform: translateY(-66.6667%); }
+}
+
+@media (max-width: 480px) {
+  .announcement-bar {
+    font-size: 0.64rem;
+    letter-spacing: 0.035em;
+  }
+
+  .announcement-item {
+    padding: 0 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-track {
+    animation: none;
+    transform: none;
+  }
 }
 
 /* Editorial Masthead */
@@ -2386,18 +2434,6 @@ body.no-scroll {
     text-align: center;
   }
 
-  /* Clean readable mobile announcement bar (no awkward ellipsis) */
-  .announcement-bar {
-    padding: 0.45rem 0.75rem;
-    font-size: 0.58rem;
-    letter-spacing: 0.09em;
-    line-height: 1.45;
-  }
-
-  .announcement-bar span {
-    margin: 0 0.35rem;
-  }
-
   /* Symmetrical 3-element luxury mobile masthead: Menu | SOMNÈVE | Bag 0 */
   .nav-inner {
     height: 64px;
@@ -2474,12 +2510,21 @@ body.no-scroll {
     min-height: 76svh;
   }
 
+  /* Lighter upper scrim so the window light reads. The bottom stays dark for the type. */
+  .hero-media img,
+  .hero-ambient-still,
+  .hero-video {
+    object-position: 64% 40%;
+  }
+
   .hero-scrim {
     background: linear-gradient(
       to top,
-      rgba(20, 16, 13, 0.95) 0%,
-      rgba(20, 16, 13, 0.68) 54%,
-      rgba(20, 16, 13, 0.32) 100%
+      rgba(22, 18, 15, 0.9) 0%,
+      rgba(22, 18, 15, 0.72) 24%,
+      rgba(22, 18, 15, 0.34) 52%,
+      rgba(22, 18, 15, 0.1) 78%,
+      rgba(22, 18, 15, 0.04) 100%
     );
   }
 
