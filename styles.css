@@ -365,7 +365,9 @@ input {
 }
 
 .currency-select:hover,
-.currency-select:focus {
+.currency-select:focus,
+.lang-select:hover,
+.lang-select:focus {
   border-color: var(--ink-primary);
   outline: none;
 }
@@ -3670,4 +3672,42 @@ html.founding-bar-dismissed .founding-bar {
     animation: none;
     transition: none;
   }
+}
+
+/* Arabic only. Prices stay left-to-right so amounts do not reorder. */
+[dir="rtl"] .lang-select,
+[dir="rtl"] .currency-select {
+  background-position: left 0.55rem center;
+  padding: 0 0.65rem 0 1.65rem;
+}
+
+[dir="rtl"] .nav-links a::after {
+  left: auto;
+  right: 0;
+}
+
+[dir="rtl"] .bag-drawer {
+  right: auto;
+  left: 0;
+  border-left: none;
+  border-right: 1px solid var(--border-hairline);
+  transform: translateX(-100%);
+}
+
+[dir="rtl"] .bag-drawer.open {
+  transform: translateX(0);
+}
+
+[dir="rtl"] .spec-table {
+  text-align: right;
+}
+
+[dir="rtl"] .product-price,
+[dir="rtl"] .pdp-price-val,
+[dir="rtl"] .suite-price,
+[dir="rtl"] .suite-compare,
+[dir="rtl"] #bag-subtotal,
+[dir="rtl"] .market-prices {
+  direction: ltr;
+  unicode-bidi: isolate;
 }

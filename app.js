@@ -949,6 +949,14 @@ function hasManualCurrency() {
 }
 
 function preselectCurrencyFromGeo() {
+  if (window.SOMNEVE_I18N && typeof window.SOMNEVE_I18N.detectGeoOnFirstVisit === "function") {
+    window.SOMNEVE_I18N.detectGeoOnFirstVisit(({ currency, fromUser }) => {
+      if (currency !== "USD" && currency !== "CAD" && currency !== "EUR") return;
+      if (!fromUser && hasManualCurrency()) return;
+      if (currency !== state.currency) setCurrency(currency, false, Boolean(fromUser));
+    });
+    return;
+  }
   if (hasManualCurrency()) return;
   const queryCur = (new URLSearchParams(window.location.search).get("currency") || "").toUpperCase();
   if (queryCur === "EUR" || queryCur === "USD" || queryCur === "CAD") {
@@ -1117,6 +1125,12 @@ function initFoundingPanel() {
     true
   );
 }
+
+window.somneveOnLangChange = function somneveOnLangChange() {
+  syncDisplayedPrices();
+  syncShippingCopy();
+  renderBag();
+};
 
 document.addEventListener("DOMContentLoaded", () => {
   initFoundingBar();
