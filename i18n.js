@@ -960,7 +960,7 @@
       const saveLink = document.querySelector(".section-link-quiet");
       if (saveLink) {
         const priceSpan = saveLink.querySelector("[data-price-eur]");
-        const priceText = priceSpan ? priceSpan.outerHTML : '<span data-price-eur="433">€433</span>';
+        const priceText = priceSpan ? priceSpan.outerHTML : '<span data-suite-save="1">€230</span>';
         writeHtml(saveLink, `${t("col_save_prefix")} ${priceText} ${t("col_save_suffix")}`);
       }
 

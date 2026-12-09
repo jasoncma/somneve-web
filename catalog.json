@@ -210,7 +210,9 @@
       "ship_note": "Duties and taxes are included. Shipping USD 59 to the United States, CAD 79 to Canada. Free on orders from USD 500 or CAD 650. Duties and taxes included.",
       "price_usd": 375,
       "price_cad": 495,
-      "price_note": "estimate, final after supply gates 8 Jan 2027"
+      "price_note": "estimate, final after supply gates 8 Jan 2027",
+      "price_gbp": 215,
+      "price_aed": 1000
     },
     {
       "id": "somneve-nuage-pillowcase",
@@ -295,7 +297,9 @@
       "ship_note": "Duties and taxes are included. Shipping USD 59 to the United States, CAD 79 to Canada. Free on orders from USD 500 or CAD 650. Duties and taxes included.",
       "price_usd": 175,
       "price_cad": 265,
-      "price_note": "estimate, final after supply gates 8 Jan 2027"
+      "price_note": "estimate, final after supply gates 8 Jan 2027",
+      "price_gbp": 100,
+      "price_aed": 475
     },
     {
       "id": "somneve-voile-mask",
@@ -375,15 +379,16 @@
       "ship_note": "Duties and taxes are included. Shipping USD 59 to the United States, CAD 79 to Canada. Free on orders from USD 500 or CAD 650. Duties and taxes included.",
       "price_usd": 135,
       "price_cad": 195,
-      "price_note": "estimate, final after supply gates 8 Jan 2027"
+      "price_note": "estimate, final after supply gates 8 Jan 2027",
+      "price_gbp": 75,
+      "price_aed": 350
     },
     {
       "id": "somneve-solis-lamp",
       "sku": "SMV-SOL-670-04",
       "name": "Solis 670nm Circadian Bedside Lamp",
       "subtitle": "Honed Travertine & Alabaster · 0% Blue Light · USB-C Cordless",
-      "price_eur": 463,
-      "price_usd": 500,
+      "price_eur": 460,
       "availability": "PreOrder",
       "availability_starts": "2027-02-01",
       "category": "Amber Evening Lighting",
@@ -448,15 +453,17 @@
         "ZA"
       ],
       "ship_note": "Ships within EMEA only for now.",
-      "price_note": "estimate, final after supply gates 8 Jan 2027"
+      "price_note": "estimate, final after supply gates 8 Jan 2027",
+      "price_gbp": 385,
+      "price_aed": 1800
     },
     {
       "id": "somneve-complete-ritual",
       "sku": "SMV-RIT-ALL-05",
       "name": "The Complete Night Ritual Suite",
       "subtitle": "L'Arc Pillow + Nuage Pillowcase + Voile 3D Mask + Solis 670nm Lamp",
-      "price_eur": 495,
-      "compare_at_eur": 928,
+      "price_eur": 695,
+      "compare_at_eur": 925,
       "availability": "PreOrder",
       "availability_starts": "2027-02-01",
       "category": "Luxury Beauty Sleep Gift Set",
@@ -469,7 +476,7 @@
       "specifications": {
         "included_items": 4,
         "presentation": "Signature Lisbon embossed linen archival gift trunk",
-        "savings_eur": 433
+        "savings_eur": 230
       },
       "finishes": [
         "Champagne Ivory & Travertine",
@@ -519,7 +526,9 @@
         "ZA"
       ],
       "ship_note": "Ships within EMEA only for now.",
-      "price_note": "estimate, final after supply gates 8 Jan 2027"
+      "price_note": "estimate, final after supply gates 8 Jan 2027",
+      "price_gbp": 575,
+      "price_aed": 2500
     }
   ]
 }

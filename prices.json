@@ -7,40 +7,49 @@
       "sku": "SMV-ARC-30-01",
       "name": "L'Arc Anti-Wrinkle Ergonomic Pillow",
       "eur": 255,
+      "comment": "estimate, final after supply gates 8 Jan 2027",
+      "gbp": 215,
+      "aed": 1000,
       "usd": 375,
-      "cad": 495,
-      "comment": "estimate, final after supply gates 8 Jan 2027"
+      "cad": 495
     },
     "somneve-nuage-pillowcase": {
       "sku": "SMV-NUA-30-02",
       "name": "Nuage 30-Momme Mulberry Silk Pillowcase",
       "eur": 120,
+      "comment": "estimate, final after supply gates 8 Jan 2027",
+      "gbp": 100,
+      "aed": 475,
       "usd": 175,
-      "cad": 265,
-      "comment": "estimate, final after supply gates 8 Jan 2027"
+      "cad": 265
     },
     "somneve-voile-mask": {
       "sku": "SMV-VOI-30-03",
       "name": "Voile 3D Zero-Lash Blackout Mask",
       "eur": 90,
+      "comment": "estimate, final after supply gates 8 Jan 2027",
+      "gbp": 75,
+      "aed": 350,
       "usd": 135,
-      "cad": 195,
-      "comment": "estimate, final after supply gates 8 Jan 2027"
+      "cad": 195
     },
     "somneve-solis-lamp": {
       "sku": "SMV-SOL-670-04",
       "name": "Solis 670nm Circadian Bedside Lamp",
-      "eur": 463,
-      "usd": 500,
+      "eur": 460,
       "ships_to": "EMEA only",
-      "comment": "estimate, final after supply gates 8 Jan 2027"
+      "comment": "estimate, final after supply gates 8 Jan 2027",
+      "gbp": 385,
+      "aed": 1800
     },
     "somneve-complete-ritual": {
       "sku": "SMV-RIT-ALL-05",
       "name": "The Complete Night Ritual Suite",
-      "eur": 495,
+      "eur": 695,
       "ships_to": "EMEA only",
-      "comment": "estimate, final after supply gates 8 Jan 2027"
+      "comment": "estimate, final after supply gates 8 Jan 2027",
+      "gbp": 575,
+      "aed": 2500
     }
   }
 }

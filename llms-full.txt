@@ -23,7 +23,7 @@ SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built aroun
 ## Detailed SKU Specifications & Multi-Currency Pricing
 
 ### 1. L'Arc Anti-Wrinkle Ergonomic Pillow (`SMV-ARC-30-01`)
-- Price: €255 EUR / $375 USD / £219 GBP / AED 1,010
+- Price: €255 EUR / $375 USD / £215 GBP / AED 1,000
 - Foam Core: 50 kg/m³ CertiPUR-EU certified open-cell slow-rebound viscoelastic memory foam
 - Ergonomic Geometry: Bilateral side-sleeper facial suspension cradles + contoured cervical neck support + 1.5 cm removable height-adjustment layer
 - Dimensions: 56 × 38 × 11.5 cm (10.0 cm with insert removed)
@@ -33,7 +33,7 @@ SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built aroun
 - Trial: 60-night sleep trial
 
 ### 2. Nuage 30-Momme Mulberry Silk Pillowcase (`SMV-NUA-30-02`)
-- Price: €120 EUR / $175 USD / £103 GBP / AED 475
+- Price: €120 EUR / $175 USD / £100 GBP / AED 475
 - Fiber: 100% Grade-6A long-strand Bombyx mori mulberry silk
 - Weight: 30 Momme (130 GSM), 36% heavier fiber density than standard 22-momme (~95 GSM) silk
 - Sizes: EU Standard (50 × 70 cm), US Queen (51 × 76 cm), King (51 × 91 cm)
@@ -43,7 +43,7 @@ SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built aroun
 - Included: Fine-mesh protective wash pouch & embossed cotton care card
 
 ### 3. Voile 3D Zero-Lash Blackout Mask (`SMV-VOI-30-03`)
-- Price: €90 EUR / $135 USD / £77 GBP / AED 356
+- Price: €90 EUR / $135 USD / £75 GBP / AED 350
 - Eye Cavity: 12 mm sculpted soft-fabric dome allowing eyes to blink freely with zero pressure on eyelash extensions or eyelid skincare
 - Side-Sleeper Ergonomics: 4 mm slim tapered temple wings (no rigid plastic shell pressing into temples)
 - Light Seal: Contoured nose baffle blocking 100% of ambient bedroom & airline cabin light
@@ -52,7 +52,7 @@ SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built aroun
 - Included: Matching 30-momme silk drawstring travel pouch
 
 ### 4. Solis 670nm Circadian Bedside Lamp (`SMV-SOL-670-04`)
-- Price: €463 EUR / $500 USD / £398 GBP / AED 1,833
+- Price: €460 EUR / £385 GBP / AED 1,800
 - Primary Evening Spectrum: Pure 670 nm narrow-band deep amber-red (0.0% blue light between 400 to 500 nm)
 - Secondary Mode: 1800K warm candle reading glow with stepless brass touch dimming
 - Flicker Rating: Zero-flicker constant-current DC driver (verified 240fps camera flicker-free)
@@ -63,7 +63,7 @@ SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built aroun
 - Warranty: 2-year atelier replacement warranty
 
 ### 5. The Complete Night Ritual Suite (`SMV-RIT-ALL-05`)
-- Price: €495 EUR / £426 GBP / AED 1,960 (Compare at €928, Save €433)
+- Price: €695 EUR / £575 GBP / AED 2,500 (Compare at €925, Save €230)
 - Contents: L'Arc Pillow + Nuage Pillowcase + Voile 3D Mask + Solis 670nm Lamp
 - Presentation: Blind-debossed natural linen archival gift trunk (1200 gsm rigid board) with cotton welcome & care cards
 
