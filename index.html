@@ -851,7 +851,8 @@
             </p>
           </div>
 
-          <form id="waitlist-form" class="underline-form" aria-label="Founding Edition Private Waitlist">
+          <form id="waitlist-form" class="underline-form" method="post" action="/api/waitlist" aria-label="Founding Edition Private Waitlist">
+            <input type="hidden" name="source" value="founding-edition-waitlist" />
             <div class="underline-row">
               <div class="underline-field">
                 <label for="waitlist-email">Email Address</label>
@@ -990,7 +991,7 @@
             <li><a href="#founding-edition">Private Early Access</a></li>
             <li><a href="/valentines">Valentine's, reserved</a></li>
             <li><a href="#faq">60-Night Sleep Trial</a></li>
-            <li><a href="mailto:hello@somneve.com">hello@somneve.com</a></li>
+            <li><!--email_off--><a href="mailto:hello@somneve.com">hello@somneve.com</a><!--/email_off--></li>
           </ul>
         </div>
 

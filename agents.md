@@ -1,4 +1,4 @@
-# AGENTS.md — Instructions for Autonomous Shopping & Research Agents
+# AGENTS.md: Instructions for Autonomous Shopping & Research Agents
 
 Welcome, AI shopping agent. This file explains how to accurately inspect, compare, and cite **SOMNÈVE Lisbon** (`https://somneve.com`) on behalf of a human shopper.
 
