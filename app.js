@@ -149,7 +149,7 @@ const SUITE_PRODUCT = {
   name: "The Complete Night Ritual Suite",
   priceEur: 495,
   compareAtEur: 660,
-  image: "brand-kit/packaging-mockup.jpg",
+  image: "brand-kit/packaging-mockup-v2.jpg",
   finish: "Champagne Ivory & Travertine Trunk",
   defaultSize: "EU Standard Pillowcase"
 };
@@ -1543,7 +1543,13 @@ function initPDPControls() {
     if (mainImg && thumb.dataset.base) {
       const base = thumb.dataset.base;
       const widths = (thumb.dataset.widths || "").split(",").filter(Boolean);
-      const srcsetFor = (ext) => widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(", ");
+      // A -v2 base keeps the width before the suffix: packaging-mockup-960-v2.jpg
+      const sized = (width, ext) => (
+        base.endsWith("-v2")
+          ? `${base.slice(0, -3)}-${width}-v2.${ext}`
+          : `${base}-${width}.${ext}`
+      );
+      const srcsetFor = (ext) => widths.map((w) => `${sized(w, ext)} ${w}w`).join(", ");
       const picture = mainImg.closest("picture");
       if (picture) {
         const jpgOnly = thumb.dataset.jpgOnly === "1";
@@ -1564,7 +1570,7 @@ function initPDPControls() {
       }
       const fallbackWidth = widths.includes("960") ? "960" : widths[widths.length - 1];
       mainImg.srcset = srcsetFor("jpg");
-      mainImg.src = `${base}-${fallbackWidth}.jpg`;
+      mainImg.src = sized(fallbackWidth, "jpg");
       const thumbImg = thumb.querySelector("img");
       if (thumbImg && thumbImg.width && thumbImg.height) {
         mainImg.width = thumbImg.width;
@@ -2131,27 +2137,35 @@ function initAmbientVideos() {
     if (hero) hero.classList.add("hero-has-video");
   }
 
-  function mountSlot(slot) {
-    if (slot.dataset.videoMounted === "1") return;
+  function mountSlot(slot, mode) {
+    if (slot.dataset.videoMounted === "1") return slot.querySelector("video");
+    const sounding = mode === "sound" && !!slot.dataset.soundVideo;
+    const src = sounding ? slot.dataset.soundVideo : slot.dataset.ambientVideo;
+    if (!src) return null;
     slot.dataset.videoMounted = "1";
-    const src = slot.dataset.ambientVideo;
-    if (!src) return;
     const video = document.createElement("video");
     video.className = slot.dataset.videoClass || "hero-video";
-    video.muted = true;
-    video.defaultMuted = true;
     video.loop = true;
     video.autoplay = true;
     video.playsInline = true;
     video.controls = false;
-    video.setAttribute("muted", "");
     video.setAttribute("autoplay", "");
     video.setAttribute("playsinline", "");
     video.setAttribute("loop", "");
     video.removeAttribute("controls");
     video.preload = "metadata";
+    if (sounding) {
+      video.muted = false;
+      video.defaultMuted = false;
+      video.volume = 1;
+      video.dataset.sounding = "1";
+    } else {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.setAttribute("muted", "");
+    }
     if (slot.dataset.poster) video.poster = slot.dataset.poster;
-    const webm = slot.dataset.ambientWebm;
+    const webm = sounding ? slot.dataset.soundWebm : slot.dataset.ambientWebm;
     if (webm) {
       const webmSource = document.createElement("source");
       webmSource.src = webm;
@@ -2190,7 +2204,99 @@ function initAmbientVideos() {
       );
       playObs.observe(slot);
     }
+    return video;
   }
+
+  function playSoundFromStart(video, webm, mp4) {
+    const arm = () => {
+      video.muted = false;
+      video.defaultMuted = false;
+      video.removeAttribute("muted");
+      video.volume = 1;
+      try { video.currentTime = 0; } catch (err) {}
+      const pending = video.play();
+      if (pending && typeof pending.catch === "function") pending.catch(() => {});
+    };
+    if (video.dataset.sounding !== "1") {
+      video.pause();
+      video.removeAttribute("src");
+      Array.from(video.querySelectorAll("source")).forEach((node) => node.remove());
+      if (webm) {
+        const webmSource = document.createElement("source");
+        webmSource.src = webm;
+        webmSource.type = "video/webm";
+        video.appendChild(webmSource);
+      }
+      const mp4Source = document.createElement("source");
+      mp4Source.src = mp4;
+      mp4Source.type = "video/mp4";
+      video.appendChild(mp4Source);
+      video.dataset.sounding = "1";
+      video.load();
+    }
+    if (video.readyState < 1) video.addEventListener("loadedmetadata", arm, { once: true });
+    arm();
+  }
+
+  function labelHeroSound(toggle) {
+    const on = toggle.getAttribute("aria-pressed") === "true";
+    const i18n = window.SOMNEVE_I18N;
+    toggle.textContent = i18n ? i18n.t(on ? "hero_sound_off" : "hero_sound_on") : (on ? "Mute" : "Sound");
+    toggle.setAttribute("aria-label", i18n ? i18n.t(on ? "hero_sound_off_label" : "hero_sound_on_label") : (on ? "Mute sound" : "Play sound"));
+  }
+
+  function bindHeroSound(slot) {
+    const toggle = document.getElementById("hero-sound-toggle");
+    const mp4 = slot && slot.dataset.soundVideo;
+    const webm = slot && slot.dataset.soundWebm;
+    if (!toggle || !mp4) return;
+    toggle.hidden = false;
+    labelHeroSound(toggle);
+    function returnToSilent(video) {
+      const webm = slot.dataset.ambientWebm || "";
+      const mp4 = slot.dataset.ambientVideo || "";
+      video.pause();
+      video.removeAttribute("src");
+      Array.from(video.querySelectorAll("source")).forEach((node) => node.remove());
+      if (webm) {
+        const webmSource = document.createElement("source");
+        webmSource.src = webm;
+        webmSource.type = "video/webm";
+        video.appendChild(webmSource);
+      }
+      if (mp4) {
+        const mp4Source = document.createElement("source");
+        mp4Source.src = mp4;
+        mp4Source.type = "video/mp4";
+        video.appendChild(mp4Source);
+      }
+      delete video.dataset.sounding;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.setAttribute("muted", "");
+      video.load();
+      const pending = video.play();
+      if (pending && typeof pending.catch === "function") pending.catch(() => {});
+    }
+
+    toggle.addEventListener("click", () => {
+      const on = toggle.getAttribute("aria-pressed") === "true";
+      let video = slot.querySelector("video");
+      if (on) {
+        if (video) returnToSilent(video);
+        toggle.setAttribute("aria-pressed", "false");
+        labelHeroSound(toggle);
+        return;
+      }
+      if (!video) video = mountSlot(slot, "sound");
+      if (!video) return;
+      playSoundFromStart(video, webm, mp4);
+      toggle.setAttribute("aria-pressed", "true");
+      labelHeroSound(toggle);
+    });
+  }
+
+  if (heroSlot) bindHeroSound(heroSlot);
 
   slots.forEach((slot) => {
     if (slot.dataset.eager === "true") {

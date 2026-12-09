@@ -50,6 +50,10 @@
       hero_lead: "Mulberry silk, side sleeper support and warm bedside light.",
       hero_cta_shop: "Shop Edition I",
       hero_cta_suite: "Explore the Complete Suite →",
+      hero_sound_on: "Sound",
+      hero_sound_off: "Mute",
+      hero_sound_on_label: "Play sound",
+      hero_sound_off_label: "Mute sound",
       need_eyebrow: "Shop by Need",
       need_title: "What Matters Most Tonight?",
       need_01_kicker: "01 · Side Sleepers",
@@ -206,6 +210,10 @@
       hero_lead: "Soie de mûrier, soutien latéral et lumière de chevet chaude.",
       hero_cta_shop: "Découvrir l'Édition I",
       hero_cta_suite: "Explorer le Coffret Complet →",
+      hero_sound_on: "Son",
+      hero_sound_off: "Muet",
+      hero_sound_on_label: "Activer le son",
+      hero_sound_off_label: "Couper le son",
       need_eyebrow: "Choisir par Besoin",
       need_title: "Ce Qui Compte Cette Nuit",
       need_01_kicker: "01 · Sur le Côté",
@@ -362,6 +370,10 @@
       hero_lead: "Seda de morera, apoyo lateral y luz de cabecera cálida.",
       hero_cta_shop: "Explorar Edición I",
       hero_cta_suite: "Ver el Set Completo →",
+      hero_sound_on: "Sonido",
+      hero_sound_off: "Silencio",
+      hero_sound_on_label: "Activar el sonido",
+      hero_sound_off_label: "Silenciar",
       need_eyebrow: "Comprar por Necesidad",
       need_title: "¿Qué Importa Más Esta Noche?",
       need_01_kicker: "01 · Dormir de Lado",
@@ -518,6 +530,10 @@
       hero_lead: "Seda de amoreira, apoio lateral e luz de cabeceira quente.",
       hero_cta_shop: "Explorar Edição I",
       hero_cta_suite: "Ver o Conjunto Completo →",
+      hero_sound_on: "Som",
+      hero_sound_off: "Mudo",
+      hero_sound_on_label: "Ativar o som",
+      hero_sound_off_label: "Silenciar",
       need_eyebrow: "Escolher por Objetivo",
       need_title: "O Que Importa Mais Esta Noite?",
       need_01_kicker: "01 · Dormir de Lado",
@@ -675,6 +691,10 @@
       hero_lead: "Maulbeerseide, Seitenlage und warmes Licht am Bett.",
       hero_cta_shop: "Edition I entdecken",
       hero_cta_suite: "Komplett-Set ansehen →",
+      hero_sound_on: "Ton",
+      hero_sound_off: "Stumm",
+      hero_sound_on_label: "Ton einschalten",
+      hero_sound_off_label: "Ton stummschalten",
       need_eyebrow: "Nach Bedarf wählen",
       need_title: "Was Zählt Heute Nacht?",
       need_01_kicker: "01 · Seitenschläfer",
@@ -831,6 +851,10 @@
       hero_lead: "حرير التوت، دعم للنوم على الجانب وضوء دافئ بجانب السرير.",
       hero_cta_shop: "تسوق الإصدار الأول",
       hero_cta_suite: "استكشف المجموعة الكاملة ←",
+      hero_sound_on: "صوت",
+      hero_sound_off: "كتم",
+      hero_sound_on_label: "تشغيل الصوت",
+      hero_sound_off_label: "كتم الصوت",
       need_eyebrow: "تسوق حسب الحاجة",
       need_title: "ما الذي يهمك الليلة؟",
       need_01_kicker: "01 · النوم الجانبي",
@@ -1070,6 +1094,7 @@
         bar.setAttribute("aria-label", t("announce_label"));
       });
       refreshReadMore();
+      syncHeroSoundToggle();
       return;
     }
 
@@ -1278,7 +1303,17 @@
       const footerLeft = document.querySelector(".footer-bottom > span:first-child");
       if (footerLeft) writeText(footerLeft, t("footer_bottom_left"));
     }
+    syncHeroSoundToggle();
   }
+
+  function syncHeroSoundToggle() {
+    const toggle = document.getElementById("hero-sound-toggle");
+    if (!toggle) return;
+    const on = toggle.getAttribute("aria-pressed") === "true";
+    toggle.textContent = t(on ? "hero_sound_off" : "hero_sound_on");
+    toggle.setAttribute("aria-label", t(on ? "hero_sound_off_label" : "hero_sound_on_label"));
+  }
+
   function setLang(nextLang, announce = true) {
     const code = String(nextLang || "en").toLowerCase().split("-")[0];
     if (!SUPPORTED_LANGS.includes(code)) return;
