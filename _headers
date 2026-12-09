@@ -51,11 +51,11 @@
 /*.js
   Cache-Control: public, max-age=300, must-revalidate
 
-# Draft cards may be replaced at the same filename (short cache, not for indexing).
+# Draft cards may be replaced at the same filename (not for indexing).
+# Cache-Control is only on the specific file so it is not combined with a shorter max-age.
 /downloads/*
   Content-Type: application/pdf
   X-Robots-Tag: noindex
-  Cache-Control: public, max-age=300
 
 /downloads/valentines-reserved-card.pdf
   Content-Type: application/pdf
