@@ -240,7 +240,7 @@ for page in journal_pages:
         if re.search(r"OEKO-TEX", sentence) and re.search(r"SOMNÈVE|Nuage", sentence):
             fail("%s implies an OEKO-TEX claim: %s" % (page, sentence[:160]))
 
-# 10. Policy drafts: noindex, visible banner, linked, return promises, one cache bust.
+# 10. Policy pages: indexable, no draft banner, linked, return promises, one cache bust.
 policy_urls = [
     "https://somneve.com/privacy/",
     "https://somneve.com/terms/",
@@ -264,12 +264,16 @@ promise_by_page = {
 }
 for page in policy_pages:
     html = read(page)
-    if "DRAFT. Pending legal review." not in html: fail("%s missing draft banner" % page)
-    if 'name="robots" content="noindex, follow"' not in html: fail("%s missing noindex" % page)
+    if "DRAFT" in html: fail("%s still has a draft banner" % page)
+    if "noindex" in html: fail("%s is still noindex" % page)
     if "\u2014" in html or "\u2013" in html: fail("%s contains an em or en dash" % page)
     if ("SOMNÈVE" + " Lisbon") in html: fail("%s uses a banned place name" % page)
     if ("charged at " + "dispatch") in html.lower(): fail("%s uses forbidden payment timing" % page)
-    if "policy-placeholder" not in html: fail("%s has no visible placeholders" % page)
+    if "policy-placeholder" in html or "PENDING" in html or "TO CONFIRM" in html:
+        fail("%s still has a placeholder" % page)
+    if "hello@somneve.com" not in html: fail("%s missing the contact email" % page)
+if "Return label carrier for the US and Canada confirmed by 18 December." not in read("returns/index.html"):
+    fail("returns page missing the 18 December carrier line")
 for page, promise in promise_by_page.items():
     html = read(page)
     if promise not in html: fail("%s missing promise" % page)
