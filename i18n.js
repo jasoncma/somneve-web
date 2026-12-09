@@ -1170,7 +1170,10 @@
       setText("#pdp-add-btn", "add_to_bag");
       setText("#mobile-sticky-add", "add_to_bag");
       const promiseKey = /larc-pillow|solis-lamp/.test(location.pathname || "") ? "pdp_promise_60" : "pdp_promise_30";
-      setText(".pdp-promise", promiseKey);
+      document.querySelectorAll(".pdp-promise").forEach((el) => {
+        remember(el);
+        el.innerHTML = `<a href="/returns">${t(promiseKey)}</a>`;
+      });
       const optBlocks = document.querySelectorAll(".pdp-option-block");
       if (optBlocks[0]) {
         const lbl = optBlocks[0].querySelector(".eyebrow");

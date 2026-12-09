@@ -278,8 +278,9 @@ for page, promise in promise_by_page.items():
     if "EU returns are handled locally" in html: fail("%s still says EU returns are handled locally" % page)
 for page in pages:
     html = read(page)
-    for href in ("/privacy/", "/terms/", "/shipping/", "/returns/"):
+    for href in ("/privacy/", "/terms/", "/shipping/", "/returns"):
         if 'href="%s"' % href not in html: fail("%s missing policy link %s" % (page, href))
+    if 'href="/returns/"' in html: fail("%s returns link must be /returns" % page)
     if 'id="bag-drawer"' in html and 'class="drawer-policies"' not in html:
         fail("%s bag drawer missing policy links" % page)
     if 'id="bag-drawer"' in html and 'id="bag-duties"' not in html:
@@ -324,6 +325,8 @@ for page in ["index.html"] + sorted(glob.glob("products/*.html")):
                 fail("%s return fees not FreeReturn for %s" % (page, sku))
             if policy.get("returnMethod") != "https://schema.org/ReturnByMail":
                 fail("%s return method not ReturnByMail for %s" % (page, sku))
+            if policy.get("merchantReturnLink") != "https://somneve.com/returns":
+                fail("%s merchantReturnLink for %s" % (page, sku))
             countries = policy.get("applicableCountry") or []
             for code in ("US", "CA", "GB", "DE", "AE", "ZA"):
                 if code not in countries:

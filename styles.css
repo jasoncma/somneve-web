@@ -655,6 +655,7 @@ input {
 .hero-scrim {
   position: absolute;
   inset: 0;
+  z-index: 2;
   background: linear-gradient(
     to top,
     rgba(22, 18, 15, 0.92) 0%,
@@ -1761,7 +1762,8 @@ input {
   background-color: var(--bg-surface);
 }
 
-.subtotal-row {
+.subtotal-row,
+.bag-ritual-discount {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -3123,11 +3125,22 @@ body.no-scroll {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: center 46%;
+  opacity: 0;
+  transition: opacity 700ms var(--ease-expo);
+}
+
+.hero-video.is-ready {
+  opacity: 1;
 }
 
 .hero-ambient-still {
   animation: heroSilentDrift 24s ease-in-out infinite alternate;
   will-change: transform;
+}
+
+.hero-has-video .hero-ambient-still {
+  animation: none;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3278,7 +3291,7 @@ body.no-scroll {
   transition: opacity 550ms var(--ease-expo), transform 950ms var(--ease-expo);
 }
 
-.product-card-portrait:hover .product-img-secondary {
+.product-image-portrait:hover .product-img-secondary {
   opacity: 1;
   transform: scale(1.03);
 }
@@ -3533,10 +3546,11 @@ body.no-scroll {
   }
 }
 
-/* Empty slot for the approved hero loop (video mounts here later). Sits above the still, below the scrim. */
+/* Hero loop sits above the still and under the scrim. */
 .hero-video-slot {
   position: absolute;
   inset: 0;
+  z-index: 1;
   width: 100%;
   height: 100%;
   aspect-ratio: 16 / 9;
@@ -4185,9 +4199,17 @@ select.lang-select::-ms-expand {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-video,
   .editorial-interlude-video,
   .pdp-motion-video {
     display: none !important;
+  }
+}
+
+/* Phone consent banner is full width. Lift the hero CTAs above it while it is open. */
+@media (max-width: 768px) {
+  body:has(#consent-banner) .hero-cinema .hero-content-minimal {
+    padding-bottom: calc(2.5rem + 14rem);
   }
 }
 
