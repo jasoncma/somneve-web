@@ -3586,6 +3586,25 @@ body.no-scroll {
   color: var(--ink-on-dark-muted);
 }
 
+.region-ship-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  color: var(--ink-secondary);
+  text-align: inherit;
+}
+
+.suite-feature .region-ship-note {
+  color: var(--ink-on-dark-muted);
+}
+
+.product-price-block:has(.region-ship-note:not([hidden])) {
+  flex-basis: 11rem;
+  max-width: 11rem;
+}
+
 .emea-only-note {
   margin: 0.55rem 0 0.75rem;
   font-size: 0.82rem;

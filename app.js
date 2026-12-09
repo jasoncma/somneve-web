@@ -371,6 +371,19 @@ function shownCurrency(productId) {
   return "EUR";
 }
 
+function hasListedPrice(productId) {
+  return listedAmount(productId, state.currency) != null;
+}
+
+function emeaShipNote() {
+  const fallback = "Ships within EMEA for now.";
+  if (window.SOMNEVE_I18N && typeof window.SOMNEVE_I18N.t === "function") {
+    const text = window.SOMNEVE_I18N.t("ships_emea_now");
+    if (text && text !== "ships_emea_now") return text;
+  }
+  return fallback;
+}
+
 function taxNoteFor(currency) {
   if (currency === "USD" || currency === "CAD") return "plus local sales tax, duties included";
   return "incl. VAT";
@@ -416,13 +429,17 @@ function formatMoney(currency, amount) {
 function lineAmount(productId, eurUnit, qty = 1) {
   const listed = listedAmount(productId, state.currency);
   if (listed != null) return { currency: state.currency, amount: listed * qty };
-  const eur = listedAmount(productId, "EUR");
-  if (eur != null) return { currency: "EUR", amount: eur * qty };
-  return { currency: "EUR", amount: eurUnit * qty };
+  if (state.currency === "EUR") {
+    const eur = listedAmount(productId, "EUR");
+    if (eur != null) return { currency: "EUR", amount: eur * qty };
+    return { currency: "EUR", amount: eurUnit * qty };
+  }
+  return null;
 }
 
 function formatLines(lines, discount = 1) {
-  const parts = lines.map((line) => lineAmount(line.id, line.eur, line.qty || 1));
+  const parts = lines.map((line) => lineAmount(line.id, line.eur, line.qty || 1)).filter(Boolean);
+  if (!parts.length) return emeaShipNote();
   const currencies = [...new Set(parts.map((part) => part.currency))];
   if (currencies.length === 1) {
     const total = parts.reduce((sum, part) => sum + part.amount, 0) * discount;
@@ -434,7 +451,24 @@ function formatLines(lines, discount = 1) {
 }
 
 function formatPrice(eurAmount, productId) {
+  if (productId && !hasListedPrice(productId)) return emeaShipNote();
   return formatLines([{ id: productId, eur: eurAmount, qty: 1 }]);
+}
+
+function syncShipNote(block, missing) {
+  if (!block) return;
+  let note = block.querySelector(":scope > .region-ship-note");
+  if (!missing) {
+    if (note) note.hidden = true;
+    return;
+  }
+  if (!note) {
+    note = document.createElement("p");
+    note.className = "region-ship-note";
+    block.appendChild(note);
+  }
+  note.hidden = false;
+  note.textContent = emeaShipNote();
 }
 
 function resolveImg(relPath) {
@@ -459,44 +493,103 @@ function showToast(message, duration) {
 
 /* Price Synchronization (Home + PDPs) */
 function syncDisplayedPrices() {
+  const suiteMissing = !hasListedPrice(SUITE_PRODUCT.id);
   document.querySelectorAll("[data-price-eur]").forEach((el) => {
+    if (el.closest(".spec-row")) return;
+    const sku = el.dataset.sku;
+    const missing = Boolean(sku) && !hasListedPrice(sku);
     const eur = Number(el.dataset.priceEur);
-    if (!Number.isNaN(eur)) el.textContent = formatPrice(eur, el.dataset.sku);
+    el.hidden = missing;
+    if (!missing && !Number.isNaN(eur)) el.textContent = formatPrice(eur, sku);
+    syncShipNote(el.closest(".product-price-block") || el.parentElement, missing);
   });
 
-  const suitePrice = document.getElementById("suite-price");
-  const suiteCompare = document.getElementById("suite-compare");
-  const suiteSave = document.getElementById("suite-save");
   const suiteCurrency = SUITE_COMPARE[state.currency] != null ? state.currency : "EUR";
   const compareText = formatMoney(suiteCurrency, SUITE_COMPARE[suiteCurrency]);
   const saveKey = { EUR: "saveEur", GBP: "saveGbp", AED: "saveAed" }[suiteCurrency];
-  if (suitePrice) suitePrice.textContent = formatPrice(SUITE_PRODUCT.priceEur, SUITE_PRODUCT.id);
-  if (suiteCompare) suiteCompare.textContent = compareText;
-  document.querySelectorAll("[data-suite-compare]").forEach((el) => {
-    el.textContent = compareText;
-  });
-  if (suiteSave && !suiteSave.hasAttribute("data-save-eur")) {
-    suiteSave.textContent = `Save ${formatMoney(suiteCurrency, SUITE_SAVE[suiteCurrency])}`;
+  const suiteCompare = document.getElementById("suite-compare");
+  const suiteSave = document.getElementById("suite-save");
+  if (suiteCompare) {
+    suiteCompare.hidden = suiteMissing;
+    if (!suiteMissing) suiteCompare.textContent = compareText;
   }
+  if (suiteSave) suiteSave.hidden = suiteMissing;
+  document.querySelectorAll(".section-link-quiet").forEach((link) => {
+    link.hidden = suiteMissing;
+  });
   document.querySelectorAll("[data-suite-save]").forEach((el) => {
-    el.textContent = formatMoney(suiteCurrency, SUITE_SAVE[suiteCurrency]);
+    el.hidden = suiteMissing;
+    if (!suiteMissing) el.textContent = formatMoney(suiteCurrency, SUITE_SAVE[suiteCurrency]);
+  });
+  document.querySelectorAll(".eyebrow").forEach((eyebrow) => {
+    const save = eyebrow.querySelector("[data-save-eur]");
+    if (!save && !eyebrow.dataset.eyebrowHtml) return;
+    if (save && !eyebrow.dataset.eyebrowHtml) eyebrow.dataset.eyebrowHtml = eyebrow.innerHTML;
+    if (!eyebrow.dataset.eyebrowHtml) return;
+    if (suiteMissing) {
+      const holder = document.createElement("div");
+      holder.innerHTML = eyebrow.dataset.eyebrowHtml;
+      const sku = holder.querySelector(".sku-nowrap");
+      eyebrow.innerHTML = `Signature Suite · <span class="region-ship-note">${emeaShipNote()}</span>${sku ? ` · ${sku.outerHTML}` : ""}`;
+    } else if (!eyebrow.querySelector("[data-save-eur]")) {
+      eyebrow.innerHTML = eyebrow.dataset.eyebrowHtml;
+    }
+  });
+  document.querySelectorAll(".spec-row dd").forEach((dd) => {
+    const save = dd.querySelector("[data-save-eur]");
+    if (!save && !dd.dataset.privilegeHtml) return;
+    if (save && !dd.dataset.privilegeHtml) dd.dataset.privilegeHtml = dd.innerHTML;
+    if (!dd.dataset.privilegeHtml) return;
+    if (suiteMissing) {
+      dd.innerHTML = `<span class="region-ship-note">${emeaShipNote()}</span>`;
+      return;
+    }
+    if (!dd.querySelector("[data-save-eur]")) dd.innerHTML = dd.dataset.privilegeHtml;
+    dd.querySelectorAll("[data-price-eur]").forEach((el) => {
+      el.hidden = false;
+      const eur = Number(el.dataset.priceEur);
+      if (!Number.isNaN(eur)) el.textContent = formatPrice(eur, el.dataset.sku);
+    });
+    dd.querySelectorAll("[data-suite-compare]").forEach((el) => {
+      el.hidden = false;
+      el.textContent = compareText;
+    });
+  });
+  document.querySelectorAll("[data-suite-compare]").forEach((el) => {
+    if (el.closest(".spec-row")) return;
+    el.hidden = suiteMissing;
+    if (!suiteMissing) el.textContent = compareText;
   });
   document.querySelectorAll("[data-save-eur]").forEach((el) => {
+    if (suiteMissing) {
+      el.hidden = true;
+      return;
+    }
+    el.hidden = false;
     const marked = Number(el.dataset[saveKey]);
     const amount = Number.isFinite(marked) ? marked : SUITE_SAVE[suiteCurrency];
     el.textContent = `Save ${formatMoney(suiteCurrency, amount)}`;
   });
   document.querySelectorAll("[data-suite-privilege]").forEach((el) => {
+    if (suiteMissing) {
+      el.textContent = emeaShipNote();
+      return;
+    }
     const price = listedAmount(SUITE_PRODUCT.id, suiteCurrency);
     if (price == null) return;
     el.textContent = `${formatMoney(suiteCurrency, price)} vs ${formatMoney(suiteCurrency, SUITE_COMPARE[suiteCurrency])} purchased individually (Save ${formatMoney(suiteCurrency, SUITE_SAVE[suiteCurrency])})`;
   });
   document.querySelectorAll("[data-tax-note]").forEach((el) => {
     const sku = el.getAttribute("data-tax-for");
-    el.textContent = taxNoteFor(sku ? shownCurrency(sku) : suiteCurrency);
+    const missing = Boolean(sku) && !hasListedPrice(sku);
+    el.hidden = missing;
+    if (!missing) el.textContent = taxNoteFor(sku ? shownCurrency(sku) : suiteCurrency);
   });
   document.querySelectorAll("[data-founding-sku]").forEach((el) => {
     const sku = el.getAttribute("data-founding-sku");
+    const missing = Boolean(sku) && !hasListedPrice(sku);
+    el.hidden = missing;
+    if (missing) return;
     const currency = shownCurrency(sku);
     const base = listedAmount(sku, currency);
     if (base == null) return;
@@ -737,7 +830,7 @@ function updateQty(key, delta) {
 function suiteUpsellHtml() {
   const ids = new Set(state.bag.map((item) => item.id));
   const ready = ids.has("somneve-larc-pillow") && ids.has("somneve-nuage-pillowcase") && !ids.has(SUITE_PRODUCT.id);
-  if (!ready) return "";
+  if (!ready || !hasListedPrice(SUITE_PRODUCT.id)) return "";
   const currency = SUITE_SAVE[state.currency] != null ? state.currency : "EUR";
   const price = formatPrice(SUITE_PRODUCT.priceEur, SUITE_PRODUCT.id);
   const save = formatMoney(currency, SUITE_SAVE[currency]);
@@ -795,7 +888,7 @@ function renderBag() {
               <div class="font-serif" style="font-size:1.12rem;font-weight:500;line-height:1.2;">${item.name}</div>
               <div class="font-mono" style="font-size:0.65rem;color:var(--ink-muted);margin-top:0.2rem;">${item.finish}${item.size ? ` · ${item.size}` : ""}</div>
             </div>
-            <span class="font-mono" style="font-size:0.84rem;">${formatLines([{ id: item.id, eur: item.priceEur, qty: item.qty }])}</span>
+            <span class="font-mono" style="font-size:0.84rem;">${hasListedPrice(item.id) ? formatLines([{ id: item.id, eur: item.priceEur, qty: item.qty }]) : emeaShipNote()}</span>
           </div>
           <div class="bag-qty-row">
             <div class="qty-control">
@@ -874,7 +967,14 @@ function openSpecModal(productId) {
     </div>
   `;
 
-  document.getElementById("modal-add-btn").addEventListener("click", () => {
+  const modalAdd = document.getElementById("modal-add-btn");
+  if (!hasListedPrice(p.id)) {
+    modalAdd.disabled = true;
+    modalAdd.setAttribute("aria-disabled", "true");
+    modalAdd.textContent = emeaShipNote();
+  }
+  modalAdd.addEventListener("click", () => {
+    if (!hasListedPrice(p.id)) return;
     closeOverlays();
     addToBag(p.id);
   });
