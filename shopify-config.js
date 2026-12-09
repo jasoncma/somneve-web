@@ -54,7 +54,59 @@ window.SOMNEVE_SHOPIFY_CONFIG = {
   }
 };
 
-window.createShopifyCheckout = async function createShopifyCheckout(bagItems, currencyCode) {
+window.SOMNEVE_EMEA_COUNTRIES = [
+  { code: "PT", name: "Portugal" },
+  { code: "AT", name: "Austria" },
+  { code: "BE", name: "Belgium" },
+  { code: "BG", name: "Bulgaria" },
+  { code: "HR", name: "Croatia" },
+  { code: "CY", name: "Cyprus" },
+  { code: "CZ", name: "Czechia" },
+  { code: "DK", name: "Denmark" },
+  { code: "EE", name: "Estonia" },
+  { code: "FI", name: "Finland" },
+  { code: "FR", name: "France" },
+  { code: "DE", name: "Germany" },
+  { code: "GR", name: "Greece" },
+  { code: "HU", name: "Hungary" },
+  { code: "IE", name: "Ireland" },
+  { code: "IT", name: "Italy" },
+  { code: "LV", name: "Latvia" },
+  { code: "LT", name: "Lithuania" },
+  { code: "LU", name: "Luxembourg" },
+  { code: "MT", name: "Malta" },
+  { code: "NL", name: "Netherlands" },
+  { code: "PL", name: "Poland" },
+  { code: "RO", name: "Romania" },
+  { code: "SK", name: "Slovakia" },
+  { code: "SI", name: "Slovenia" },
+  { code: "ES", name: "Spain" },
+  { code: "SE", name: "Sweden" },
+  { code: "GB", name: "United Kingdom" },
+  { code: "CH", name: "Switzerland" },
+  { code: "NO", name: "Norway" },
+  { code: "IS", name: "Iceland" },
+  { code: "AE", name: "United Arab Emirates" },
+  { code: "SA", name: "Saudi Arabia" },
+  { code: "QA", name: "Qatar" },
+  { code: "KW", name: "Kuwait" },
+  { code: "BH", name: "Bahrain" },
+  { code: "OM", name: "Oman" },
+  { code: "IL", name: "Israel" },
+  { code: "ZA", name: "South Africa" },
+  { code: "US", name: "United States" },
+  { code: "CA", name: "Canada" }
+];
+
+function emeaBuyerCountry(countryCode, currencyCode) {
+  const allowed = window.SOMNEVE_EMEA_COUNTRIES.map((country) => country.code);
+  const explicit = String(countryCode || "").toUpperCase();
+  if (allowed.includes(explicit)) return explicit;
+  const fromCurrency = { EUR: "PT", USD: "US", CAD: "CA", GBP: "GB", AED: "AE" }[currencyCode];
+  return allowed.includes(fromCurrency) ? fromCurrency : "PT";
+}
+
+window.createShopifyCheckout = async function createShopifyCheckout(bagItems, currencyCode, countryCode) {
   const cfg = window.SOMNEVE_SHOPIFY_CONFIG;
   if (!cfg.enabled) return { mode: "reservation", checkoutUrl: null };
 
@@ -69,7 +121,7 @@ window.createShopifyCheckout = async function createShopifyCheckout(bagItems, cu
       || product.options[item.finish] || product.default;
     return { merchandiseId, quantity: item.qty };
   });
-  const countryCode = { EUR: "PT", USD: "US", GBP: "GB", CAD: "CA", AED: "AE" }[currencyCode] || "PT";
+  const buyerCountry = emeaBuyerCountry(countryCode, currencyCode);
   const response = await fetch(`https://${cfg.storeDomain}/api/${cfg.apiVersion}/graphql.json`, {
     method: "POST",
     headers: {
@@ -84,7 +136,7 @@ window.createShopifyCheckout = async function createShopifyCheckout(bagItems, cu
           warnings { message }
         }
       }`,
-      variables: { input: { lines, buyerIdentity: { countryCode } } }
+      variables: { input: { lines, buyerIdentity: { countryCode: buyerCountry } } }
     })
   });
   if (!response.ok) throw new Error("Shopify checkout is temporarily unavailable.");
