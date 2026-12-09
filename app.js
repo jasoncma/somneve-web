@@ -716,9 +716,35 @@ function openReservationModal() {
 const LEAD_TIMEOUT_MS = 10000;
 const LEAD_SAVED = "Thank you. Your Edition I reservation is saved.";
 const LEAD_ERROR = "We could not save your place just now. Please try again in a moment.";
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+
+function sanitizeUtm(value) {
+  if (typeof value !== "string") return "";
+  return value.trim().replace(/[^A-Za-z0-9._~+-]/g, "").slice(0, 100);
+}
+
+function readUtmParams() {
+  const params = new URLSearchParams(window.location.search);
+  const utm = {};
+  for (const key of UTM_KEYS) {
+    const value = sanitizeUtm(params.get(key) || "");
+    if (value) utm[key] = value;
+  }
+  return utm;
+}
+
+function fillUtmInputs(form) {
+  if (!form) return;
+  const utm = readUtmParams();
+  for (const key of UTM_KEYS) {
+    const input = form.querySelector('input[type="hidden"][name="' + key + '"]');
+    if (input) input.value = utm[key] || "";
+  }
+}
 
 async function submitLead(payload, submitButton) {
   const endpoint = window.SOMNEVE_SHOPIFY_CONFIG?.waitlistEndpoint || "/api/waitlist";
+  const utm = readUtmParams();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), LEAD_TIMEOUT_MS);
   if (submitButton) {
@@ -729,7 +755,7 @@ async function submitLead(payload, submitButton) {
     const res = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(Object.assign({}, payload, utm)),
       signal: controller.signal
     });
     let data = null;
@@ -1215,6 +1241,7 @@ window.somneveOnLangChange = function somneveOnLangChange() {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  fillUtmInputs(document.getElementById("waitlist-form"));
   initFoundingBar();
   initFoundingPanel();
 

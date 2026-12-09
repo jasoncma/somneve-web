@@ -289,6 +289,213 @@ test("OPTIONS stays a CORS preflight", async () => {
   assert.equal(res.headers.get("Access-Control-Allow-Methods").includes("POST"), true);
 });
 
+test("JSON UTM values are stored and sent as Klaviyo profile properties", async () => {
+  const calls = [];
+  let stored = "";
+  globalThis.fetch = async (url, init) => {
+    calls.push({ url: String(url), body: JSON.parse(init.body), revision: init.headers.revision });
+    return new Response("{}", { status: url.endsWith("profile-import/") ? 201 : 202 });
+  };
+  const res = await post(jsonRequest({
+    email: "guest@example.com",
+    region: "PT",
+    source: "founding-edition-waitlist",
+    utm_source: "  instagram  ",
+    utm_medium: "social",
+    utm_campaign: "spring-2026.launch_a+b~c",
+    utm_content: "bio<script>",
+    utm_term: "silk pillow"
+  }), {
+    KLAVIYO_API_KEY: SECRET,
+    KLAVIYO_LIST_ID: "LIST123",
+    WAITLIST_KV: {
+      put: async (_key, value) => {
+        stored = value;
+      }
+    }
+  });
+  const data = await res.json();
+  assert.equal(res.status, 200);
+  assert.equal(data.ok, true);
+  const record = JSON.parse(stored);
+  assert.equal(record.utm_source, "instagram");
+  assert.equal(record.utm_medium, "social");
+  assert.equal(record.utm_campaign, "spring-2026.launch_a+b~c");
+  assert.equal(record.utm_content, "bioscript");
+  assert.equal(record.utm_term, "silkpillow");
+  assert.equal(JSON.stringify(data).includes("instagram"), false);
+
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].url, "https://a.klaviyo.com/api/profile-import/");
+  assert.equal(calls[1].url, "https://a.klaviyo.com/api/profile-subscription-bulk-create-jobs/");
+  assert.equal(calls[0].revision, "2024-10-15");
+  assert.equal(calls[1].revision, "2024-10-15");
+  const imported = calls[0].body.data.attributes;
+  assert.equal(imported.email, "guest@example.com");
+  assert.equal(imported.properties.region, "PT");
+  assert.equal(imported.properties.source, "founding-edition-waitlist");
+  assert.equal(imported.properties.utm_source, "instagram");
+  assert.equal(imported.properties.utm_medium, "social");
+  assert.equal(imported.properties.utm_campaign, "spring-2026.launch_a+b~c");
+  assert.equal(imported.properties.utm_content, "bioscript");
+  assert.equal(imported.properties.utm_term, "silkpillow");
+  const subscribed = calls[1].body.data.attributes.profiles.data[0].attributes;
+  assert.equal(subscribed.email, "guest@example.com");
+  assert.equal(subscribed.subscriptions.email.marketing.consent, "SUBSCRIBED");
+  assert.equal("properties" in subscribed, false);
+  assert.equal(calls[1].body.data.relationships.list.data.type, "list");
+  assert.equal(calls[1].body.data.relationships.list.data.id, "LIST123");
+});
+
+test("a failed profile import does not subscribe the profile", async () => {
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls += 1;
+    return new Response("no", { status: 400 });
+  };
+  const res = await post(jsonRequest({ email: "guest@example.com", utm_source: "meta" }), {
+    KLAVIYO_API_KEY: SECRET,
+    KLAVIYO_LIST_ID: "LIST123"
+  });
+  assert.equal(res.status, 502);
+  assert.equal((await res.json()).ok, false);
+  assert.equal(calls, 1);
+});
+
+test("subscribe rejection is still a failure after profile import succeeds", async () => {
+  const calls = [];
+  globalThis.fetch = async (url) => {
+    calls.push(String(url));
+    if (String(url).includes("profile-import")) return new Response("{}", { status: 200 });
+    return new Response("no", { status: 401 });
+  };
+  const res = await post(jsonRequest({ email: "guest@example.com" }), {
+    KLAVIYO_API_KEY: SECRET,
+    KLAVIYO_LIST_ID: "LIST123"
+  });
+  assert.equal(res.status, 502);
+  assert.equal(calls.length, 2);
+  assert.equal((await res.json()).ok, false);
+});
+
+test("form POST stores UTM fields from the hidden inputs", async () => {
+  let stored = "";
+  globalThis.fetch = async () => {
+    throw new Error("klaviyo should not be called");
+  };
+  const res = await post(formRequest({
+    email: "guest@example.com",
+    region: "PT",
+    source: "founding-edition-waitlist",
+    utm_source: "meta",
+    utm_medium: "paid",
+    utm_campaign: "founding",
+    utm_content: "ad-1",
+    utm_term: "silk"
+  }), {
+    WAITLIST_KV: {
+      put: async (_key, value) => {
+        stored = value;
+      }
+    }
+  });
+  const html = await res.text();
+  assert.equal(res.status, 200);
+  assert.equal(html.includes(SUCCESS), true);
+  const record = JSON.parse(stored);
+  assert.equal(record.utm_source, "meta");
+  assert.equal(record.utm_medium, "paid");
+  assert.equal(record.utm_campaign, "founding");
+  assert.equal(record.utm_content, "ad-1");
+  assert.equal(record.utm_term, "silk");
+});
+
+test("missing UTM fields fall back to a same origin Referer query", async () => {
+  let stored = "";
+  const res = await post(jsonRequest(
+    { email: "guest@example.com", utm_source: "kept" },
+    { Referer: "https://somneve.com/?utm_source=ignored&utm_medium=cpc&utm_campaign=spring&utm_content=hero&utm_term=mask" }
+  ), {
+    WAITLIST_KV: {
+      put: async (_key, value) => {
+        stored = value;
+      }
+    }
+  });
+  assert.equal(res.status, 200);
+  const record = JSON.parse(stored);
+  assert.equal(record.utm_source, "kept");
+  assert.equal(record.utm_medium, "cpc");
+  assert.equal(record.utm_campaign, "spring");
+  assert.equal(record.utm_content, "hero");
+  assert.equal(record.utm_term, "mask");
+  assert.equal(JSON.stringify(await res.json()).includes("cpc"), false);
+});
+
+test("a cross origin Referer cannot supply UTM values", async () => {
+  let stored = "";
+  const res = await post(jsonRequest(
+    { email: "guest@example.com" },
+    { Referer: "https://evil.example/phish?utm_source=phish&utm_medium=spam" }
+  ), {
+    WAITLIST_KV: {
+      put: async (_key, value) => {
+        stored = value;
+      }
+    }
+  });
+  assert.equal(res.status, 200);
+  const record = JSON.parse(stored);
+  assert.equal(record.utm_source, undefined);
+  assert.equal(record.utm_medium, undefined);
+  assert.equal(JSON.stringify(record).includes("phish"), false);
+});
+
+test("UTM values are trimmed, capped at 100 characters, and limited to allowed characters", async () => {
+  let stored = "";
+  const dirty = "  " + "a".repeat(80) + "<script>" + "b".repeat(40) + "  ";
+  const res = await post(jsonRequest({
+    email: "guest@example.com",
+    utm_source: dirty,
+    utm_medium: 12,
+    utm_campaign: "   ",
+    utm_content: ["bio"]
+  }, {
+    Referer: "https://somneve.com/?utm_medium=email&utm_campaign=from-referer"
+  }), {
+    WAITLIST_KV: {
+      put: async (_key, value) => {
+        stored = value;
+      }
+    }
+  });
+  assert.equal(res.status, 200);
+  const record = JSON.parse(stored);
+  assert.equal(record.utm_source.length, 100);
+  assert.equal(record.utm_source, ("a".repeat(80) + "script" + "b".repeat(40)).slice(0, 100));
+  assert.equal(record.utm_source.includes("<"), false);
+  assert.equal(record.utm_medium, "email");
+  assert.equal(record.utm_campaign, "from-referer");
+  assert.equal(record.utm_content, undefined);
+  assert.equal(record.utm_term, undefined);
+});
+
+test("an invalid signup keeps sanitized UTM fields on the retry form", async () => {
+  const res = await post(formRequest({
+    email: "not-an-email",
+    utm_source: '"><img/src=x>',
+    utm_medium: "social"
+  }), {
+    WAITLIST_KV: { put: async () => { throw new Error("should not store"); } }
+  });
+  const html = await res.text();
+  assert.equal(res.status, 400);
+  assert.equal(html.includes('"><img/src=x>'), false);
+  assert.match(html, /name="utm_source" value="imgsrcx"/);
+  assert.match(html, /name="utm_medium" value="social"/);
+  assert.match(html, /name="utm_campaign" value=""/);
+});
+
 test("client script confirms only ok true, times out, and keeps the email", () => {
   const app = readFileSync(new URL("../../app.js", import.meta.url), "utf8");
   const html = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
@@ -302,6 +509,15 @@ test("client script confirms only ok true, times out, and keeps the email", () =
   assert.equal(app.includes('showToast("Thank you. Your Edition I reservation is saved.");\n  return true;'), false);
   assert.match(html, /method="post" action="\/api\/waitlist"/);
   assert.match(html, /<!--email_off--><a href="mailto:hello@somneve\.com">hello@somneve\.com<\/a><!--\/email_off-->/);
+  for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) {
+    assert.match(html, new RegExp('<input type="hidden" name="' + key + '" value="" />'));
+  }
+  assert.match(app, /const UTM_KEYS = \["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"\]/);
+  assert.match(app, /new URLSearchParams\(window\.location\.search\)/);
+  assert.match(app, /function fillUtmInputs/);
+  assert.match(app, /fillUtmInputs\(document\.getElementById\("waitlist-form"\)\)/);
+  assert.match(app, /Object\.assign\(\{\}, payload, utm\)/);
+  assert.equal(app.includes('replace(/[^A-Za-z0-9._~+-]/g, "")'), true);
 });
 
 test("public address stays plain text and touched copy has no em or en dashes", () => {
