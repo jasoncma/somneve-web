@@ -106,7 +106,28 @@ function emeaBuyerCountry(countryCode, currencyCode) {
   return allowed.includes(fromCurrency) ? fromCurrency : "PT";
 }
 
-window.createShopifyCheckout = async function createShopifyCheckout(bagItems, currencyCode, countryCode) {
+function readCartMeta(cartMeta) {
+  if (cartMeta && typeof cartMeta === "object") {
+    return {
+      note: String(cartMeta.note || "").trim(),
+      giftRecipient: cartMeta.giftRecipient === true || cartMeta.giftRecipient === "yes"
+    };
+  }
+  let note = "";
+  let giftRecipient = false;
+  try {
+    const noteRaw = localStorage.getItem("somneve_gift_note_v1");
+    if (noteRaw) {
+      const parsed = JSON.parse(noteRaw);
+      if (typeof parsed === "string") note = parsed.trim();
+    }
+    const giftRaw = localStorage.getItem("somneve_gift_recipient_v1");
+    if (giftRaw) giftRecipient = JSON.parse(giftRaw) === "yes";
+  } catch (ignore) {}
+  return { note, giftRecipient };
+}
+
+window.createShopifyCheckout = async function createShopifyCheckout(bagItems, currencyCode, countryCode, cartMeta) {
   const cfg = window.SOMNEVE_SHOPIFY_CONFIG;
   if (!cfg.enabled) return { mode: "reservation", checkoutUrl: null };
 
@@ -125,6 +146,15 @@ window.createShopifyCheckout = async function createShopifyCheckout(bagItems, cu
   // Storefront @inContext price. buyerIdentity.countryCode stays the visitor
   // country (or the country that matches a manual currency) so checkout does too.
   const buyerCountry = emeaBuyerCountry(countryCode, currencyCode);
+  const meta = readCartMeta(cartMeta);
+  const input = { lines, buyerIdentity: { countryCode: buyerCountry } };
+  const attributes = [];
+  if (meta.note) {
+    input.note = meta.note;
+    attributes.push({ key: "gift_note", value: meta.note });
+  }
+  if (meta.giftRecipient) attributes.push({ key: "gift_recipient", value: "yes" });
+  if (attributes.length) input.attributes = attributes;
   const response = await fetch(`https://${cfg.storeDomain}/api/${cfg.apiVersion}/graphql.json`, {
     method: "POST",
     headers: {
@@ -139,7 +169,7 @@ window.createShopifyCheckout = async function createShopifyCheckout(bagItems, cu
           warnings { message }
         }
       }`,
-      variables: { input: { lines, buyerIdentity: { countryCode: buyerCountry } } }
+      variables: { input }
     })
   });
   if (!response.ok) throw new Error("Shopify checkout is temporarily unavailable.");

@@ -35,77 +35,7 @@
       }
     } catch (e) {}
   </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://somneve.com/valentines#webpage",
-        "url": "https://somneve.com/valentines",
-        "name": "Valentine's Day, reserved | SOMNÈVE",
-        "description": "Reserve a SOMNÈVE piece for Valentine's Day with your email. No payment or card is taken now, and a printable card is yours to give on the day. Reserve by 10 February.",
-        "inLanguage": "en",
-        "isPartOf": {
-          "@type": "WebSite",
-          "@id": "https://somneve.com/#website",
-          "name": "SOMNÈVE",
-          "url": "https://somneve.com/"
-        },
-        "primaryImageOfPage": {
-          "@type": "ImageObject",
-          "url": "https://somneve.com/assets/hero.jpg",
-          "width": 1344,
-          "height": 756
-        },
-        "about": {
-          "@type": "Brand",
-          "name": "SOMNÈVE",
-          "url": "https://somneve.com/"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://somneve.com/valentines#faq",
-        "url": "https://somneve.com/valentines",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Will the piece arrive by 14 February?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The card is the gift on the day. The piece follows later in its gift box, and we will let you know when it is on its way."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you take payment now?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Reserving takes only your email. No payment or card is taken now. We email you before dispatch to complete your order."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where do you deliver?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "We deliver across Europe, the Middle East, Africa, the United States and Canada. For now, the Solis lamp ships within Europe, the Middle East and Africa."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use my Founding privilege?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. If you joined our waitlist before 2 February, your 10% applies to your first order, a Valentine's reservation included."
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://somneve.com/valentines#webpage", "url": "https://somneve.com/valentines", "name": "Valentine's Day, reserved | SOMNÈVE", "description": "Reserve a SOMNÈVE piece for Valentine's Day with your email. No payment or card is taken now, and a printable card is yours to give on the day. Reserve by 10 February.", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "@id": "https://somneve.com/#website", "name": "SOMNÈVE", "url": "https://somneve.com/"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://somneve.com/assets/hero.jpg", "width": 1344, "height": 756}, "about": {"@type": "Brand", "name": "SOMNÈVE", "url": "https://somneve.com/"}}, {"@type": "FAQPage", "@id": "https://somneve.com/valentines#faq", "url": "https://somneve.com/valentines", "mainEntity": [{"@type": "Question", "name": "Will the piece arrive by 14 February?", "acceptedAnswer": {"@type": "Answer", "text": "The card is the gift on the day. The piece follows later in its gift box, and we will let you know when it is on its way."}}, {"@type": "Question", "name": "Do you take payment now?", "acceptedAnswer": {"@type": "Answer", "text": "No. Reserving takes only your email. No payment or card is taken now. We email you before dispatch to complete your order."}}, {"@type": "Question", "name": "Where do you deliver?", "acceptedAnswer": {"@type": "Answer", "text": "We deliver across Europe, the UK, the Middle East and South Africa, the United States and Canada. For now, the Solis lamp ships within Europe, the UK, the Middle East and South Africa."}}, {"@type": "Question", "name": "Can I use my Founding privilege?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. If you joined our waitlist before 2 February, your 10% applies to your first order, a Valentine's reservation included."}}]}]}</script>
 </head>
 <body>
   <div class="founding-bar" id="founding-bar" dir="ltr">
@@ -251,7 +181,7 @@
           </details>
           <details class="faq-item">
             <summary>Where do you deliver?<span class="faq-plus">+</span></summary>
-            <p class="faq-answer">We deliver across Europe, the Middle East, Africa, the United States and Canada. For now, the Solis lamp ships within Europe, the Middle East and Africa.</p>
+            <p class="faq-answer">We deliver across Europe, the UK, the Middle East and South Africa, the United States and Canada. For now, the Solis lamp ships within Europe, the UK, the Middle East and South Africa.</p>
           </details>
           <details class="faq-item">
             <summary>Can I use my Founding privilege?<span class="faq-plus">+</span></summary>
@@ -357,6 +287,12 @@
         <span>Designed in Lisbon · Dispatch from February 2027</span>
       </div>
     </div>
+    <nav class="footer-policies" aria-label="Policies">
+    <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
+    <a href="/shipping/">Shipping</a>
+    <a href="/returns">Returns</a>
+  </nav>
   </footer>
 
   <div class="overlay" id="overlay"></div>
@@ -368,10 +304,21 @@
     <div class="drawer-body" id="bag-items"></div>
     <div class="drawer-footer">
       <div class="subtotal-row">
-        <span class="eyebrow">Estimated Subtotal</span>
+        <span class="eyebrow" id="bag-subtotal-label">Estimated Subtotal</span>
         <strong class="font-mono" id="bag-subtotal">€0</strong>
       </div>
       <p class="subtotal-note">Complimentary express shipping, duties included, and matte soft touch gift packaging.</p>
+      <div class="bag-estimate" id="bag-estimate">
+        <div class="subtotal-row"><span class="bag-estimate-label" id="bag-shipping-label">Shipping</span><strong class="font-mono" id="bag-shipping"></strong></div>
+        <p class="bag-duties-line" id="bag-duties">Duties included</p>
+        <div class="subtotal-row"><span class="bag-estimate-label" id="bag-total-label">Estimated total</span><strong class="font-mono" id="bag-estimated-total">€0</strong></div>
+      </div>
+      <nav class="drawer-policies" aria-label="Policies">
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/shipping/">Shipping</a>
+        <a href="/returns">Returns</a>
+      </nav>
       <button type="button" class="btn btn-primary" id="reserve-btn" style="width:100%;">Reserve with email</button>
     </div>
   </aside>

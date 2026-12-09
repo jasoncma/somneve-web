@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Returns | SOMNÈVE</title>
+  <meta name="description" content="If a piece is not right for you, sending it back is simple and free." />
+  <link rel="canonical" href="https://somneve.com/returns/" />
+  <meta property="og:title" content="Returns | SOMNÈVE" />
+  <meta property="og:description" content="If a piece is not right for you, sending it back is simple and free." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://somneve.com/returns/" />
+  <meta property="og:image" content="https://somneve.com/assets/hero.jpg" />
+  <meta property="og:image:width" content="1344" />
+  <meta property="og:image:height" content="756" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Returns | SOMNÈVE" />
+  <meta name="twitter:description" content="If a piece is not right for you, sending it back is simple and free." />
+  <meta name="twitter:url" content="https://somneve.com/returns/" />
+  <meta name="twitter:image" content="https://somneve.com/assets/hero.jpg" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#F6F2EB" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="AI Shopping Agent Guide (llms.txt)" />
+  <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full Technical Specifications (llms-full.txt)" />
+  <link rel="alternate" type="text/markdown" href="/agents.md" title="Shopping Agent Guide" />
+  <link rel="alternate" type="application/json" href="/catalog.json" title="Structured Product Catalog" />
+  <link rel="alternate" type="application/json" href="/.well-known/ucp" title="Universal Commerce Protocol Profile" />
+  <link rel="preload" href="/fonts/cormorant-garamond-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/inter-300.woff2" as="font" type="font/woff2" crossorigin />
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="stylesheet" href="/styles.css?v=20261209-v93" />
+  <script>
+    try {
+      if (localStorage.getItem("somneve_founding_bar_dismissed") === "1") {
+        document.documentElement.classList.add("founding-bar-dismissed");
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="founding-bar" id="founding-bar" dir="ltr">
+    <a class="founding-bar-link" href="/#founding-edition">Join before 2 February and receive 10% off your first order.</a>
+    <button type="button" class="founding-bar-dismiss" id="founding-bar-dismiss">Not now</button>
+  </div>
+  <div class="announcement-bar" role="region" aria-label="Announcements">
+    <div class="announcement-track">
+      <p class="announcement-item" data-i18n-announce="announce_founding">Join by 2 February for the 10% Founding privilege.</p>
+      <p class="announcement-item" data-i18n-announce="announce_duties">Duties and taxes included.</p>
+      <p class="announcement-item" data-i18n-announce="announce_trial">A 60-night sleep trial on L'Arc and Solis.</p>
+    </div>
+  </div>
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <div>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-open" aria-label="Open menu"><span class="mobile-menu-icon" aria-hidden="true"><span></span><span></span></span><span>Menu</span></button>
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="/#collection">Collection</a></li>
+            <li><a href="/#concierge">By Need</a></li>
+            <li><a href="/#packaging">Materials</a></li>
+            <li><a href="/#suite">The Suite</a></li>
+            <li><a href="/#faq">FAQ</a></li>
+          </ul>
+        </nav>
+      </div>
+      <a href="/" class="brand-mark" aria-label="SOMNÈVE Home">
+        <svg class="brand-monogram" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M74 22C52 24 36 42 36 63C36 84 53 98 76 96C84 95 91 91 96 85C87 89 77 90 67 87C52 83 45 71 45 58C45 43 56 29 74 22Z" stroke="#1C1917" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22 36C38 42 54 36 62 45C70 54 46 66 42 79C39 89 51 96 66 88C78 81 86 73 98 90" stroke="#A6895B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text-stack">
+          <span class="brand-wordmark">SOMNÈVE</span>
+        </span>
+      </a>
+      <div class="nav-actions">
+        <label for="currency-select" class="sr-only">Currency</label>
+        <select id="currency-select" class="currency-select" aria-label="Select currency">
+          <option value="EUR" selected>EUR €</option>
+          <option value="USD">USD $</option>
+          <option value="CAD">CAD $</option>
+          <option value="GBP">GBP £</option>
+          <option value="AED">AED د.إ</option>
+        </select>
+        <button id="bag-open-btn" class="bag-trigger" type="button" aria-label="Open shopping bag">
+          <span>Bag</span>
+          <span class="bag-count" id="bag-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="eyebrow" style="color:var(--accent-champagne-soft);">SOMNÈVE</span>
+      <button type="button" class="icon-close" id="mobile-menu-close" style="color:var(--ink-on-dark);border-color:var(--border-dark-hairline);" aria-label="Close menu">×</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="/#collection" data-mobile-link>The Collection</a></li>
+      <li><a href="/#concierge" data-mobile-link>Shop by Need</a></li>
+      <li><a href="/#packaging" data-mobile-link>Materials</a></li>
+      <li><a href="/#suite" data-mobile-link>The Complete Suite</a></li>
+      <li><a href="/#faq" data-mobile-link>FAQ</a></li>
+    </ul>
+    <div class="mobile-nav-footer">
+      <div>
+        <span class="eyebrow" style="display:block;color:var(--ink-on-dark-muted);margin-bottom:0.65rem;">Currency</span>
+        <div class="mobile-currency-pills" role="group" aria-label="Select currency">
+          <button type="button" class="mobile-currency-pill active" data-currency-pill="EUR">EUR €</button>
+          <button type="button" class="mobile-currency-pill" data-currency-pill="USD">USD $</button>
+          <button type="button" class="mobile-currency-pill" data-currency-pill="CAD">CAD $</button>
+          <button type="button" class="mobile-currency-pill" data-currency-pill="GBP">GBP £</button>
+          <button type="button" class="mobile-currency-pill" data-currency-pill="AED">AED</button>
+        </div>
+      </div>
+      <p class="eyebrow" style="color:var(--ink-on-dark-muted);">Waitlist early access 1 February 2027. Public launch 2 February 2027.</p>
+    </div>
+  </div>
+  <main id="top">
+    <article class="section journal-article">
+      <div class="container">
+        <div class="journal-wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="/">SOMNÈVE</a>
+            <span>/</span>
+            <span>Returns</span>
+          </nav>
+          <p class="eyebrow">Client care</p>
+          <h1 class="section-title">Returns</h1>
+          <div class="journal-prose">
+<p>Last updated: 9 December 2026</p>
+<p>We want you to love your nights with us. If a piece is not right for you, sending it back is simple and free.</p>
+<h2>How long you have</h2>
+<ul>
+<li><strong>L'Arc and the Solis lamp:</strong> a 60 night trial.</li>
+<li><strong>Everything else:</strong> 30 days from delivery.</li>
+</ul>
+<h2>Free returns in every market</h2>
+<p>Returns are free wherever you are. Every box includes a prepaid return label, so there is nothing to pay to send it back.</p>
+<p>Return label carrier for the US and Canada confirmed by 18 December.</p>
+<h2>Condition of returned items</h2>
+<p>Items must be unused and in the original packaging. On silk pieces, the hygiene seal must be intact.</p>
+<h2>Exchanges</h2>
+<p>Would you like a different colour or size? Exchanges are free.</p>
+<h2>Final sale</h2>
+<p>Gift cards and personalised pieces are final sale and cannot be returned.</p>
+<h2>Faulty items</h2>
+<p>If something arrives faulty or damaged, we will always repair it, replace it or refund you under the 2 year legal guarantee, and we pay the shipping. Please write to us at <!--email_off--><a href="mailto:hello@somneve.com">hello@somneve.com</a><!--/email_off--> with your order number and a photo if you can.</p>
+<h2>Refunds</h2>
+<p>Refunds go to your original payment method within 14 days of us receiving your return.</p>
+<p>Duties are never charged back on returns.</p>
+<h2>How to start a return</h2>
+<ol>
+<li>Write to us at <!--email_off--><a href="mailto:hello@somneve.com">hello@somneve.com</a><!--/email_off--> with your order number.</li>
+<li>Tell us if you would like a refund or an exchange.</li>
+<li>Pack the piece in its original packaging with the prepaid return label from your box.</li>
+<li>Hand it to the carrier shown on the label.</li>
+</ol>
+<h2>Your right of withdrawal</h2>
+<p>If you are a consumer in the EU or the UK, you have a legal right to cancel your order within 14 days of the day you receive your goods, without giving a reason. This right runs alongside our 30 day returns and our 60 night trial, which give you more time.</p>
+<p>To cancel, tell us clearly before the 14 days end, for example by email to <!--email_off--><a href="mailto:hello@somneve.com">hello@somneve.com</a><!--/email_off-->. You can use the model withdrawal form below, but you do not have to.</p>
+<p>Please send the goods back within 14 days of telling us. We will refund you, including the standard delivery cost you paid, within 14 days of receiving the goods back, or of you showing proof that you sent them. Sealed goods that are not suitable for return for hygiene reasons cannot be returned once the seal is opened, unless they are faulty. This does not affect our own returns terms for unused pieces.</p>
+<p>These terms do not affect your statutory rights as a consumer.</p>
+<h3>Model withdrawal form</h3>
+<p>To: the SOMNÈVE operating company, registered in the United Arab Emirates, <!--email_off--><a href="mailto:hello@somneve.com">hello@somneve.com</a><!--/email_off--></p>
+<p>I hereby give notice that I withdraw from my contract of sale of the following goods:</p>
+<p>Ordered on, or received on:</p>
+<p>Name of consumer:</p>
+<p>Address of consumer:</p>
+<p>Signature of consumer (only if this form is sent on paper):</p>
+<p>Date:</p>
+<p>With care,<br />Valeria<br />SOMNÈVE</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="/" class="brand-mark" style="margin-bottom:1rem;" aria-label="SOMNÈVE Home">
+            <svg class="brand-monogram" style="width:26px;height:26px;" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <path d="M74 22C52 24 36 42 36 63C36 84 53 98 76 96C84 95 91 91 96 85C87 89 77 90 67 87C52 83 45 71 45 58C45 43 56 29 74 22Z" stroke="#1C1917" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M22 36C38 42 54 36 62 45C70 54 46 66 42 79C39 89 51 96 66 88C78 81 86 73 98 90" stroke="#A6895B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="brand-text-stack">
+              <span class="brand-wordmark" style="font-size:1.38rem;">SOMNÈVE</span>
+            </span>
+          </a>
+          <p style="font-size:0.84rem;color:var(--ink-secondary);max-width:40ch;">
+            Silk, light and calm for the night. Designed in Lisbon.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Edition I</h4>
+          <ul>
+            <li><a href="/products/larc-pillow.html">L'Arc Anti-Wrinkle Pillow</a></li>
+            <li><a href="/products/nuage-pillowcase.html">Nuage 30-Momme Pillowcase</a></li>
+            <li><a href="/products/voile-mask.html">Voile 3D Zero-Lash Mask</a></li>
+            <li><a href="/products/solis-lamp.html">Solis 670nm Circadian Bedside Lamp</a></li>
+            <li><a href="/products/complete-suite.html">The Complete Suite</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Client Care</h4>
+          <ul>
+            <li><a href="/#concierge">Shop by Need</a></li>
+            <li><a href="/#founding-edition">Private Early Access</a></li>
+            <li><a href="/valentines">Valentine's, reserved</a></li>
+            <li><a href="/journal/">Journal</a></li>
+            <li><a href="/#faq">60-Night Sleep Trial</a></li>
+            <li><!--email_off--><a href="mailto:hello@somneve.com">hello@somneve.com</a><!--/email_off--></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Machine-Readable Feeds</h4>
+          <ul>
+            <li><a href="/.well-known/ucp">/.well-known/ucp</a></li>
+            <li><a href="/llms.txt">/llms.txt</a> &amp; <a href="/llms-full.txt">/llms-full.txt</a></li>
+            <li><a href="/agents.md">/agents.md</a></li>
+            <li><a href="/catalog.json">/catalog.json</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SOMNÈVE. All rights reserved.</span>
+        <nav class="footer-social" aria-label="Follow SOMNÈVE">
+          <ul>
+            <li>
+              <a href="https://www.instagram.com/somnevelisbon/" target="_blank" rel="noopener me" aria-label="SOMNÈVE on Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="12" cy="12" r="3.25" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="17.15" cy="6.85" r="0.8" fill="currentColor"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://pt.pinterest.com/somneve/" target="_blank" rel="noopener me" aria-label="SOMNÈVE on Pinterest">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M9.8 16.8V7.8h2.9a2.35 2.35 0 0 1 0 4.7H9.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/somnevelisbon" target="_blank" rel="noopener me" aria-label="SOMNÈVE on X">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/somneve/" target="_blank" rel="noopener me" aria-label="SOMNÈVE on Facebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M15.2 6.4c-1.2-.5-2.3-.3-2.9.4-.5.6-.6 1.5-.6 2.6V18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M9.4 11.2h6.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <span>Designed in Lisbon · Duties and taxes included</span>
+      </div>
+    </div>
+    <nav class="footer-policies" aria-label="Policies">
+    <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
+    <a href="/shipping/">Shipping</a>
+    <a href="/returns">Returns</a>
+  </nav>
+  </footer>
+  <div class="overlay" id="overlay"></div>
+  <aside class="bag-drawer" id="bag-drawer" aria-label="Shopping Bag" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Your Bag</h3>
+      <button type="button" class="icon-close" id="bag-close-btn" aria-label="Close bag">×</button>
+    </div>
+    <div class="drawer-body" id="bag-items"></div>
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span class="eyebrow" id="bag-subtotal-label">Estimated Subtotal</span>
+        <strong class="font-mono" id="bag-subtotal">€0</strong>
+      </div>
+      <p class="subtotal-note">Complimentary express shipping, duties included, and matte soft touch gift packaging.</p>
+      <div class="bag-estimate" id="bag-estimate">
+        <div class="subtotal-row"><span class="bag-estimate-label" id="bag-shipping-label">Shipping</span><strong class="font-mono" id="bag-shipping"></strong></div>
+        <p class="bag-duties-line" id="bag-duties">Duties included</p>
+        <div class="subtotal-row"><span class="bag-estimate-label" id="bag-total-label">Estimated total</span><strong class="font-mono" id="bag-estimated-total">€0</strong></div>
+      </div>
+      <nav class="drawer-policies" aria-label="Policies">
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/shipping/">Shipping</a>
+        <a href="/returns">Returns</a>
+      </nav>
+      <button type="button" class="btn btn-primary" id="reserve-btn" style="width:100%;">Reserve with email</button>
+    </div>
+  </aside>
+  <div class="spec-modal" id="spec-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="drawer-header">
+      <h3 id="spec-modal-title">Product Details</h3>
+      <button type="button" class="icon-close" id="spec-modal-close" aria-label="Close details">×</button>
+    </div>
+    <div class="spec-modal-body" id="spec-modal-body"></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/shopify-config.js?v=20261209-v93"></script>
+  <script src="/i18n.js?v=20261209-v93"></script>
+  <script src="/app.js?v=20261209-v93"></script>
+  <script src="/analytics.js?v=20261209-v93" defer></script>
+</body>
+</html>
