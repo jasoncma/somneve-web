@@ -860,7 +860,7 @@ function renderConcierge() {
 /* Persistent Shopping Bag */
 function applyShipRestrictions() {
   const blocked = marketIsUsOrCa();
-  document.querySelectorAll("[data-ship-emea-only]").forEach((btn) => {
+  document.querySelectorAll("[data-ship-region-limited]").forEach((btn) => {
     btn.disabled = blocked;
     btn.setAttribute("aria-disabled", blocked ? "true" : "false");
   });
@@ -1515,7 +1515,7 @@ function initPDPControls() {
           <span id="mobile-sticky-variant">${state.selectedFinishes[productId] || itemData.finish || ""}</span>
         </div>
       </div>
-      <button type="button" class="btn btn-primary mobile-sticky-cta" id="mobile-sticky-add"${EMEA_ONLY_IDS.has(productId) ? " data-ship-emea-only" : ""}>Add to Bag</button>
+      <button type="button" class="btn btn-primary mobile-sticky-cta" id="mobile-sticky-add"${EMEA_ONLY_IDS.has(productId) ? " data-ship-region-limited" : ""}>Add to Bag</button>
     `;
     document.body.appendChild(bar);
     updateStickyPDPBar(productId);
@@ -2299,7 +2299,7 @@ function initRitualBuilder() {
 
     grid.querySelectorAll(".rb-card").forEach((card) => {
       const id = card.dataset.rbId;
-      const isEmeaBlocked = usCa && card.dataset.rbEmeaOnly === "true";
+      const isEmeaBlocked = usCa && card.dataset.rbRegionLimited === "true";
       const isOn = selected.has(id);
       card.classList.toggle("is-selected", isOn);
       card.classList.toggle("is-disabled", isEmeaBlocked);
