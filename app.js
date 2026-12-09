@@ -198,7 +198,7 @@ const FINISH_MEDIA = {
       width: 1152,
       height: 864,
       hasModern: false,
-      alt: "Nuage 30-Momme Mulberry Silk Pillowcase in Warm Alabaster"
+      alt: "Nuage 30-Momme Mulberry Silk Pillowcase in Alabaster"
     }
   },
   "somneve-voile-mask": {
