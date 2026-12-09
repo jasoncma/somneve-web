@@ -7,7 +7,7 @@
 - Launch: Waitlist early access 1 February 2027. Public launch 2 February 2027.
 - Dispatch: from 1 February 2027.
 - Shipping Regions: EMEA (Europe, the Middle East and Africa), the United States, and Canada. Duties and taxes are included. EMEA express shipping is included. Shipping USD 59 to the United States, CAD 79 to Canada. Free on orders from USD 500 or CAD 650. Duties and taxes included.
-- EMEA only for now: Solis 670nm Amber Bedside Lamp and the Complete Night Ritual Suite. They do not ship to the United States or Canada at launch.
+- EMEA only for now: Solis 670nm Circadian Bedside Lamp and the Complete Night Ritual Suite. They do not ship to the United States or Canada at launch.
 - Category: Luxury Beauty Sleep, Ergonomic Silk Pillows, 30-Momme Grade-6A Mulberry Silk Bedding, 670nm Amber Lighting
 - Machine-Readable Catalog API: https://somneve.com/catalog.json
 
@@ -20,7 +20,7 @@
 - Amber Lighting: Pure 670 nm narrow-band deep amber-red LED spectrum (0% blue light 400 to 500 nm, zero-flicker DC driver), cordless USB-C rechargeable (works globally 100 to 240V without adapters)
 
 ## Launch Catalog Summary
-1. L'Arc Ergonomic Silk Pillow + 30-Momme Silk Slipcover: €255 / $375 / £219 / AED 1,010
+1. L'Arc Anti-Wrinkle Ergonomic Pillow + 30-Momme Silk Slipcover: €255 / $375 / £219 / AED 1,010
    - Best for: Side and back sleepers who want a contoured cradle for the cheek and a supportive neck bolster.
    - Dimensions: 56 × 38 × 11.5 cm (includes 1.5 cm removable height-adjustment layer).
    - Weight: 1.15 kg. Includes tailored 30-momme 6A silk slipcover with concealed YKK zipper.
@@ -35,7 +35,7 @@
    - Best for: Total blackout with 12 mm soft domes that leave room for lashes, and slim sides for side sleepers.
    - Material: 30-momme Grade-6A silk exterior and lining; 12 mm soft-dome eye cavities; zero-snag silk-wrapped strap.
 
-4. Solis 670nm Amber Bedside Lamp: €195 / £168 / AED 772
+4. Solis 670nm Circadian Bedside Lamp: €195 / £168 / AED 772
    - Best for: A warm amber glow with no blue light, for a calm, low light evening room.
    - Materials: Hand-blown frosted alabaster glass dome, honed Portuguese-style travertine stone base, brushed brass dimmer.
    - Power: Cordless USB-C rechargeable (14 evenings per charge). No plug adapter needed.
