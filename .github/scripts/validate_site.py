@@ -83,9 +83,10 @@ for root, dirs, files in os.walk("."):
 
 # 8. Founding bar, Valentine's page, and approved copy
 bar = "Join before 2 February and receive 10% off your first order."
-hero = "Join our waitlist before 2 February, and your first piece comes with the 10% Founding privilege."
+# The founding privilege line moved off the homepage hero into the announcement bar.
+hero = "Join by 2 February for the 10% Founding privilege."
 footer = "Silk, light and calm for the night. Designed in Lisbon."
-if hero not in read("index.html"): fail("index.html missing founding hero line")
+if hero not in read("index.html"): fail("index.html missing founding announcement")
 if footer not in read("index.html"): fail("index.html missing footer line")
 if "The Founding privilege" in read("index.html"): fail("founding panel must not be static HTML on the homepage")
 for page in pages:

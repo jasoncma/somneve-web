@@ -27,7 +27,7 @@
   <link rel="preload" href="/fonts/cormorant-garamond-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/inter-300.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/styles.css?v=20261208-v71" />
+  <link rel="stylesheet" href="/styles.css?v=20261209-v72" />
   <script>
     try {
       if (localStorage.getItem("somneve_founding_bar_dismissed") === "1") {
@@ -108,12 +108,16 @@
   </script>
 </head>
 <body>
-  <div class="founding-bar" id="founding-bar">
+  <div class="founding-bar" id="founding-bar" dir="ltr">
     <a class="founding-bar-link" href="/#founding-edition">Join before 2 February and receive 10% off your first order.</a>
     <button type="button" class="founding-bar-dismiss" id="founding-bar-dismiss">Not now</button>
   </div>
-  <div class="announcement-bar">
-    Launching February 2027 <span>·</span> Dispatch from February 2027 <span>·</span> 60-Night Sleep Trial
+  <div class="announcement-bar" role="region" aria-label="Announcements">
+    <div class="announcement-track">
+      <p class="announcement-item" data-i18n-announce="announce_founding">Join by 2 February for the 10% Founding privilege.</p>
+      <p class="announcement-item" data-i18n-announce="announce_duties">Duties and taxes included.</p>
+      <p class="announcement-item" data-i18n-announce="announce_trial">60-night sleep trial.</p>
+    </div>
   </div>
 
   <header class="site-header">
@@ -381,7 +385,7 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="/shopify-config.js?v=20261208-v71"></script>
-  <script src="/i18n.js?v=20261208-v71"></script>
+  <script src="/i18n.js?v=20261209-v72"></script>
   <script src="/app.js?v=20261208-v71"></script>
 </body>
 </html>

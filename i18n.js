@@ -21,7 +21,13 @@
 
   const DICT = {
     en: {
-      announcement: "Duties and taxes included <span>·</span> Dispatch from February 2027 <span>·</span> 60-Night Sleep Trial",
+      announce_label: "Announcements",
+      announce_founding: "Join by 2 February for the 10% Founding privilege.",
+      announce_duties: "Duties and taxes included.",
+      announce_trial: "60-night sleep trial.",
+      partner_eyebrow: "03 · Hotels & Spas",
+      partner_title: "Boutique Partner Program",
+      partner_body: "We work with luxury spas, hotels, beauty concierges and wellness boutiques to place L'Arc pillows and 670nm bedside lamps in private rooms.",
       menu: "Menu",
       nav_collection: "Collection",
       nav_by_need: "By Need",
@@ -139,7 +145,13 @@
     },
 
     fr: {
-      announcement: "Droits et taxes inclus <span>·</span> Expédition dès février 2027 <span>·</span> Essai 60 nuits",
+      announce_label: "Annonces",
+      announce_founding: "Avant le 2 février, privilège fondateur de 10%.",
+      announce_duties: "Droits et taxes inclus.",
+      announce_trial: "Essai de 60 nuits.",
+      partner_eyebrow: "03 · Hôtels et spas",
+      partner_title: "Programme partenaires boutiques",
+      partner_body: "Nous travaillons avec des spas de luxe, des hôtels, des conciergeries beauté et des boutiques bien-être pour placer les oreillers L'Arc et les lampes de chevet 670 nm dans les chambres privées.",
       menu: "Menu",
       nav_collection: "Collection",
       nav_by_need: "Par Besoin",
@@ -257,7 +269,13 @@
     },
 
     es: {
-      announcement: "Impuestos incluidos <span>·</span> Envío desde febrero de 2027 <span>·</span> Prueba de 60 noches",
+      announce_label: "Anuncios",
+      announce_founding: "Antes del 2 de febrero, privilegio fundador del 10%.",
+      announce_duties: "Impuestos incluidos.",
+      announce_trial: "Prueba de 60 noches.",
+      partner_eyebrow: "03 · Hoteles y spas",
+      partner_title: "Programa de socios boutique",
+      partner_body: "Trabajamos con spas de lujo, hoteles, concierges de belleza y boutiques de bienestar para colocar las almohadas L'Arc y las lámparas de mesilla de 670 nm en habitaciones privadas.",
       menu: "Menú",
       nav_collection: "Colección",
       nav_by_need: "Por Necesidad",
@@ -375,7 +393,13 @@
     },
 
     pt: {
-      announcement: "Impostos incluídos <span>·</span> Expedição a partir de fevereiro de 2027 <span>·</span> Prova de 60 noites",
+      announce_label: "Anúncios",
+      announce_founding: "Até 2 de fevereiro, privilégio fundador de 10%.",
+      announce_duties: "Impostos incluídos.",
+      announce_trial: "Prova de 60 noites.",
+      partner_eyebrow: "03 · Hotéis e spas",
+      partner_title: "Programa de parceiros boutique",
+      partner_body: "Trabalhamos com spas de luxo, hotéis, concierges de beleza e boutiques de bem-estar para colocar as almofadas L'Arc e os candeeiros de cabeceira de 670 nm em quartos privados.",
       menu: "Menu",
       nav_collection: "Coleção",
       nav_by_need: "Por Objetivo",
@@ -493,7 +517,13 @@
     },
 
     de: {
-      announcement: "Zölle und Steuern inklusive <span>·</span> Versand ab Februar 2027 <span>·</span> 60 Nächte Probe",
+      announce_label: "Hinweise",
+      announce_founding: "Bis zum 2. Februar, 10% Founding privilege.",
+      announce_duties: "Zölle und Steuern inklusive.",
+      announce_trial: "60 Nächte Probe.",
+      partner_eyebrow: "03 · Hotels und Spas",
+      partner_title: "Boutique-Partnerprogramm",
+      partner_body: "Wir arbeiten mit Luxus-Spas, Hotels, Beauty-Concierges und Wellness-Boutiquen, um L'Arc-Kissen und 670-nm-Nachttischlampen in privaten Zimmern zu platzieren.",
       menu: "Menü",
       nav_collection: "Kollektion",
       nav_by_need: "Nach Bedarf",
@@ -611,7 +641,13 @@
     },
 
     ar: {
-      announcement: "الرسوم والضرائب مشمولة <span>·</span> الإرسال من فبراير 2027 <span>·</span> تجربة 60 ليلة",
+      announce_label: "إعلانات",
+      announce_founding: "قبل 2 فبراير، امتياز التأسيس 10%.",
+      announce_duties: "الرسوم والضرائب مشمولة.",
+      announce_trial: "تجربة 60 ليلة.",
+      partner_eyebrow: "03 · فنادق وسبا",
+      partner_title: "برنامج شركاء البوتيك",
+      partner_body: "نعمل مع المنتجعات الفاخرة والفنادق وكونسيرج الجمال ومتاجر العافية لنضع وسائد لارك ومصابيح السرير 670 نانومتر في الغرف الخاصة.",
       menu: "القائمة",
       nav_collection: "المجموعة",
       nav_by_need: "حسب الحاجة",
@@ -847,11 +883,23 @@
 
     if (currentLang === "en") {
       restoreOriginals();
+      document.querySelectorAll(".announcement-bar").forEach((bar) => {
+        bar.setAttribute("aria-label", t("announce_label"));
+      });
       return;
     }
 
-    // Global chrome (homepage + PDPs + 404)
-    setHtml(".announcement-bar", "announcement");
+    // Global chrome (homepage + PDPs + 404). Replace each line in place.
+    // Never inject a second copy beside the original.
+    document.querySelectorAll("[data-i18n-announce]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-announce");
+      if (!key) return;
+      remember(el);
+      el.textContent = t(key);
+    });
+    document.querySelectorAll(".announcement-bar").forEach((bar) => {
+      bar.setAttribute("aria-label", t("announce_label"));
+    });
     setText(".mobile-menu-btn > span:last-child", "menu");
     setText("#bag-open-btn > span:first-child", "bag");
     setText("#bag-drawer .drawer-header h3", "your_bag");
@@ -888,7 +936,6 @@
     // Homepage-specific translations. Other pages keep their own English copy.
     const isHome = /(?:^|\/)(?:index\.html)?$/.test(window.location.pathname);
     if (isHome) {
-      setText(".hero-kicker", "hero_kicker");
       setHtml(".hero-title", "hero_title_html");
       setText(".hero-lead", "hero_lead");
       setText("#hero-shop-btn", "hero_cta_shop");
@@ -974,6 +1021,13 @@
           if (ans) writeText(ans, t(`faq_a${i + 1}`));
         }
       }
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (!key) return;
+        remember(el);
+        el.textContent = t(key);
+      });
 
       setText("#founding-edition .eyebrow", "waitlist_eyebrow");
       setText("#founding-edition .section-title", "waitlist_title");

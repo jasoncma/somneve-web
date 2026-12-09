@@ -34,7 +34,7 @@
   <link rel="preload" href="/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/inter-300.woff2" as="font" type="font/woff2" crossorigin />
 <script>document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="styles.css?v=20261208-v71" />
+  <link rel="stylesheet" href="styles.css?v=20261209-v72" />
 
   <!-- Complete Schema.org JSON-LD (Organization + Brand + All 5 Products + Quantitative Specs + DDP Shipping + Returns + FAQPage) -->
   <script type="application/ld+json">
@@ -291,13 +291,17 @@
 </head>
 <body>
   <!-- Global Duties-Included Announcement -->
-  <div class="founding-bar" id="founding-bar">
+  <div class="founding-bar" id="founding-bar" dir="ltr">
     <a class="founding-bar-link" href="/#founding-edition">Join before 2 February and receive 10% off your first order.</a>
     <button type="button" class="founding-bar-dismiss" id="founding-bar-dismiss">Not now</button>
   </div>
 
-  <div class="announcement-bar">
-    Waitlist early access 1 February 2027 <span>·</span> Public launch 2 February 2027 <span>·</span> Duties and taxes included <span>·</span> 60-Night Sleep Trial
+  <div class="announcement-bar" role="region" aria-label="Announcements">
+    <div class="announcement-track">
+      <p class="announcement-item" data-i18n-announce="announce_founding">Join by 2 February for the 10% Founding privilege.</p>
+      <p class="announcement-item" data-i18n-announce="announce_duties">Duties and taxes included.</p>
+      <p class="announcement-item" data-i18n-announce="announce_trial">60-night sleep trial.</p>
+    </div>
   </div>
 
   <!-- Editorial Masthead (With SOMNÈVE Crescent-Ribbon Monogram) -->
@@ -389,8 +393,6 @@
 
       <div class="container hero-content hero-content-minimal">
         <div class="hero-minimal-inner">
-          <p class="hero-kicker">Waitlist early access 1 February 2027. Public launch 2 February 2027.</p>
-          <p class="hero-founding">Join our waitlist before 2 February, and your first piece comes with the 10% Founding privilege.</p>
           <h1 class="hero-title">Eight Hours of <em>Quiet</em> Care.</h1>
           <p class="hero-lead">
             Heavy 30-momme mulberry silk, contoured side-sleeper support, and warm zero-blue bedside light.
@@ -940,10 +942,10 @@
             </p>
           </div>
           <div class="global-card">
-            <p class="eyebrow">03 · Hotels &amp; Clinics</p>
-            <h3>Boutique Partner Program</h3>
-            <p>
-              We work with boutique hotels and luxury dermatology practices to place L'Arc pillows and 670nm bedside lamps in private rooms.
+            <p class="eyebrow" data-i18n="partner_eyebrow">03 · Hotels &amp; Spas</p>
+            <h3 data-i18n="partner_title">Boutique Partner Program</h3>
+            <p data-i18n="partner_body">
+              We work with luxury spas, hotels, beauty concierges and wellness boutiques to place L'Arc pillows and 670nm bedside lamps in private rooms.
             </p>
           </div>
         </div>
@@ -1077,7 +1079,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="shopify-config.js?v=20261208-v71"></script>
-  <script src="i18n.js?v=20261208-v71"></script>
+  <script src="i18n.js?v=20261209-v72"></script>
   <script src="app.js?v=20261208-v71"></script>
 </body>
 </html>
