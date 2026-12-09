@@ -152,7 +152,7 @@ for needle in [
     "A gift for the quiet hours",
     "https://somneve.com/valentines",
     "https://somneve.com/downloads/valentines-reserved-card.pdf",
-    "We deliver across Europe, the Middle East, Africa, the United States and Canada. For now, the Solis lamp ships within Europe, the Middle East and Africa.",
+    "We deliver across Europe, the UK, the Middle East and South Africa, the United States and Canada. For now, the Solis lamp ships within Europe, the UK, the Middle East and South Africa.",
     "<!-- CONFIRM: shipping notice exists -->",
     "<!-- CONFIRM: checkout applies the code to reservations -->",
     'width="1344"',
@@ -336,7 +336,55 @@ for page in ["index.html"] + sorted(glob.glob("products/*.html")):
                 if code not in countries:
                     fail("%s return policy missing %s for %s" % (page, code, sku))
 
-# 11. Every HTML page includes the shared analytics script (home, products, valentines, 404, journal).
+# 11. No customer-facing EMEA acronym, and no "all of Africa" ship zone.
+ZONE_BANNED = "Middle East and Africa"
+EMEA_WORD = re.compile(r"(?i)(?<![A-Za-z0-9_])EMEA(?![A-Za-z0-9_])")
+
+def public_html_text(html):
+    html = re.sub(r"<!--.*?-->", " ", html, flags=re.S)
+    chunks = []
+    def keep_jsonld(match):
+        if "ld+json" in match.group(1):
+            chunks.append(match.group(2))
+        return " "
+    html = re.sub(r"<script\b([^>]*)>(.*?)</script>", keep_jsonld, html, flags=re.S)
+    for attr in re.findall(r'\b(?:alt|aria-label|title|content|placeholder)="([^"]*)"', html, re.I):
+        chunks.append(attr)
+    chunks.append(re.sub(r"<[^>]+>", " ", html))
+    return "\n".join(chunks)
+
+def js_customer_strings(src):
+    src = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
+    src = re.sub(r"//.*?$", "", src, flags=re.M)
+    lits = re.findall(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|`(?:\\.|[^`\\])*`', src)
+    kept = []
+    for lit in lits:
+        body = lit[1:-1]
+        body = re.sub(r"data-(?:ship|rb)-emea-only", "", body, flags=re.I)
+        body = re.sub(r"emea-only-note", "", body, flags=re.I)
+        kept.append(body)
+    return "\n".join(kept)
+
+def zone_fail(label, text):
+    if EMEA_WORD.search(text):
+        fail("%s contains EMEA" % label)
+    if ZONE_BANNED in text:
+        fail("%s contains %s" % (label, ZONE_BANNED))
+
+zone_html = []
+for root, dirs, files in os.walk("."):
+    dirs[:] = [d for d in dirs if d not in (".git", "node_modules", "docs")]
+    for fn in files:
+        if fn.endswith(".html"):
+            zone_html.append(os.path.normpath(os.path.join(root, fn)))
+for page in zone_html:
+    zone_fail(page, public_html_text(read(page)))
+for name in ("llms.txt", "llms-full.txt", "agents.md", "catalog.json", ".well-known/ucp", "sitemap.xml", "prices.json"):
+    zone_fail(name, read(name))
+zone_fail("i18n.js", js_customer_strings(read("i18n.js")))
+zone_fail("app.js", js_customer_strings(read("app.js")))
+
+# 12. Every HTML page includes the shared analytics script (home, products, valentines, 404, journal).
 html_pages = []
 for root, dirs, files in os.walk("."):
     dirs[:] = [d for d in dirs if d not in (".git", "node_modules")]

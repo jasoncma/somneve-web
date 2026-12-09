@@ -6,8 +6,8 @@
 - Headquarters: Lisbon, Portugal (European Union)
 - Launch: Waitlist early access 1 February 2027. Public launch 2 February 2027.
 - Dispatch: from 1 February 2027.
-- Shipping Regions: EMEA (Europe, the Middle East and Africa), the United States, and Canada. Duties and taxes are included. EMEA express shipping is included. Shipping USD 59 to the United States, CAD 79 to Canada. Free on orders from USD 500 or CAD 650. Duties and taxes included.
-- EMEA only for now: Solis 670nm Circadian Bedside Lamp and the Complete Night Ritual Suite. They do not ship to the United States or Canada at launch.
+- Shipping Regions: Europe, the UK, the Middle East and South Africa, the United States, and Canada. Duties and taxes are included. Express shipping across Europe, the UK, the Middle East and South Africa is included. Shipping USD 59 to the United States, CAD 79 to Canada. Free on orders from USD 500 or CAD 650. Duties and taxes included.
+- Europe, the UK, the Middle East and South Africa only for now: Solis 670nm Circadian Bedside Lamp and the Complete Night Ritual Suite. They do not ship to the United States or Canada at launch.
 - Category: Luxury Beauty Sleep, Ergonomic Silk Pillows, 30-Momme Grade-6A Mulberry Silk Bedding, 670nm Amber Lighting
 - Machine-Readable Catalog API: https://somneve.com/catalog.json
 - Prices in this file are the fixed EUR amounts. The site localizes the displayed price by region. Do not convert from euros.
@@ -49,7 +49,7 @@ Printable card: https://somneve.com/downloads/valentines-reserved-card.pdf
 Reserve a piece today and give a printable Reserved for you card on the 14th. The piece itself follows, in its gift box.
 Reserve by 10 February 2027. Reserving takes only your email. No payment or card is taken now. We email you before dispatch to complete your order.
 Choose any piece from the collection: silk to rest on, shade for the eyes, warm light for the evening. Each one is made to stay by the bed for years, not for a season.
-Delivery: We deliver across Europe, the Middle East, Africa, the United States and Canada. For now, the Solis lamp ships within Europe, the Middle East and Africa.
+Delivery: We deliver across Europe, the UK, the Middle East and South Africa, the United States and Canada. For now, the Solis lamp ships within Europe, the UK, the Middle East and South Africa.
 Founding privilege: Join our waitlist before 2 February 2027 and receive 10% off your first order, once per person. Your code is valid until 28 February 2027. If you joined our waitlist before 2 February, your 10% applies to your first order, a Valentine's reservation included.
 
 ## Journal

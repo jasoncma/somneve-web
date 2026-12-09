@@ -399,7 +399,7 @@ function hasListedPrice(productId) {
 }
 
 function emeaShipNote() {
-  const fallback = "Ships within EMEA for now.";
+  const fallback = "Ships to Europe, the UK, the Middle East and South Africa for now.";
   if (window.SOMNEVE_I18N && typeof window.SOMNEVE_I18N.t === "function") {
     const text = window.SOMNEVE_I18N.t("ships_emea_now");
     if (text && text !== "ships_emea_now") return text;
@@ -882,7 +882,7 @@ function addToBag(productId, finishOverride, sizeOverride, openAfter = true) {
     productId === SUITE_PRODUCT.id ? SUITE_PRODUCT : PRODUCTS.find((p) => p.id === productId);
   if (!itemData) return;
   if (marketIsUsOrCa() && EMEA_ONLY_IDS.has(productId)) {
-    showToast("Ships within EMEA only for now");
+    showToast("Ships to Europe, the UK, the Middle East and South Africa only for now");
     return;
   }
 
@@ -1161,7 +1161,7 @@ function openReservationModal() {
   document.getElementById("spec-modal-body").innerHTML = `
     <p class="eyebrow">Email only. Priority Allocation (${total})</p>
     <p style="font-size:0.88rem;color:var(--ink-secondary);margin:0.65rem 0 1.25rem;">
-      Waitlist early access 1 February 2027. Public launch 2 February 2027. We dispatch from 1 February 2027, in small batches from our Lisbon and EU hub. Reserving takes only your email, and you receive 10% off your first order before the public opening. No payment or card is taken now. We email you before dispatch to complete your order. We ship across EMEA.
+      Waitlist early access 1 February 2027. Public launch 2 February 2027. We dispatch from 1 February 2027, in small batches from our Lisbon and EU hub. Reserving takes only your email, and you receive 10% off your first order before the public opening. No payment or card is taken now. We email you before dispatch to complete your order. We ship across Europe, the UK, the Middle East and South Africa.
     </p>
     <div style="padding:0.9rem;background:var(--bg-travertine);margin-bottom:1.25rem;font-family:var(--font-mono);font-size:0.72rem;">
       ${state.bag.map((i) => `<div>${i.qty} × ${i.name} (${i.finish}${i.size ? `, ${i.size}` : ""})</div>`).join("")}
@@ -1294,7 +1294,7 @@ async function handleCheckoutClick() {
     return;
   }
   if (marketIsUsOrCa() && state.bag.some((item) => EMEA_ONLY_IDS.has(item.id))) {
-    showToast("Ships within EMEA only for now");
+    showToast("Ships to Europe, the UK, the Middle East and South Africa only for now");
     return;
   }
 
@@ -2087,7 +2087,7 @@ function bagProgressHtml() {
   const hasSolis = state.bag.some((i) => i.id === "somneve-solis-lamp");
   const pct = hasSuite ? 100 : Math.min(100, Math.round((totalQty / 3) * 100));
   const msg = hasSuite || hasSolis
-    ? "Complimentary express delivery, duties included. Solis and the Complete Suite ship within EMEA only."
+    ? "Complimentary express delivery, duties included. Solis and the Complete Suite ship to Europe, the UK, the Middle East and South Africa only."
     : "Complimentary express delivery, duties included.";
   return `
     <div class="bag-progress">
@@ -2224,7 +2224,7 @@ function initRitualFinder() {
     };
 
     const offerLabel = items.length >= 3
-      ? (includesSolis ? "3-Piece Ritual (12% off, ships within EMEA only)" : "3-Piece Ritual (12% off)")
+      ? (includesSolis ? "3-Piece Ritual (12% off, ships to Europe, the UK, the Middle East and South Africa only)" : "3-Piece Ritual (12% off)")
       : "Tailored Pairing";
 
     resultEl.innerHTML = `
@@ -2307,7 +2307,7 @@ function initRitualBuilder() {
       if (btn) {
         btn.disabled = isEmeaBlocked;
         btn.setAttribute("aria-pressed", isOn ? "true" : "false");
-        btn.textContent = isEmeaBlocked ? "EMEA only" : isOn ? "Included ✓" : "+ Add";
+        btn.textContent = isEmeaBlocked ? "Europe, the UK, the Middle East and South Africa only" : isOn ? "Included ✓" : "+ Add";
       }
     });
 
@@ -2320,10 +2320,10 @@ function initRitualBuilder() {
     const tier4 = document.querySelector("[data-rb-tier='4']");
     if (tier4) {
       if (usCa) {
-        tier4.innerHTML = "<strong>All 4 (Suite)</strong> · EMEA only";
+        tier4.innerHTML = "<strong>All 4 (Suite)</strong> · Europe, the UK, the Middle East and South Africa only";
       } else {
         const suiteCur = SUITE_SAVE[state.currency] != null ? state.currency : "EUR";
-        tier4.innerHTML = `<strong>All 4 (Suite)</strong> · Save ${formatMoney(suiteCur, SUITE_SAVE[suiteCur])} · EMEA only`;
+        tier4.innerHTML = `<strong>All 4 (Suite)</strong> · Save ${formatMoney(suiteCur, SUITE_SAVE[suiteCur])} · Europe, the UK, the Middle East and South Africa only`;
       }
     }
 
@@ -2348,13 +2348,13 @@ function initRitualBuilder() {
 
     if (count === 4 && !usCa) {
       const cur = SUITE_SAVE[state.currency] != null ? state.currency : "EUR";
-      if (tierEl) tierEl.textContent = "Complete Night Ritual Suite · Linen trunk included · EMEA only";
+      if (tierEl) tierEl.textContent = "Complete Night Ritual Suite · Linen trunk included · Europe, the UK, the Middle East and South Africa only";
       if (totalEl) totalEl.textContent = formatPrice(SUITE_PRODUCT.priceEur, SUITE_PRODUCT.id);
       if (compareEl) compareEl.textContent = formatMoney(cur, SUITE_COMPARE[cur]);
       if (saveEl) saveEl.textContent = `Save ${formatMoney(cur, SUITE_SAVE[cur])}`;
     } else if (count >= 3) {
       const totals = selectionTotals(items, 0.88);
-      const shipNote = includesSolis ? " · Ships within EMEA only" : "";
+      const shipNote = includesSolis ? " · Ships to Europe, the UK, the Middle East and South Africa only" : "";
       if (tierEl) tierEl.textContent = `${count}-Piece Ritual · 12% off${shipNote}`;
       if (totalEl) totalEl.textContent = totals.finalText;
       if (compareEl) compareEl.textContent = totals.rawText;
