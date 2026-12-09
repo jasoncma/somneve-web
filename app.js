@@ -1238,11 +1238,16 @@ function initPDPControls() {
       const srcsetFor = (ext) => widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(", ");
       const picture = mainImg.closest("picture");
       if (picture) {
+        const jpgOnly = thumb.dataset.jpgOnly === "1";
         picture.querySelectorAll("source").forEach((source) => {
-          const type = source.getAttribute("type") || "";
-          const ext = type.includes("avif") ? "avif" : "webp";
-          source.removeAttribute("media");
-          source.srcset = srcsetFor(ext);
+          if (jpgOnly) {
+            source.setAttribute("media", "not all");
+          } else {
+            const type = source.getAttribute("type") || "";
+            const ext = type.includes("avif") ? "avif" : "webp";
+            source.removeAttribute("media");
+            source.srcset = srcsetFor(ext);
+          }
         });
       }
       const fallbackWidth = widths.includes("960") ? "960" : widths[widths.length - 1];
