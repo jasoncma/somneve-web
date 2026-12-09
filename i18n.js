@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOMNÈVE Lisbon: EN / FR / ES / PT / DE / AR
+   SOMNÈVE: EN / FR / ES / PT / DE / AR
    Non-English copy is a machine draft and needs native review.
    English in the static HTML is the source of truth. Translation runs
    after paint and does not hide the page. No hreflang: there are no
@@ -112,7 +112,7 @@
       footer_h_edition: "Edition I",
       footer_h_care: "Client Care",
       footer_h_standards: "Our Standards",
-      footer_bottom_left: "© 2026 SOMNÈVE Lisbon · Designed in Lisbon · EMEA, the United States, and Canada",
+      footer_bottom_left: "© 2026 SOMNÈVE · Designed in Lisbon · EMEA, the United States, and Canada",
       bag_subtotal_label: "Estimated Subtotal",
       bag_subtotal_note: "Complimentary express shipping · Duties included · 60-night trial.",
       bag_checkout: "Reserve with email",
@@ -242,7 +242,7 @@
       footer_h_edition: "Édition I",
       footer_h_care: "Service Client",
       footer_h_standards: "Nos Standards",
-      footer_bottom_left: "© 2026 SOMNÈVE Lisbon · Imaginé à Lisbonne · EMEA, États-Unis et Canada",
+      footer_bottom_left: "© 2026 SOMNÈVE · Imaginé à Lisbonne · EMEA, États-Unis et Canada",
       bag_subtotal_label: "Sous-total Estimé",
       bag_subtotal_note: "Livraison express offerte · Douanes incluses · Essai 60 nuits.",
       bag_checkout: "Réserver par e-mail",
@@ -372,7 +372,7 @@
       footer_h_edition: "Edición I",
       footer_h_care: "Atención al Cliente",
       footer_h_standards: "Nuestros Estándares",
-      footer_bottom_left: "© 2026 SOMNÈVE Lisbon · Diseñado en Lisboa · EMEA, Estados Unidos y Canadá",
+      footer_bottom_left: "© 2026 SOMNÈVE · Diseñado en Lisboa · EMEA, Estados Unidos y Canadá",
       bag_subtotal_label: "Subtotal Estimado",
       bag_subtotal_note: "Envío exprés gratuito · Aduanas incluidas · Prueba de 60 noches.",
       bag_checkout: "Reservar con el correo",
@@ -502,7 +502,7 @@
       footer_h_edition: "Edição I",
       footer_h_care: "Apoio ao Cliente",
       footer_h_standards: "Os Nossos Padrões",
-      footer_bottom_left: "© 2026 SOMNÈVE Lisbon · Desenhado em Lisboa · EMEA, Estados Unidos e Canadá",
+      footer_bottom_left: "© 2026 SOMNÈVE · Desenhado em Lisboa · EMEA, Estados Unidos e Canadá",
       bag_subtotal_label: "Subtotal Estimado",
       bag_subtotal_note: "Envio expresso gratuito · Taxas incluídas · Teste de 60 noites.",
       bag_checkout: "Reservar por e-mail",
@@ -632,7 +632,7 @@
       footer_h_edition: "Edition I",
       footer_h_care: "Kundenservice",
       footer_h_standards: "Unsere Standards",
-      footer_bottom_left: "© 2026 SOMNÈVE Lisbon · Entworfen in Lissabon · EMEA, Vereinigte Staaten und Kanada",
+      footer_bottom_left: "© 2026 SOMNÈVE · Entworfen in Lissabon · EMEA, Vereinigte Staaten und Kanada",
       bag_subtotal_label: "Geschätzte Zwischensumme",
       bag_subtotal_note: "Kostenloser Expressversand · Zölle inklusive · 60 Nächte testen.",
       bag_checkout: "Mit E-Mail reservieren",
@@ -762,7 +762,7 @@
       footer_h_edition: "الإصدار الأول",
       footer_h_care: "خدمة العملاء",
       footer_h_standards: "معاييرنا",
-      footer_bottom_left: "© 2026 SOMNÈVE Lisbon · صُمم في لشبونة · EMEA وأمريكا وكندا",
+      footer_bottom_left: "© 2026 SOMNÈVE · صُمم في لشبونة · EMEA وأمريكا وكندا",
       bag_subtotal_label: "المجموع التقديري",
       bag_subtotal_note: "شحن سريع مجاني · شامل الجمارك · تجربة 60 ليلة.",
       bag_checkout: "احجز بالبريد",

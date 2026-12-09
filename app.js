@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SOMNÈVE Lisbon: Multi-Page Storefront, Persistent Bag, PDP Controls,
+   SOMNÈVE: Multi-Page Storefront, Persistent Bag, PDP Controls,
    AI Ritual Concierge, Founding Edition Waitlist & Shopify Headless Checkout
    ========================================================================== */
 

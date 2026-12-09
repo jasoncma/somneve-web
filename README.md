@@ -1,4 +1,4 @@
-# SOMNÈVE Lisbon: Luxury Headless Storefront (`somneve.com`)
+# SOMNÈVE: Luxury Headless Storefront (`somneve.com`)
 
 Production-ready editorial luxury storefront built on **Path 1 (Cloudflare Pages Headless Frontend + Shopify Backend)** with our **SOMNÈVE Brand Kit**, **Kinetic Luxe** design language (`DESIGN.md`), **5 dedicated static zero-JS Product Detail Pages**, **Founding Edition Waitlist API**, **drop-in Shopify Storefront GraphQL Checkout**, and the **2026 Agentic Commerce Stack**.
 
