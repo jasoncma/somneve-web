@@ -165,6 +165,25 @@ function saveStored(key, val) {
   } catch {}
 }
 
+function catalogPriceEur(productId) {
+  if (productId === SUITE_PRODUCT.id) return SUITE_PRODUCT.priceEur;
+  const product = PRODUCTS.find((p) => p.id === productId);
+  return product ? product.priceEur : null;
+}
+
+function repriceBag(bag) {
+  if (!Array.isArray(bag)) return [];
+  let changed = false;
+  const next = bag.map((item) => {
+    const price = catalogPriceEur(item && item.id);
+    if (price == null || item.priceEur === price) return item;
+    changed = true;
+    return Object.assign({}, item, { priceEur: price });
+  });
+  if (changed) saveStored("somneve_bag_v1", next);
+  return next;
+}
+
 const state = {
   currency: loadStored("somneve_currency_v1", "EUR"),
   selectedFinishes: {
@@ -187,7 +206,7 @@ const state = {
     climate: "warm",
     palette: "Champagne Ivory"
   },
-  bag: loadStored("somneve_bag_v1", [])
+  bag: repriceBag(loadStored("somneve_bag_v1", []))
 };
 
 function formatMoney(currency, amount) {
@@ -448,7 +467,10 @@ function addToBag(productId, finishOverride, sizeOverride, openAfter = true) {
   const key = `${itemData.id}__${finish}__${size}`;
   const existing = state.bag.find((i) => i.key === key);
 
-  if (existing) existing.qty += 1;
+  if (existing) {
+    existing.qty += 1;
+    existing.priceEur = itemData.priceEur;
+  }
   else {
     state.bag.push({
       key,
