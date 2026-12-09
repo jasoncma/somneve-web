@@ -382,7 +382,8 @@
       "sku": "SMV-SOL-670-04",
       "name": "Solis 670nm Circadian Bedside Lamp",
       "subtitle": "Honed Travertine & Alabaster · 0% Blue Light · USB-C Cordless",
-      "price_eur": 195,
+      "price_eur": 463,
+      "price_usd": 500,
       "availability": "PreOrder",
       "availability_starts": "2027-02-01",
       "category": "Amber Evening Lighting",
@@ -455,7 +456,7 @@
       "name": "The Complete Night Ritual Suite",
       "subtitle": "L'Arc Pillow + Nuage Pillowcase + Voile 3D Mask + Solis 670nm Lamp",
       "price_eur": 495,
-      "compare_at_eur": 660,
+      "compare_at_eur": 928,
       "availability": "PreOrder",
       "availability_starts": "2027-02-01",
       "category": "Luxury Beauty Sleep Gift Set",
@@ -468,7 +469,7 @@
       "specifications": {
         "included_items": 4,
         "presentation": "Signature Lisbon embossed linen archival gift trunk",
-        "savings_eur": 165
+        "savings_eur": 433
       },
       "finishes": [
         "Champagne Ivory & Travertine",

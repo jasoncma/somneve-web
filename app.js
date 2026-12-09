@@ -115,7 +115,7 @@ const PRODUCTS = [
     sku: "SMV-SOL-670-04",
     name: "Solis 670nm Circadian Lamp",
     subtitle: "Hand-blown alabaster & honed travertine cordless lamp with 0% blue light",
-    priceEur: 195,
+    priceEur: 463,
     image: "assets/lamp.jpg",
     finishes: ["Travertine & Brushed Brass"],
     defaultSize: "Cordless USB-C",
@@ -135,7 +135,7 @@ const SUITE_PRODUCT = {
   slug: "complete-suite.html",
   name: "The Complete Night Ritual Suite",
   priceEur: 495,
-  compareAtEur: 660,
+  compareAtEur: 928,
   image: "brand-kit/packaging-mockup.jpg",
   finish: "Champagne Ivory & Travertine Trunk",
   defaultSize: "EU Standard Pillowcase"

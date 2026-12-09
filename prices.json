@@ -30,7 +30,8 @@
     "somneve-solis-lamp": {
       "sku": "SMV-SOL-670-04",
       "name": "Solis 670nm Circadian Bedside Lamp",
-      "eur": 195,
+      "eur": 463,
+      "usd": 500,
       "ships_to": "EMEA only",
       "comment": "estimate, final after supply gates 8 Jan 2027"
     },
