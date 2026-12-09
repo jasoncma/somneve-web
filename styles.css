@@ -4190,3 +4190,586 @@ select.lang-select::-ms-expand {
     display: none !important;
   }
 }
+
+/* === Luxury Sleep CRO Engine Styles (SWARM-034) === */
+
+/* 1. Inline 15-Second Sleep Ritual Finder */
+.ritual-finder {
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.ritual-finder-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.4vw, 2.15rem);
+  font-weight: 400;
+  margin: 0.45rem 0 0.35rem;
+}
+
+.ritual-finder-sub {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  margin-bottom: 1.4rem;
+}
+
+.rf-group {
+  margin-bottom: 1.15rem;
+}
+
+.rf-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.5rem;
+}
+
+.rf-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.rf-pill {
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  padding: 0.5rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease;
+}
+
+.rf-pill:hover {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+}
+
+.rf-pill.active {
+  background: var(--bg-espresso);
+  border-color: var(--bg-espresso);
+  color: var(--ink-on-dark);
+}
+
+.ritual-finder-result {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  padding: clamp(1.4rem, 2.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rf-res-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 400;
+  margin: 0.4rem 0 0.45rem;
+}
+
+.rf-res-why {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  margin-bottom: 1.15rem;
+}
+
+.rf-res-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.rf-res-item {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.rf-res-item img {
+  width: 72px;
+  height: 54px;
+  object-fit: cover;
+}
+
+.rf-res-name {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--ink-primary);
+}
+
+.rf-res-meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--ink-muted);
+}
+
+.rf-res-price {
+  font-size: 0.82rem;
+}
+
+.rf-res-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.85rem;
+}
+
+.rf-res-compare {
+  margin-left: 0.45rem;
+  text-decoration: line-through;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+}
+
+/* 2. Build Your Own Ritual Bundle Builder */
+.rb-shell {
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+}
+
+.rb-tier-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+}
+
+.rb-tier {
+  padding: 0.85rem 1rem;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  text-align: center;
+  border-right: 1px solid var(--border-hairline);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.rb-tier:last-child {
+  border-right: none;
+}
+
+.rb-tier.active {
+  background: var(--bg-espresso);
+  color: var(--ink-on-dark);
+}
+
+.rb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border-hairline);
+}
+
+.rb-card {
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  transition: opacity 220ms ease;
+}
+
+.rb-card.is-disabled {
+  opacity: 0.55;
+}
+
+.rb-card-top {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--bg-canvas);
+}
+
+.rb-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rb-toggle {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  padding: 0.35rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(28, 25, 23, 0.25);
+  background: rgba(246, 242, 235, 0.94);
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.rb-card.is-selected .rb-toggle {
+  background: var(--bg-espresso);
+  border-color: var(--bg-espresso);
+  color: var(--ink-on-dark);
+}
+
+.rb-card-body {
+  padding: 1rem 1.1rem 1.15rem;
+}
+
+.rb-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.rb-title-row h4 {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.rb-note {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin: 0.25rem 0 0.75rem;
+}
+
+.rb-swatches {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.rb-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  flex-wrap: wrap;
+}
+
+.rb-summary-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  margin-top: 0.2rem;
+}
+
+.rb-summary-price strong {
+  font-size: 1.65rem;
+  font-weight: 400;
+}
+
+.rb-summary-compare {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+}
+
+.rb-summary-save {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-amber, #B85A32);
+}
+
+/* 3. Slide-Out Bag Progress, Companion & Gift Note */
+.bag-progress {
+  padding: 0.8rem 0 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.bag-progress-text {
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  margin: 0 0 0.5rem;
+}
+
+.bag-progress-track {
+  height: 3px;
+  background: rgba(28, 25, 23, 0.1);
+  overflow: hidden;
+}
+
+.bag-progress-fill {
+  height: 100%;
+  background: var(--bg-espresso);
+  transition: width 360ms var(--ease-expo);
+}
+
+.bag-companion {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.bag-companion-row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.65rem;
+}
+
+.bag-companion-row img {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+}
+
+.bag-gift-wrap {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.bag-gift-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.bag-gift-field {
+  display: none;
+  margin-top: 0.65rem;
+}
+
+.bag-gift-field.is-open {
+  display: block;
+}
+
+.bag-gift-field textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--ink-primary);
+  resize: vertical;
+}
+
+/* 4. PDP proof strip, what is inside the box, visualizers, and zoom lightbox */
+.pdp-main-frame[data-zoom-trigger] {
+  position: relative;
+  cursor: zoom-in;
+}
+
+.pdp-zoom-hint {
+  position: absolute;
+  bottom: 0.85rem;
+  right: 0.85rem;
+  z-index: 2;
+  padding: 0.3rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgba(246, 242, 235, 0.88);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-hairline);
+  pointer-events: none;
+}
+
+.pdp-proof-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.4rem;
+}
+
+.pdp-proof-strip span {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-secondary);
+}
+
+.pdp-included-box {
+  margin: 1.5rem 0 1.25rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+}
+
+.pdp-included-box ul {
+  margin: 0.65rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.38rem;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.pdp-tactile-card {
+  margin: 1.5rem 0 1rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+}
+
+.pdp-tactile-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+  font-size: 0.7rem;
+}
+
+.pdp-tactile-bar-wrap {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+}
+
+.pdp-loft-layer {
+  padding: 0.55rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  transition: opacity 260ms ease, max-height 260ms ease, transform 260ms ease;
+}
+
+.pdp-loft-layer.p-insert {
+  background: #ECE5DA;
+  opacity: 0.32;
+  text-decoration: line-through;
+}
+
+.pdp-loft-layer.p-insert.is-active {
+  opacity: 1;
+  text-decoration: none;
+  border-color: var(--ink-primary);
+}
+
+.pdp-tactile-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pdp-density-bars {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.pdp-density-row {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+}
+
+.pdp-density-row.is-highlight {
+  color: var(--ink-primary);
+}
+
+.pdp-density-track {
+  height: 7px;
+  background: rgba(28, 25, 23, 0.08);
+}
+
+.pdp-density-fill {
+  height: 100%;
+  background: rgba(28, 25, 23, 0.28);
+}
+
+.pdp-density-fill.is-somneve {
+  background: var(--bg-espresso);
+}
+
+/* Editorial Click-to-Zoom Lightbox */
+.pdp-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba(20, 17, 15, 0.92);
+  backdrop-filter: blur(8px);
+}
+
+.pdp-lightbox.open {
+  display: flex;
+}
+
+.pdp-lightbox-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(246, 242, 235, 0.25);
+  background: transparent;
+  color: var(--ink-on-dark);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.pdp-lightbox-figure {
+  max-width: min(1080px, 94vw);
+  max-height: 88vh;
+  margin: 0;
+  text-align: center;
+}
+
+.pdp-lightbox-figure img {
+  max-width: 100%;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.pdp-lightbox-figure figcaption {
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-on-dark-muted);
+}
+
+@media (max-width: 960px) {
+  .ritual-finder {
+    grid-template-columns: 1fr;
+  }
+  .rb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rb-tier-bar {
+    grid-template-columns: 1fr;
+  }
+  .rb-tier {
+    border-right: none;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+}
+
+@media (max-width: 560px) {
+  .rb-grid {
+    grid-template-columns: 1fr;
+  }
+}

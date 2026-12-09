@@ -901,7 +901,10 @@ function renderBag() {
         </div>
       </div>`
     )
-    .join("") + suiteUpsellHtml();
+    .join("") + bagCompanionHtml() + suiteUpsellHtml() + bagGiftNoteHtml();
+
+  container.insertAdjacentHTML("afterbegin", bagProgressHtml());
+  bindBagEnhancements(container);
 }
 
 function syncMobileBagBar() {
@@ -1455,6 +1458,7 @@ function setCurrency(nextCurrency, announce = true, persist = true) {
   syncShippingCopy();
   applyShipRestrictions();
   renderConcierge();
+  if (typeof window.__somneveRefreshCRO === "function") window.__somneveRefreshCRO();
   renderBag();
   const pdpRoot = document.getElementById("pdp-root");
   if (pdpRoot) updateStickyPDPBar(pdpRoot.dataset.productId);
@@ -1595,6 +1599,7 @@ function initFoundingPanel() {
 window.somneveOnLangChange = function somneveOnLangChange() {
   syncDisplayedPrices();
   syncShippingCopy();
+  if (typeof window.__somneveRefreshCRO === "function") window.__somneveRefreshCRO();
   renderBag();
 };
 
@@ -1639,6 +1644,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollReveals();
   initPDPControls();
   initAmbientVideos();
+  initRitualFinder();
+  initRitualBuilder();
+  initPDPZoomAndVisualizers();
   fetch("/prices.json")
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
@@ -1834,4 +1842,444 @@ function initAmbientVideos() {
       mountSlot(slot);
     }
   });
+}
+
+/* ==========================================================================
+   Luxury Sleep CRO Engine (SWARM-034):
+   1. 15-Second Inline Sleep Ritual Finder
+   2. Interactive Build Your Own Ritual Bundle Builder
+   3. Slide-Out Bag Progress Bar + 1-Click Companion Pairing + Gift Note
+   4. PDP Click-to-Zoom Lightbox + L'Arc Loft Switcher + Nuage Momme Meter
+   ========================================================================== */
+
+function selectionTotals(items, discount = 1) {
+  const parts = items.map((p) => lineAmount(p.id, p.priceEur, 1));
+  const currencies = [...new Set(parts.map((part) => part.currency))];
+  if (currencies.length !== 1) {
+    const lines = items.map((p) => ({ id: p.id, eur: p.priceEur, qty: 1 }));
+    return {
+      rawText: formatLines(lines),
+      finalText: formatLines(lines, discount),
+      saveText: ""
+    };
+  }
+  const currency = currencies[0];
+  const raw = parts.reduce((sum, part) => sum + part.amount, 0);
+  const finalAmount = raw * discount;
+  const save = raw - finalAmount;
+  return {
+    rawText: formatMoney(currency, raw),
+    finalText: formatMoney(currency, finalAmount),
+    saveText: save > 0.004 ? `Save ${formatMoney(currency, save)}` : ""
+  };
+}
+
+function bagProgressHtml() {
+  const cur = state.currency || "EUR";
+  const totalQty = state.bag.reduce((s, i) => s + (i.qty || 1), 0);
+  if (cur === "USD" || cur === "CAD") {
+    const threshold = cur === "USD" ? 500 : 650;
+    const total = state.bag.reduce((s, item) => {
+      const unit = listedAmount(item.id, cur);
+      return s + (unit != null ? unit : item.priceEur) * (item.qty || 1);
+    }, 0);
+    const pct = Math.min(100, Math.round((total / threshold) * 100));
+    const remaining = Math.max(0, threshold - total);
+    const msg = remaining > 0
+      ? `Add ${formatMoney(cur, remaining)} more for complimentary express delivery (${formatMoney(cur, threshold)}+). Duties included.`
+      : `Complimentary express delivery & duties unlocked.`;
+    return `
+      <div class="bag-progress">
+        <p class="bag-progress-text">${msg}</p>
+        <div class="bag-progress-track"><div class="bag-progress-fill" style="width:${pct}%;"></div></div>
+      </div>`;
+  }
+  const hasSuite = state.bag.some((i) => i.id === SUITE_PRODUCT.id);
+  const hasSolis = state.bag.some((i) => i.id === "somneve-solis-lamp");
+  const pct = hasSuite ? 100 : Math.min(100, Math.round((totalQty / 3) * 100));
+  const msg = hasSuite || hasSolis
+    ? "Complimentary express delivery, duties included. Solis and the Complete Suite ship within EMEA only."
+    : "Complimentary express delivery, duties included.";
+  return `
+    <div class="bag-progress">
+      <p class="bag-progress-text">${msg}</p>
+      <div class="bag-progress-track"><div class="bag-progress-fill" style="width:${pct}%;"></div></div>
+    </div>`;
+}
+
+function bagCompanionHtml() {
+  if (!state.bag.length) return "";
+  const inBag = new Set(state.bag.map((i) => i.id));
+  if (inBag.has(SUITE_PRODUCT.id)) return "";
+  const order = marketIsUsOrCa()
+    ? ["somneve-voile-mask", "somneve-nuage-pillowcase", "somneve-larc-pillow"]
+    : ["somneve-voile-mask", "somneve-nuage-pillowcase", "somneve-solis-lamp", "somneve-larc-pillow"];
+  const pickId = order.find((id) => !inBag.has(id));
+  const prod = PRODUCTS.find((p) => p.id === pickId);
+  if (!prod) return "";
+  const finish = state.selectedFinishes[prod.id] || prod.finishes[0];
+  const img = getFinishImage(prod.id, finish, prod.image);
+  return `
+    <div class="bag-companion">
+      <span class="eyebrow">Complete Your Bedside</span>
+      <div class="bag-companion-row">
+        <img src="${resolveImg(img)}" alt="${prod.name}" width="64" height="48" decoding="async" />
+        <div class="bag-companion-info">
+          <div class="font-serif" style="font-size:1rem;line-height:1.2;">${prod.name}</div>
+          <div class="font-mono" style="font-size:0.68rem;color:var(--ink-muted);">${finish} · ${formatPrice(prod.priceEur, prod.id)}</div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" data-bag-companion-add="${prod.id}">+ Add</button>
+      </div>
+    </div>`;
+}
+
+function bagGiftNoteHtml() {
+  const savedNote = loadStored("somneve_gift_note_v1", "");
+  const checked = savedNote ? "checked" : "";
+  const openCls = savedNote ? " is-open" : "";
+  const safeVal = String(savedNote || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  return `
+    <div class="bag-gift-wrap">
+      <label class="bag-gift-toggle">
+        <input type="checkbox" id="bag-gift-checkbox" ${checked} />
+        <span>Add a gift note on the cotton card (complimentary)</span>
+      </label>
+      <div class="bag-gift-field${openCls}" id="bag-gift-field">
+        <textarea id="bag-gift-textarea" rows="2" maxlength="220" placeholder="Write a note for the cotton card.">${safeVal}</textarea>
+      </div>
+    </div>`;
+}
+
+function bindBagEnhancements(container) {
+  container.querySelectorAll("[data-bag-companion-add]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.bagCompanionAdd;
+      addToBag(id, state.selectedFinishes[id], state.selectedSizes[id], false);
+      renderBag();
+    });
+  });
+  const cb = container.querySelector("#bag-gift-checkbox");
+  const field = container.querySelector("#bag-gift-field");
+  const ta = container.querySelector("#bag-gift-textarea");
+  if (cb && field && ta) {
+    cb.addEventListener("change", () => {
+      field.classList.toggle("is-open", cb.checked);
+      if (!cb.checked) {
+        ta.value = "";
+        saveStored("somneve_gift_note_v1", "");
+      } else {
+        ta.focus();
+      }
+    });
+    ta.addEventListener("input", () => {
+      saveStored("somneve_gift_note_v1", ta.value.trim());
+    });
+  }
+}
+
+function initRitualFinder() {
+  const root = document.getElementById("ritual-finder");
+  const resultEl = document.getElementById("ritual-finder-result");
+  if (!root || !resultEl) return;
+
+  const picksState = { posture: "side", focus: "skincare", tone: "Champagne Ivory" };
+
+  function computeRecommendation() {
+    const usCa = marketIsUsOrCa();
+    const tone = picksState.tone;
+    const ids = [];
+    let title = "The Side-Sleeper Silk Ritual";
+    let why = "Contoured for side sleepers, with less pressure on your cheek, and a 30-momme silk cover.";
+
+    if (picksState.focus === "light" && !usCa) {
+      ids.push("somneve-solis-lamp", "somneve-nuage-pillowcase");
+      if (picksState.posture === "side") ids.unshift("somneve-larc-pillow");
+      title = "The Amber Light and Silk Edit";
+      why = "Pure 670 nm amber light with 0.0% blue light, paired with 130 GSM mulberry silk.";
+    } else if (picksState.focus === "lashes") {
+      ids.push("somneve-voile-mask", "somneve-nuage-pillowcase");
+      if (picksState.posture !== "back") ids.unshift("somneve-larc-pillow");
+      title = "The Zero-Lash Blackout Ritual";
+      why = "12 mm soft domes leave room to blink without touching lashes, with 4 mm slim sides for side sleepers.";
+    } else if (picksState.focus === "hair") {
+      ids.push("somneve-nuage-pillowcase", "somneve-voile-mask");
+      if (picksState.posture === "side") ids.unshift("somneve-larc-pillow");
+      title = "The 30-Momme Silk Edit";
+      why = "At 130 GSM, 30-momme silk holds 36% more silk fiber than standard 22-momme and glides smoothly over hair and evening skincare.";
+    } else {
+      ids.push("somneve-larc-pillow", "somneve-nuage-pillowcase");
+      if (!usCa && picksState.posture === "combo") ids.push("somneve-voile-mask");
+      title = picksState.posture === "back" ? "The Silk and Support Edit" : "The Side-Sleeper Silk Ritual";
+      why = "Contoured CertiPUR-EU support with bilateral cheek cradles, wrapped in OEKO-TEX Class I 30-momme silk.";
+    }
+
+    const items = ids.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
+    const discount = items.length >= 3 ? 0.88 : 1;
+    const totals = selectionTotals(items, discount);
+    const includesSolis = items.some((p) => p.id === "somneve-solis-lamp");
+    const finishFor = (p) => {
+      if (p.finishes.includes(tone)) return tone;
+      if (tone === "Alabaster" && p.finishes.includes("Champagne Ivory")) return "Champagne Ivory";
+      return p.finishes[0];
+    };
+
+    const offerLabel = items.length >= 3
+      ? (includesSolis ? "3-Piece Ritual (12% off, ships within EMEA only)" : "3-Piece Ritual (12% off)")
+      : "Tailored Pairing";
+
+    resultEl.innerHTML = `
+      <p class="eyebrow">Your Tailored Recommendation</p>
+      <h4 class="rf-res-title">${title}</h4>
+      <p class="rf-res-why">${why}</p>
+      <div class="rf-res-list">
+        ${items
+          .map((p) => {
+            const fin = finishFor(p);
+            const img = getFinishImage(p.id, fin, p.image);
+            return `
+              <div class="rf-res-item">
+                <img src="${resolveImg(img)}" alt="${p.name} in ${fin}" width="72" height="54" decoding="async" />
+                <div>
+                  <a href="products/${p.slug}" class="rf-res-name">${p.name}</a>
+                  <span class="rf-res-meta">${fin}</span>
+                </div>
+                <span class="font-mono rf-res-price">${formatPrice(p.priceEur, p.id)}</span>
+              </div>`;
+          })
+          .join("")}
+      </div>
+      <div class="rf-res-footer">
+        <div class="rf-res-total-row">
+          <span class="eyebrow">${offerLabel}</span>
+          <span class="font-mono">
+            <strong>${totals.finalText}</strong>
+            ${discount < 1 ? `<span class="rf-res-compare">${totals.rawText}</span>` : ""}
+          </span>
+        </div>
+        <button type="button" class="btn btn-primary" id="rf-add-all-btn" style="width:100%;">Add Recommended Ritual to Bag</button>
+      </div>`;
+
+    document.getElementById("rf-add-all-btn")?.addEventListener("click", () => {
+      items.forEach((p) => addToBag(p.id, finishFor(p), p.defaultSize, false));
+      openBag();
+    });
+  }
+
+  root.querySelectorAll("[data-rf-step]").forEach((group) => {
+    const step = group.dataset.rfStep;
+    group.addEventListener("click", (e) => {
+      const btn = e.target.closest(".rf-pill");
+      if (!btn) return;
+      picksState[step] = btn.dataset.rfVal;
+      group.querySelectorAll(".rf-pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      computeRecommendation();
+    });
+  });
+
+  computeRecommendation();
+  window.__somneveRefreshFinder = computeRecommendation;
+}
+
+function initRitualBuilder() {
+  const grid = document.getElementById("rb-grid");
+  if (!grid) return;
+
+  const selected = new Set(["somneve-larc-pillow", "somneve-nuage-pillowcase", "somneve-voile-mask"]);
+  const finishes = {
+    "somneve-larc-pillow": "Champagne Ivory",
+    "somneve-nuage-pillowcase": "Champagne Ivory",
+    "somneve-voile-mask": "Espresso Taupe",
+    "somneve-solis-lamp": "Travertine & Brushed Brass"
+  };
+
+  function renderBuilder() {
+    const usCa = marketIsUsOrCa();
+    if (usCa && selected.has("somneve-solis-lamp")) selected.delete("somneve-solis-lamp");
+
+    grid.querySelectorAll(".rb-card").forEach((card) => {
+      const id = card.dataset.rbId;
+      const isEmeaBlocked = usCa && card.dataset.rbEmeaOnly === "true";
+      const isOn = selected.has(id);
+      card.classList.toggle("is-selected", isOn);
+      card.classList.toggle("is-disabled", isEmeaBlocked);
+      const btn = card.querySelector("[data-rb-toggle]");
+      if (btn) {
+        btn.disabled = isEmeaBlocked;
+        btn.setAttribute("aria-pressed", isOn ? "true" : "false");
+        btn.textContent = isEmeaBlocked ? "EMEA only" : isOn ? "Included ✓" : "+ Add";
+      }
+    });
+
+    const count = selected.size;
+    document.querySelectorAll("[data-rb-tier]").forEach((el) => {
+      const t = Number(el.dataset.rbTier);
+      el.classList.toggle("active", (t === 4 && count === 4) || (t === 3 && count === 3) || (t === 2 && count === 2));
+    });
+
+    const tier4 = document.querySelector("[data-rb-tier='4']");
+    if (tier4) {
+      if (usCa) {
+        tier4.innerHTML = "<strong>All 4 (Suite)</strong> · EMEA only";
+      } else {
+        const suiteCur = SUITE_SAVE[state.currency] != null ? state.currency : "EUR";
+        tier4.innerHTML = `<strong>All 4 (Suite)</strong> · Save ${formatMoney(suiteCur, SUITE_SAVE[suiteCur])} · EMEA only`;
+      }
+    }
+
+    const tierEl = document.getElementById("rb-summary-tier");
+    const totalEl = document.getElementById("rb-summary-total");
+    const compareEl = document.getElementById("rb-summary-compare");
+    const saveEl = document.getElementById("rb-summary-save");
+    const addBtn = document.getElementById("rb-add-btn");
+
+    const items = Array.from(selected).map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
+    if (!items.length) {
+      if (tierEl) tierEl.textContent = "Select at least 2 pieces to build your ritual";
+      if (totalEl) totalEl.textContent = formatMoney(state.currency || "EUR", 0);
+      if (compareEl) compareEl.textContent = "";
+      if (saveEl) saveEl.textContent = "";
+      if (addBtn) addBtn.disabled = true;
+      return;
+    }
+
+    if (addBtn) addBtn.disabled = false;
+    const includesSolis = items.some((p) => p.id === "somneve-solis-lamp");
+
+    if (count === 4 && !usCa) {
+      const cur = SUITE_SAVE[state.currency] != null ? state.currency : "EUR";
+      if (tierEl) tierEl.textContent = "Complete Night Ritual Suite · Linen trunk included · EMEA only";
+      if (totalEl) totalEl.textContent = formatPrice(SUITE_PRODUCT.priceEur, SUITE_PRODUCT.id);
+      if (compareEl) compareEl.textContent = formatMoney(cur, SUITE_COMPARE[cur]);
+      if (saveEl) saveEl.textContent = `Save ${formatMoney(cur, SUITE_SAVE[cur])}`;
+    } else if (count >= 3) {
+      const totals = selectionTotals(items, 0.88);
+      const shipNote = includesSolis ? " · Ships within EMEA only" : "";
+      if (tierEl) tierEl.textContent = `${count}-Piece Ritual · 12% off${shipNote}`;
+      if (totalEl) totalEl.textContent = totals.finalText;
+      if (compareEl) compareEl.textContent = totals.rawText;
+      if (saveEl) saveEl.textContent = totals.saveText;
+    } else {
+      if (tierEl) tierEl.textContent = count === 2 ? "2-Piece Pairing" : "1 piece selected · Add 2 more for 12% off";
+      const totals = selectionTotals(items, 1);
+      if (totalEl) totalEl.textContent = totals.finalText;
+      if (compareEl) compareEl.textContent = "";
+      if (saveEl) saveEl.textContent = "";
+    }
+  }
+
+  grid.addEventListener("click", (e) => {
+    const toggleBtn = e.target.closest("[data-rb-toggle]");
+    if (toggleBtn && !toggleBtn.disabled) {
+      const id = toggleBtn.dataset.rbToggle;
+      if (selected.has(id)) selected.delete(id);
+      else selected.add(id);
+      renderBuilder();
+      return;
+    }
+    const sw = e.target.closest("[data-rb-finish]");
+    if (sw) {
+      const id = sw.dataset.rbFor;
+      const fin = sw.dataset.rbFinish;
+      finishes[id] = fin;
+      const card = sw.closest(".rb-card");
+      card.querySelectorAll(".swatch-btn").forEach((s) => s.classList.remove("active"));
+      sw.classList.add("active");
+      const thumb = card.querySelector(".rb-thumb");
+      const media = getFinishMedia(id, fin);
+      if (thumb && media) {
+        thumb.src = `${media.base}-640.jpg`;
+        thumb.alt = media.alt;
+      }
+    }
+  });
+
+  document.getElementById("rb-add-btn")?.addEventListener("click", () => {
+    const usCa = marketIsUsOrCa();
+    if (selected.size === 4 && !usCa) {
+      const suiteFin = finishes["somneve-larc-pillow"] === "Espresso Taupe"
+        ? "Espresso Taupe & Travertine Trunk"
+        : "Champagne Ivory & Travertine Trunk";
+      addToBag(SUITE_PRODUCT.id, suiteFin, state.selectedSizes[SUITE_PRODUCT.id], false);
+    } else {
+      Array.from(selected).forEach((id) => {
+        const prod = PRODUCTS.find((p) => p.id === id);
+        if (prod) addToBag(id, finishes[id] || prod.finishes[0], state.selectedSizes[id] || prod.defaultSize, false);
+      });
+    }
+    openBag();
+  });
+
+  renderBuilder();
+  window.__somneveRefreshBuilder = renderBuilder;
+}
+
+window.__somneveRefreshCRO = function __somneveRefreshCRO() {
+  if (typeof window.__somneveRefreshFinder === "function") window.__somneveRefreshFinder();
+  if (typeof window.__somneveRefreshBuilder === "function") window.__somneveRefreshBuilder();
+};
+
+function initPDPZoomAndVisualizers() {
+  // 1. Click-to-zoom editorial lightbox on PDP main image
+  const zoomFrame = document.querySelector("[data-zoom-trigger]");
+  const mainImg = document.getElementById("pdp-main-img");
+  if (zoomFrame && mainImg) {
+    zoomFrame.addEventListener("click", () => {
+      let lb = document.getElementById("pdp-lightbox");
+      if (!lb) {
+        lb = document.createElement("div");
+        lb.id = "pdp-lightbox";
+        lb.className = "pdp-lightbox";
+        lb.setAttribute("role", "dialog");
+        lb.setAttribute("aria-modal", "true");
+        lb.setAttribute("aria-label", "Inspect product image");
+        lb.innerHTML = `
+          <button type="button" class="pdp-lightbox-close" aria-label="Close zoom">×</button>
+          <figure class="pdp-lightbox-figure">
+            <img id="pdp-lightbox-img" src="" alt="" />
+            <figcaption id="pdp-lightbox-cap"></figcaption>
+          </figure>`;
+        document.body.appendChild(lb);
+        const closeLb = () => {
+          lb.classList.remove("open");
+          document.body.classList.remove("no-scroll");
+        };
+        lb.querySelector(".pdp-lightbox-close").addEventListener("click", closeLb);
+        lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && lb.classList.contains("open")) closeLb();
+        });
+      }
+      const highRes = (mainImg.currentSrc || mainImg.src || "").replace(/-(320|640|960)\.jpg$/, "-1152.jpg");
+      const lbImg = document.getElementById("pdp-lightbox-img");
+      const lbCap = document.getElementById("pdp-lightbox-cap");
+      if (lbImg) {
+        lbImg.src = highRes || mainImg.src;
+        lbImg.alt = mainImg.alt || "";
+      }
+      if (lbCap) lbCap.textContent = mainImg.alt || "";
+      lb.classList.add("open");
+      document.body.classList.add("no-scroll");
+    });
+  }
+
+  // 2. L'Arc 11.5 cm vs 10.0 cm Height Layer Switcher
+  const heightCard = document.getElementById("larc-height-card");
+  if (heightCard) {
+    const insertEl = document.getElementById("larc-insert-layer");
+    const readout = document.getElementById("larc-height-readout");
+    heightCard.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-larc-loft]");
+      if (!btn) return;
+      heightCard.querySelectorAll("[data-larc-loft]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const low = btn.dataset.larcLoft === "low";
+      if (insertEl) insertEl.classList.toggle("is-active", !low);
+      if (readout) {
+        readout.textContent = low
+          ? "10.0 cm Low Profile (insert removed)"
+          : "11.5 cm Standard Side-Sleeper Loft";
+      }
+    });
+  }
 }
