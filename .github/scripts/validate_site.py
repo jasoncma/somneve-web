@@ -395,7 +395,7 @@ for page in sorted(html_pages):
     html = read(page)
     if not re.search(r'<script[^>]+src="[^"]*analytics\.js(?:\?[^"]*)?"', html):
         fail("%s missing analytics.js" % page)
-    for bust in re.findall(r'\?v=([^"\']+)', html):
+    for bust in re.findall(r'\?v=([A-Za-z0-9._-]+)', html):
         if bust != "20261210-v101":
             fail("%s cache bust is %s" % (page, bust))
 

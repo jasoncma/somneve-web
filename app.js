@@ -2141,10 +2141,12 @@ function initAmbientVideos() {
     video.loop = true;
     video.autoplay = true;
     video.playsInline = true;
+    video.controls = false;
     video.setAttribute("muted", "");
     video.setAttribute("autoplay", "");
     video.setAttribute("playsinline", "");
     video.setAttribute("loop", "");
+    video.removeAttribute("controls");
     video.preload = "metadata";
     if (slot.dataset.poster) video.poster = slot.dataset.poster;
     const webm = slot.dataset.ambientWebm;
