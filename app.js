@@ -921,6 +921,44 @@ function openReachMe(country) {
   window.location.href = "/#founding-edition";
 }
 
+function cleanInterest(value) {
+  const raw = String(value || "").trim();
+  return /^[a-z0-9_]+$/.test(raw) ? raw : "";
+}
+
+function applyWaitlistInterest(interest) {
+  const form = document.getElementById("waitlist-form");
+  const value = cleanInterest(interest);
+  if (!form || !value) return false;
+  let hidden = form.querySelector('input[type="hidden"][name="interest"]');
+  if (!hidden) {
+    hidden = document.createElement("input");
+    hidden.type = "hidden";
+    hidden.name = "interest";
+    hidden.id = "waitlist-interest";
+    form.appendChild(hidden);
+  }
+  hidden.value = value;
+  const note = document.getElementById("waitlist-interest-note");
+  if (note) {
+    note.hidden = false;
+    note.textContent = "interest=" + value;
+  }
+  return true;
+}
+
+function openWaitlistInterest(interest) {
+  const form = document.getElementById("waitlist-form");
+  if (!applyWaitlistInterest(interest) || !form) {
+    window.location.href = "/#founding-edition";
+    return;
+  }
+  const section = document.getElementById("founding-edition") || form;
+  section.scrollIntoView({ behavior: "smooth", block: "start" });
+  const email = document.getElementById("waitlist-email");
+  if (email) email.focus({ preventScroll: true });
+}
+
 function consumeNotifyIntent() {
   let code = "";
   try {
@@ -1886,6 +1924,13 @@ document.addEventListener("DOMContentLoaded", () => {
   fillUtmInputs(document.getElementById("waitlist-form"));
   consumeNotifyIntent();
   document.addEventListener("click", (e) => {
+    const interestLink = e.target.closest("[data-waitlist-interest]");
+    if (interestLink) {
+      e.preventDefault();
+      e.stopPropagation();
+      openWaitlistInterest(interestLink.getAttribute("data-waitlist-interest"));
+      return;
+    }
     const btn = e.target.closest("[data-reach-me]");
     if (!btn) return;
     e.preventDefault();
@@ -2004,13 +2049,28 @@ document.addEventListener("DOMContentLoaded", () => {
       const regionSelect = document.getElementById("waitlist-region");
       const button = waitlistForm.querySelector('button[type="submit"]');
       const countryInput = waitlistForm.querySelector('input[name="country"]');
-      const ok = await submitLead({
+      const interestInput = waitlistForm.querySelector('input[name="interest"]');
+      const interest = cleanInterest(interestInput ? interestInput.value : "");
+      const payload = {
         email: emailInput.value.trim(),
         region: regionSelect.value,
         country: countryInput ? countryInput.value : "",
         source: "founding-edition-waitlist"
-      }, button);
+      };
+      if (interest) {
+        payload.interest = interest;
+        payload.items = ["interest=" + interest];
+      }
+      const ok = await submitLead(payload, button);
       if (ok) emailInput.value = "";
+      if (ok && interestInput) {
+        interestInput.value = "";
+        const note = document.getElementById("waitlist-interest-note");
+        if (note) {
+          note.hidden = true;
+          note.textContent = "";
+        }
+      }
     });
   }
 

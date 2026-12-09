@@ -3335,6 +3335,62 @@ body.no-scroll {
   width: 100%;
 }
 
+.product-card.is-coming-soon .product-tagline,
+.product-card.is-coming-soon .product-actions {
+  display: grid;
+}
+
+.product-card.is-coming-soon .product-actions {
+  grid-template-columns: 1fr;
+  margin-top: 0.85rem;
+}
+
+.product-card.is-coming-soon .product-actions .btn {
+  width: 100%;
+  white-space: normal;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-align: center;
+  position: relative;
+  z-index: 3;
+}
+
+.coming-soon-section {
+  background-color: var(--bg-travertine);
+  padding-top: 0;
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+}
+
+.coming-soon-section .product-grid-gallery {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.coming-soon-section .product-card {
+  grid-column: 2;
+}
+
+@media (max-width: 1120px) {
+  .coming-soon-section .product-grid-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coming-soon-section .product-card {
+    grid-column: 2;
+  }
+}
+
+.product-card.is-coming-soon .product-image-wrap img {
+  filter: saturate(0.78);
+}
+
+.waitlist-interest-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
 /* 3-Photo Visual Proof Triptych */
 .proof-triptych {
   display: grid;

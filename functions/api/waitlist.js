@@ -28,6 +28,11 @@ function clip(value, max) {
   return String(value ?? "").trim().slice(0, max);
 }
 
+function cleanInterest(value) {
+  const raw = clip(value, 40);
+  return /^[a-z0-9_]+$/.test(raw) ? raw : "";
+}
+
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 const UTM_MAX = 100;
 
@@ -91,6 +96,7 @@ function klaviyoProperties(record) {
     reserved_items: record.items
   };
   if (record.country) properties.country = record.country;
+  if (record.interest) properties.interest = record.interest;
   for (const key of UTM_KEYS) {
     if (record[key]) properties[key] = record[key];
   }
@@ -308,6 +314,7 @@ function htmlResponse(status, title, message, submission, retry) {
   const form = retry
     ? `<form method="post" action="/api/waitlist" class="underline-form">
          <input type="hidden" name="source" value="${source}" />
+         <input type="hidden" name="interest" value="${escapeHtml(submission.interest || "")}" />
          ${utmInputs}
          <div class="underline-field">
            <label for="retry-email">Email Address</label>
@@ -385,6 +392,7 @@ async function readSubmission(request) {
       region: body.region,
       country: body.country,
       source: body.source,
+      interest: body.interest,
       items,
       utm: readUtmFields(body)
     };
@@ -404,6 +412,7 @@ async function readSubmission(request) {
     const region = form.get("region");
     const country = form.get("country");
     const source = form.get("source");
+    const interest = form.get("interest");
     const utm = {};
     for (const key of UTM_KEYS) {
       const field = form.get(key);
@@ -415,6 +424,7 @@ async function readSubmission(request) {
       region: typeof region === "string" ? region : "",
       country: typeof country === "string" ? country : "",
       source: typeof source === "string" && source ? source : "founding-edition-waitlist",
+      interest: typeof interest === "string" ? interest : "",
       items: [],
       utm
     };
@@ -430,6 +440,7 @@ function normalize(submission) {
     region: clip(submission.region || "EU", 40) || "EU",
     country: /^[A-Za-z]{2}$/.test(clip(submission.country || "", 2)) ? clip(submission.country, 2).toUpperCase() : "",
     source: clip(submission.source || "waitlist", 80).replace(/[\r\n]/g, "") || "waitlist",
+    interest: cleanInterest(submission.interest),
     items: submission.items || []
   };
 }
@@ -458,6 +469,7 @@ export async function onRequestPost(context) {
       ...submission.utm
     };
     if (submission.country) record.country = submission.country;
+    if (submission.interest) record.interest = submission.interest;
     await saveLead(env, record);
     return reply(submission.kind, 200, { ok: true, message: SUCCESS_COPY }, submission, false);
   } catch (err) {

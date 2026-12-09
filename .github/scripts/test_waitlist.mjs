@@ -378,6 +378,50 @@ test("subscribe rejection is still a failure after profile import succeeds", asy
   assert.equal((await res.json()).ok, false);
 });
 
+test("interest=silk_bed_set is stored from JSON and from the form", async () => {
+  let stored = "";
+  globalThis.fetch = async () => new Response("{}", { status: 202 });
+  const jsonRes = await post(jsonRequest({
+    email: "guest@example.com",
+    region: "PT",
+    source: "founding-edition-waitlist",
+    interest: "silk_bed_set",
+    items: ["interest=silk_bed_set"]
+  }), {
+    KLAVIYO_API_KEY: SECRET,
+    KLAVIYO_LIST_ID: "LIST123",
+    WAITLIST_KV: {
+      put: async (_key, value) => {
+        stored = value;
+      }
+    }
+  });
+  assert.equal(jsonRes.status, 200);
+  let record = JSON.parse(stored);
+  assert.equal(record.interest, "silk_bed_set");
+  assert.deepEqual(record.items, ["interest=silk_bed_set"]);
+
+  stored = "";
+  globalThis.fetch = async () => {
+    throw new Error("klaviyo should not be called");
+  };
+  const formRes = await post(formRequest({
+    email: "guest@example.com",
+    region: "PT",
+    source: "founding-edition-waitlist",
+    interest: "silk_bed_set"
+  }), {
+    WAITLIST_KV: {
+      put: async (_key, value) => {
+        stored = value;
+      }
+    }
+  });
+  assert.equal(formRes.status, 200);
+  record = JSON.parse(stored);
+  assert.equal(record.interest, "silk_bed_set");
+});
+
 test("form POST stores UTM fields from the hidden inputs", async () => {
   let stored = "";
   globalThis.fetch = async () => {
