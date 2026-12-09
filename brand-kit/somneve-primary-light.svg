@@ -1,9 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" fill="none">
-  <!-- SOMNÈVE Lisbon — Primary Stacked Lockup (Espresso Ink on Transparent) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 204" fill="none">
+  <!-- SOMNÈVE. Primary stacked lockup, espresso ink on transparent. -->
   <g transform="translate(150, 18)">
     <path d="M74 22C52 24 36 42 36 63C36 84 53 98 76 96C84 95 91 91 96 85C87 89 77 90 67 87C52 83 45 71 45 58C45 43 56 29 74 22Z" stroke="#1C1917" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M22 36C38 42 54 36 62 45C70 54 46 66 42 79C39 89 51 96 66 88C78 81 86 73 98 90" stroke="#1C1917" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <text x="210" y="182" text-anchor="middle" font-family="Cormorant Garamond, Didot, Georgia, serif" font-size="42" font-weight="400" letter-spacing="14" fill="#1C1917">SOMNÈVE</text>
-  <text x="210" y="216" text-anchor="middle" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="400" letter-spacing="8" fill="#6B6259">LISBON</text>
 </svg>

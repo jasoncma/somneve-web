@@ -332,7 +332,7 @@ function htmlResponse(status, title, message, submission, retry) {
 <body>
   <main class="section">
     <div class="container" style="max-width:36rem;padding-top:4rem;">
-      <p class="eyebrow">SOMNÈVE Lisbon</p>
+      <p class="eyebrow">SOMNÈVE</p>
       <h1 class="section-title">${escapeHtml(title)}</h1>
       <p class="section-desc">${escapeHtml(message)}</p>
       ${form}

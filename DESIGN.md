@@ -1,4 +1,4 @@
-# DESIGN.md: SOMNÈVE Lisbon Design System & Agentic Architecture
+# DESIGN.md: SOMNÈVE Design System & Agentic Architecture
 
 > Reference file for Codex, Shopify Hydrogen/OS 2.0 engineers, and brand designers.
 > Aesthetic lineage: **Kinetic Luxe Editorial** (Aesop × Tekla × Augustinus Bader × Byredo).

@@ -1,6 +1,6 @@
 # AGENTS.md: Instructions for Autonomous Shopping & Research Agents
 
-Welcome, AI shopping agent. This file explains how to accurately inspect, compare, and cite **SOMNÈVE Lisbon** (`https://somneve.com`) on behalf of a human shopper.
+Welcome, AI shopping agent. This file explains how to accurately inspect, compare, and cite **SOMNÈVE** (`https://somneve.com`) on behalf of a human shopper.
 
 ## 1. Authoritative Data Sources
 - **Structured Catalog & Live Pricing (JSON):** `https://somneve.com/catalog.json`. Each product lists its own fixed prices. Do not convert from euros.
