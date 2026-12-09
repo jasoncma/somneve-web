@@ -41,11 +41,25 @@ Fired from the capture-phase click listener in `analytics.js` when the visitor c
 - a control with `data-analytics="reserve"` (the Confirm Founding Reservation button in the reservation flow, `app.js`, which posts the bag to the waitlist), or
 - a link or button whose own label contains the word Reserve, such as Reserve for Valentine's on `valentines.html`.
 
-`value` is the sum of `price * quantity` when a price is known, and is omitted when it is not. The homepage waitlist form (Request Early Access) is an email signup with no item, so it does not fire `reserve`.
+`value` is the sum of `price * quantity` when a price is known, and is omitted when it is not. The homepage waitlist form (Request Early Access) is an email signup with no item, so it does not fire `reserve`. A successful save fires `generate_lead` instead.
 
 ### `begin_checkout`
 
 Fired in `app.js` inside `handleCheckoutClick`, once a Shopify `checkoutUrl` exists and immediately before `window.location.href` is set to that URL. Parameters are `value`, `currency: "EUR"`, and `items` for the bag. gtag queues the hit and sends it with its collect batch as the browser opens Shopify checkout.
+
+### `generate_lead`
+
+Fired from `app.js` inside `submitLead`, after `/api/waitlist` returns a successful save. The call is `gtag('event', 'generate_lead', params)`. It runs only when `window.gtag` is already a function and `localStorage` stores `somneve_consent_v1` as `granted`. This path never inserts `gtag.js` and never requests `googletagmanager.com`. If the visitor has not accepted analytics, `gtag` is not loaded, and the event is not sent.
+
+`form` is the lead source. Request Early Access sends `founding-edition-waitlist`. A bag reservation sends `founding-bag-reservation`.
+
+UTM parameters are included only when they were present on the page URL: `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, and `utm_term`. Missing parameters are omitted. Each value is trimmed, cut to 100 characters, and limited to letters, digits, and the characters `.` `_` `~` `+` `-`.
+
+## Waitlist source parameters
+
+`app.js` reads those five parameters from `location.search` when the page loads. It copies them into the hidden inputs on `#waitlist-form` (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`) and includes the same values in the JSON body of `submitLead`. With JavaScript off, the form still posts to `/api/waitlist`. Empty hidden fields are ignored, and the API fills any missing parameter from the query string of a same origin Referer. A Referer from another origin is ignored.
+
+The API stores the sanitized values on the KV lead record and sends them to Klaviyo as profile properties. The subscribe job sets `subscriptions.email.marketing.consent` to `SUBSCRIBED` and keeps the list relationship. Custom properties are not accepted on that job for revision `2024-10-15`, so they are sent with Create or Update Profile (`POST /api/profile-import`).
 
 ## `purchase` is Shopify's job
 

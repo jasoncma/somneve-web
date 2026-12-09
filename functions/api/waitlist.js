@@ -28,6 +28,74 @@ function clip(value, max) {
   return String(value ?? "").trim().slice(0, max);
 }
 
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+const UTM_MAX = 100;
+
+function sanitizeUtm(value) {
+  if (typeof value !== "string") return "";
+  return value.trim().replace(/[^A-Za-z0-9._~+-]/g, "").slice(0, UTM_MAX);
+}
+
+function utmFromSameOriginReferer(request) {
+  const header = request && request.headers ? request.headers.get("referer") : "";
+  if (!header) return {};
+  let referer;
+  let target;
+  try {
+    referer = new URL(header);
+    target = new URL(request.url);
+  } catch {
+    return {};
+  }
+  if (referer.origin !== target.origin) return {};
+  const utm = {};
+  for (const key of UTM_KEYS) {
+    const value = sanitizeUtm(referer.searchParams.get(key));
+    if (value) utm[key] = value;
+  }
+  return utm;
+}
+
+function resolveUtm(rawUtm, request) {
+  const provided = rawUtm && typeof rawUtm === "object" ? rawUtm : {};
+  const fallback = utmFromSameOriginReferer(request);
+  const utm = {};
+  for (const key of UTM_KEYS) {
+    const value = sanitizeUtm(provided[key]) || fallback[key] || "";
+    if (value) utm[key] = value;
+  }
+  return utm;
+}
+
+function readUtmFields(source) {
+  const utm = {};
+  if (!source || typeof source !== "object") return utm;
+  for (const key of UTM_KEYS) {
+    if (Object.prototype.hasOwnProperty.call(source, key)) utm[key] = source[key];
+  }
+  return utm;
+}
+
+function klaviyoHeaders(env) {
+  return {
+    Authorization: `Klaviyo-API-Key ${env.KLAVIYO_API_KEY}`,
+    "Content-Type": "application/json",
+    revision: "2024-10-15"
+  };
+}
+
+function klaviyoProperties(record) {
+  const properties = {
+    region: record.region,
+    source: record.source,
+    reserved_items: record.items
+  };
+  for (const key of UTM_KEYS) {
+    if (record[key]) properties[key] = record[key];
+  }
+  return properties;
+}
+
 function escapeHtml(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -112,14 +180,25 @@ async function saveLead(env, record) {
   if (env.KLAVIYO_API_KEY && env.KLAVIYO_LIST_ID) {
     jobs.push({
       channel: "klaviyo",
-      run: () =>
-        postJson("https://a.klaviyo.com/api/profile-subscription-bulk-create-jobs/", "klaviyo", {
+      run: async () => {
+        // Revision 2024-10-15 cannot set custom properties on Subscribe Profiles.
+        // Create or Update Profile (POST /api/profile-import) carries them.
+        await postJson("https://a.klaviyo.com/api/profile-import/", "klaviyo", {
           method: "POST",
-          headers: {
-            Authorization: `Klaviyo-API-Key ${env.KLAVIYO_API_KEY}`,
-            "Content-Type": "application/json",
-            revision: "2024-10-15"
-          },
+          headers: klaviyoHeaders(env),
+          body: JSON.stringify({
+            data: {
+              type: "profile",
+              attributes: {
+                email: record.email,
+                properties: klaviyoProperties(record)
+              }
+            }
+          })
+        });
+        await postJson("https://a.klaviyo.com/api/profile-subscription-bulk-create-jobs/", "klaviyo", {
+          method: "POST",
+          headers: klaviyoHeaders(env),
           body: JSON.stringify({
             data: {
               type: "profile-subscription-bulk-create-job",
@@ -130,10 +209,12 @@ async function saveLead(env, record) {
                       type: "profile",
                       attributes: {
                         email: record.email,
-                        properties: {
-                          region: record.region,
-                          source: record.source,
-                          reserved_items: record.items
+                        subscriptions: {
+                          email: {
+                            marketing: {
+                              consent: "SUBSCRIBED"
+                            }
+                          }
                         }
                       }
                     }
@@ -145,7 +226,8 @@ async function saveLead(env, record) {
               }
             }
           })
-        })
+        });
+      }
     });
   }
 
@@ -218,9 +300,14 @@ function htmlResponse(status, title, message, submission, retry) {
     })
   ].join("");
 
+  const utm = submission.utm || {};
+  const utmInputs = UTM_KEYS.map((key) => {
+    return `<input type="hidden" name="${key}" value="${escapeHtml(utm[key] || "")}" />`;
+  }).join("");
   const form = retry
     ? `<form method="post" action="/api/waitlist" class="underline-form">
          <input type="hidden" name="source" value="${source}" />
+         ${utmInputs}
          <div class="underline-field">
            <label for="retry-email">Email Address</label>
            <input id="retry-email" name="email" type="email" required autocomplete="email" value="${email}" />
@@ -296,7 +383,8 @@ async function readSubmission(request) {
       email: body.email,
       region: body.region,
       source: body.source,
-      items
+      items,
+      utm: readUtmFields(body)
     };
   }
 
@@ -313,12 +401,18 @@ async function readSubmission(request) {
     const email = form.get("email");
     const region = form.get("region");
     const source = form.get("source");
+    const utm = {};
+    for (const key of UTM_KEYS) {
+      const field = form.get(key);
+      if (typeof field === "string") utm[key] = field;
+    }
     return {
       kind: "form",
       email: typeof email === "string" ? email : "",
       region: typeof region === "string" ? region : "",
       source: typeof source === "string" && source ? source : "founding-edition-waitlist",
-      items: []
+      items: [],
+      utm
     };
   }
 
@@ -345,6 +439,7 @@ export async function onRequestPost(context) {
       return reply("json", 415, { ok: false, error: ERROR_COPY }, submission, false);
     }
     submission = normalize(raw);
+    submission.utm = resolveUtm(raw.utm, context.request);
     if (raw.invalid || !submission.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(submission.email)) {
       return reply(submission.kind, 400, { ok: false, error: INVALID_EMAIL }, submission, true);
     }
@@ -354,7 +449,8 @@ export async function onRequestPost(context) {
       region: submission.region,
       source: submission.source,
       items: submission.items,
-      createdAt: new Date().toISOString()
+      createdAt: new Date().toISOString(),
+      ...submission.utm
     };
     await saveLead(env, record);
     return reply(submission.kind, 200, { ok: true, message: SUCCESS_COPY }, submission, false);
