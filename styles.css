@@ -3554,8 +3554,32 @@ body.no-scroll {
   border-top: 1px solid var(--border-hairline);
 }
 
-.market-prices {
-  display: none;
+.product-price-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  flex: 0 0 auto;
+  max-width: 16rem;
+  text-align: right;
+}
+
+.pdp-price-bar .product-price-block,
+.suite-price-row .product-price-block {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.price-tax {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}
+
+.suite-feature .price-tax {
+  color: var(--ink-on-dark-muted);
 }
 
 .emea-only-note {
@@ -3782,7 +3806,7 @@ html.founding-bar-dismissed .founding-bar {
 [dir="rtl"] .suite-price,
 [dir="rtl"] .suite-compare,
 [dir="rtl"] #bag-subtotal,
-[dir="rtl"] .market-prices {
+[dir="rtl"] .price-tax {
   direction: ltr;
   unicode-bidi: isolate;
 }

@@ -108,7 +108,7 @@
       "SMV-RIT-ALL-05"
     ],
     "price_list": "https://somneve.com/prices.json",
-    "pricing_note": "Each product lists its own fixed price_eur, price_gbp and price_aed. Products that ship to the United States and Canada also list price_usd and price_cad. Do not convert from euros.",
+    "pricing_note": "Each product lists one fixed price_eur. The site localizes the displayed price by region from the fixed amounts in prices.json. Do not convert from euros.",
     "usd_cad_prices": "estimate, final after supply gates 8 Jan 2027"
   },
   "products": [
@@ -191,11 +191,7 @@
         "CA"
       ],
       "ship_note": "Duties and taxes are included. Shipping USD 59 to the United States, CAD 79 to Canada. Free on orders from USD 500 or CAD 650. Duties and taxes included.",
-      "price_usd": 375,
-      "price_cad": 495,
-      "price_note": "estimate, final after supply gates 8 Jan 2027",
-      "price_gbp": 215,
-      "price_aed": 1000
+      "price_note": "estimate, final after supply gates 8 Jan 2027"
     },
     {
       "id": "somneve-nuage-pillowcase",
@@ -278,11 +274,7 @@
         "CA"
       ],
       "ship_note": "Duties and taxes are included. Shipping USD 59 to the United States, CAD 79 to Canada. Free on orders from USD 500 or CAD 650. Duties and taxes included.",
-      "price_usd": 175,
-      "price_cad": 265,
-      "price_note": "estimate, final after supply gates 8 Jan 2027",
-      "price_gbp": 100,
-      "price_aed": 475
+      "price_note": "estimate, final after supply gates 8 Jan 2027"
     },
     {
       "id": "somneve-voile-mask",
@@ -360,11 +352,7 @@
         "CA"
       ],
       "ship_note": "Duties and taxes are included. Shipping USD 59 to the United States, CAD 79 to Canada. Free on orders from USD 500 or CAD 650. Duties and taxes included.",
-      "price_usd": 135,
-      "price_cad": 195,
-      "price_note": "estimate, final after supply gates 8 Jan 2027",
-      "price_gbp": 75,
-      "price_aed": 350
+      "price_note": "estimate, final after supply gates 8 Jan 2027"
     },
     {
       "id": "somneve-solis-lamp",
@@ -436,9 +424,7 @@
         "ZA"
       ],
       "ship_note": "Ships within EMEA only for now.",
-      "price_note": "estimate, final after supply gates 8 Jan 2027",
-      "price_gbp": 168,
-      "price_aed": 772
+      "price_note": "estimate, final after supply gates 8 Jan 2027"
     },
     {
       "id": "somneve-complete-ritual",
@@ -513,9 +499,7 @@
         "ZA"
       ],
       "ship_note": "Ships within EMEA only for now.",
-      "price_note": "estimate, final after supply gates 8 Jan 2027",
-      "price_gbp": 426,
-      "price_aed": 1960
+      "price_note": "estimate, final after supply gates 8 Jan 2027"
     }
   ]
 }

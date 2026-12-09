@@ -37,6 +37,7 @@ for sku, p in by_sku.items():
     n = home.get(sku)
     if not n: fail("index.html JSON-LD missing %s" % sku); continue
     if float(n["offers"]["price"]) != float(p["price_eur"]): fail("index.html JSON-LD price mismatch %s" % sku)
+    if n["offers"].get("priceCurrency") != "EUR": fail("index.html JSON-LD currency is not EUR for %s" % sku)
     if n["offers"]["url"] != p["url"]: fail("index.html JSON-LD offer url mismatch %s" % sku)
 
 # 4. sitemap lists every product page, the Valentine's page, and the UCP file
@@ -55,13 +56,23 @@ prices = json.loads(read("prices.json"))["products"]
 for p in cat["products"]:
     row = prices.get(p["id"])
     if not row: fail("catalog product missing from prices.json: %s" % p["id"]); continue
-    for key, field in (("eur", "price_eur"), ("gbp", "price_gbp"), ("aed", "price_aed"), ("usd", "price_usd"), ("cad", "price_cad")):
-        if key in row:
-            if p.get(field) != row[key]: fail("%s %s is %s, prices.json says %s" % (p["id"], field, p.get(field), row[key]))
-        elif field in p:
-            fail("%s must not publish %s" % (p["id"], field))
+    if p.get("price_eur") != row["eur"]:
+        fail("%s price_eur is %s, prices.json says %s" % (p["id"], p.get("price_eur"), row["eur"]))
+    for field in ("price_gbp", "price_aed", "price_usd", "price_cad", "price_chf"):
+        if field in p: fail("%s must publish one EUR price, found %s" % (p["id"], field))
 for f in ["llms.txt", "llms-full.txt", "agents.md"]:
-    if "Do not convert from euros." not in read(f): fail("%s missing fixed-price note" % f)
+    text = read(f)
+    if "Do not convert from euros." not in text: fail("%s missing fixed-price note" % f)
+    if "localizes the displayed price by region" not in text: fail("%s missing regional display note" % f)
+    if re.search(r"€\d[\d,]*(?: EUR)?\s*/\s*", text): fail("%s still stacks a second currency after an euro price" % f)
+    if "£" in text or re.search(r"\bAED\b", text): fail("%s still publishes a non-EUR product price" % f)
+    for needle in ("€255", "€120", "€90", "€195", "€495", "€165"):
+        if needle not in text: fail("%s missing canonical EUR price %s" % (f, needle))
+    for old in ("€460", "£385", "AED 1,800", "€695", "£575", "AED 2,500", "€230", "€925"):
+        if old in text: fail("%s still has old Solis or Suite figure %s" % (f, old))
+    for line in text.splitlines():
+        if "Solis" in line and "€" in line and ("$" in line or "USD" in line):
+            fail("%s must not display a Solis USD price: %s" % (f, line[:120]))
 for root, dirs, files in os.walk("."):
     dirs[:] = [d for d in dirs if d != ".git"]
     for fn in files:
@@ -71,30 +82,28 @@ for root, dirs, files in os.walk("."):
         cleaned = re.sub(r"(?:font-size|line-height)\s*:\s*(?:1\.08|0\.86)(?:rem)?", "", txt)
         if re.search(r"1\.08|0\.86|3\.96", cleaned):
             fail("conversion rate still published in %s" % p)
-fixed = {
-    255: (375, 215, 1000),
-    120: (175, 100, 475),
-    90: (135, 75, 350),
-}
-for f in ["llms.txt", "llms-full.txt", "agents.md"]:
-    for m in re.finditer(r"€(\d+)(?: EUR)? / \$([\d,]+)(?: USD)? / £([\d,]+)(?: GBP)? / AED ([\d,]+)", read(f)):
-        eur = int(m.group(1))
-        got = tuple(int(g.replace(",", "")) for g in m.groups()[1:])
-        want = fixed.get(eur)
-        if want is None: fail("%s: €%d is not a USD retail row" % (f, eur))
-        elif want != got: fail("%s: €%d shows %s, expected %s" % (f, eur, got, want))
-for f in ["llms.txt", "llms-full.txt", "agents.md"]:
-    text = read(f)
-    if "€195" not in text or "£168" not in text or "AED 772" not in text:
-        fail("%s missing Solis €195 / £168 / AED 772" % f)
-    if "€495" not in text or "£426" not in text or "AED 1,960" not in text or "€165" not in text or "£132" not in text or "AED 637" not in text:
-        fail("%s missing Suite €495 / £426 / AED 1,960 / save €165, £132, AED 637" % f)
-    for old in ("€460", "£385", "AED 1,800", "€695", "£575", "AED 2,500", "€230", "€925"):
-        if old in text:
-            fail("%s still has old Solis or Suite figure %s" % (f, old))
-    for line in text.splitlines():
-        if "Solis" in line and "€" in line and ("$500" in line or "USD 500" in line):
-            fail("%s must not display a Solis USD price: %s" % (f, line[:120]))
+for page in pages:
+    html = read(page)
+    if "market-prices" in html: fail("%s still has stacked market-prices" % page)
+    if re.search(r"£\d", html) or re.search(r"AED \d", html) or re.search(r"USD \$\d", html) or re.search(r"CAD \$\d", html):
+        fail("%s still shows a stacked secondary currency" % page)
+    for m in re.finditer(r'class="founding-price"[^>]*>([^<]+)', html):
+        symbols = re.findall(r"€|£|\$|AED|CHF", m.group(1))
+        if len(symbols) != 1: fail("%s founding line must show one price: %s" % (page, m.group(1)[:80]))
+    for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+        try: data = json.loads(m.group(1))
+        except Exception: continue
+        stack = [data]
+        while stack:
+            node = stack.pop()
+            if isinstance(node, dict):
+                if node.get("@type") == "Offer":
+                    if node.get("priceCurrency") != "EUR":
+                        fail("%s JSON-LD offer currency is %s" % (page, node.get("priceCurrency")))
+                    if "price" not in node: fail("%s JSON-LD offer missing price" % page)
+                stack.extend(node.values())
+            elif isinstance(node, list):
+                stack.extend(node)
 
 # 6. local links/assets resolve (root-absolute or relative); skips external, anchors, functions and CF-injected paths
 for page in pages:

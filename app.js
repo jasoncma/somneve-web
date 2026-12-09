@@ -349,8 +349,35 @@ function repriceBag(bag) {
   return next;
 }
 
+function queryCurrency() {
+  try {
+    const queryCur = (new URLSearchParams(window.location.search).get("currency") || "").toUpperCase();
+    return CURRENCIES[queryCur] ? queryCur : "";
+  } catch {
+    return "";
+  }
+}
+
+function initialCurrency() {
+  const queryCur = queryCurrency();
+  if (queryCur) return queryCur;
+  const stored = loadStored("somneve_currency_v1", null);
+  if (stored && CURRENCIES[stored]) return stored;
+  return "EUR";
+}
+
+function shownCurrency(productId) {
+  if (listedAmount(productId, state.currency) != null) return state.currency;
+  return "EUR";
+}
+
+function taxNoteFor(currency) {
+  if (currency === "USD" || currency === "CAD") return "plus local sales tax, duties included";
+  return "incl. VAT";
+}
+
 const state = {
-  currency: loadStored("somneve_currency_v1", "EUR"),
+  currency: initialCurrency(),
   selectedFinishes: {
     "somneve-larc-pillow": "Champagne Ivory",
     "somneve-nuage-pillowcase": "Champagne Ivory",
@@ -458,6 +485,22 @@ function syncDisplayedPrices() {
     const marked = Number(el.dataset[saveKey]);
     const amount = Number.isFinite(marked) ? marked : SUITE_SAVE[suiteCurrency];
     el.textContent = `Save ${formatMoney(suiteCurrency, amount)}`;
+  });
+  document.querySelectorAll("[data-suite-privilege]").forEach((el) => {
+    const price = listedAmount(SUITE_PRODUCT.id, suiteCurrency);
+    if (price == null) return;
+    el.textContent = `${formatMoney(suiteCurrency, price)} vs ${formatMoney(suiteCurrency, SUITE_COMPARE[suiteCurrency])} purchased individually (Save ${formatMoney(suiteCurrency, SUITE_SAVE[suiteCurrency])})`;
+  });
+  document.querySelectorAll("[data-tax-note]").forEach((el) => {
+    const sku = el.getAttribute("data-tax-for");
+    el.textContent = taxNoteFor(sku ? shownCurrency(sku) : suiteCurrency);
+  });
+  document.querySelectorAll("[data-founding-sku]").forEach((el) => {
+    const sku = el.getAttribute("data-founding-sku");
+    const currency = shownCurrency(sku);
+    const base = listedAmount(sku, currency);
+    if (base == null) return;
+    el.textContent = `Founding privilege: ${formatMoney(currency, Math.round(base * 90) / 100)}`;
   });
 }
 
@@ -1002,7 +1045,9 @@ async function handleCheckoutClick() {
 
   try {
     if (typeof window.createShopifyCheckout === "function") {
-      const result = await window.createShopifyCheckout(state.bag, state.currency);
+      const manualCurrency = hasManualCurrency() || Boolean(queryCurrency());
+      const buyerCountry = manualCurrency ? "" : (document.documentElement.getAttribute("data-geo-country") || "");
+      const result = await window.createShopifyCheckout(state.bag, state.currency, buyerCountry);
       if (result.mode === "shopify" && result.checkoutUrl) {
         try {
           if (window.SOMNEVE_ANALYTICS && typeof window.SOMNEVE_ANALYTICS.beginCheckout === "function") {
@@ -1264,25 +1309,27 @@ function hasManualCurrency() {
 
 function preselectCurrencyFromGeo() {
   if (window.SOMNEVE_I18N && typeof window.SOMNEVE_I18N.detectGeoOnFirstVisit === "function") {
-    window.SOMNEVE_I18N.detectGeoOnFirstVisit(({ currency, fromUser }) => {
-      if (currency !== "USD" && currency !== "CAD" && currency !== "EUR") return;
-      if (!fromUser && hasManualCurrency()) return;
-      if (currency !== state.currency) setCurrency(currency, false, Boolean(fromUser));
+    window.SOMNEVE_I18N.detectGeoOnFirstVisit(({ currency, country, fromUser }) => {
+      if (country) document.documentElement.setAttribute("data-geo-country", country);
+      if (!CURRENCIES[currency]) return;
+      if (fromUser) {
+        if (currency !== state.currency) setCurrency(currency, false, true);
+        return;
+      }
+      if (hasManualCurrency() || queryCurrency()) return;
+      if (currency !== state.currency) setCurrency(currency, false, false);
     });
     return;
   }
   if (hasManualCurrency()) return;
-  const queryCur = (new URLSearchParams(window.location.search).get("currency") || "").toUpperCase();
-  if (queryCur === "EUR" || queryCur === "USD" || queryCur === "CAD") {
-    setCurrency(queryCur, false, true);
-    return;
-  }
-  fetch("/api/geo", { headers: { Accept: "application/json" } })
+  const country = (new URLSearchParams(window.location.search).get("country") || "").toUpperCase();
+  const geoPath = /^[A-Z]{2}$/.test(country) ? `/api/geo?country=${country}` : "/api/geo";
+  fetch(geoPath, { headers: { Accept: "application/json" } })
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
-      if (hasManualCurrency() || !data) return;
-      const currency = data.currency === "USD" || data.currency === "CAD" ? data.currency : "EUR";
-      if (currency !== state.currency) setCurrency(currency, false, false);
+      if (hasManualCurrency() || queryCurrency() || !data || !CURRENCIES[data.currency]) return;
+      if (data.country) document.documentElement.setAttribute("data-geo-country", data.country);
+      if (data.currency !== state.currency) setCurrency(data.currency, false, false);
     })
     .catch(() => {});
 }
