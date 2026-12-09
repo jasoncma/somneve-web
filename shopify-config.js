@@ -1,6 +1,6 @@
 // Public Shopify Storefront API configuration for the static storefront.
 window.SOMNEVE_SHOPIFY_CONFIG = {
-  enabled: true,
+  enabled: false,
   storeDomain: "ai0jbz-rs.myshopify.com",
   apiVersion: "2026-10",
   storefrontAccessToken: "116bb16d70247f318f125c372ff971d1",
