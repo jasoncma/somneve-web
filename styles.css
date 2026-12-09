@@ -4563,7 +4563,7 @@ select.lang-select::-ms-expand {
   resize: vertical;
 }
 
-/* 4. PDP High-AOV Proof Strip, Installments, What's Included, Visualizers & Zoom Lightbox */
+/* 4. PDP proof strip, what is inside the box, visualizers, and zoom lightbox */
 .pdp-main-frame[data-zoom-trigger] {
   position: relative;
   cursor: zoom-in;
@@ -4583,14 +4583,6 @@ select.lang-select::-ms-expand {
   color: var(--ink-primary);
   border: 1px solid var(--border-hairline);
   pointer-events: none;
-}
-
-.pdp-installment-note {
-  margin: -0.65rem 0 1.2rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-  color: var(--ink-muted);
 }
 
 .pdp-proof-strip {

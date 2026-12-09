@@ -1458,7 +1458,6 @@ function setCurrency(nextCurrency, announce = true, persist = true) {
   syncShippingCopy();
   applyShipRestrictions();
   renderConcierge();
-  syncInstallmentNotes();
   if (typeof window.__somneveRefreshCRO === "function") window.__somneveRefreshCRO();
   renderBag();
   const pdpRoot = document.getElementById("pdp-root");
@@ -1600,7 +1599,6 @@ function initFoundingPanel() {
 window.somneveOnLangChange = function somneveOnLangChange() {
   syncDisplayedPrices();
   syncShippingCopy();
-  syncInstallmentNotes();
   if (typeof window.__somneveRefreshCRO === "function") window.__somneveRefreshCRO();
   renderBag();
 };
@@ -1649,7 +1647,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initRitualFinder();
   initRitualBuilder();
   initPDPZoomAndVisualizers();
-  syncInstallmentNotes();
   fetch("/prices.json")
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
@@ -1852,23 +1849,29 @@ function initAmbientVideos() {
    1. 15-Second Inline Sleep Ritual Finder
    2. Interactive Build Your Own Ritual Bundle Builder
    3. Slide-Out Bag Progress Bar + 1-Click Companion Pairing + Gift Note
-   4. PDP Click-to-Zoom Lightbox + L'Arc Loft Switcher + Live Installment Math
+   4. PDP Click-to-Zoom Lightbox + L'Arc Loft Switcher + Nuage Momme Meter
    ========================================================================== */
 
-function syncInstallmentNotes() {
-  document.querySelectorAll("[data-installment-sku]").forEach((el) => {
-    const sku = el.dataset.installmentSku;
-    const eur = Number(el.dataset.installmentEur || 0);
-    const cur = state.currency || "EUR";
-    const amt = listedAmount(sku, cur);
-    const activeCur = amt != null ? cur : "EUR";
-    const activeVal = amt != null ? amt : eur;
-    if (!activeVal) return;
-    const per3 = formatMoney(activeCur, Math.round(activeVal / 3));
-    const perNightVal = (activeVal / 365).toFixed(2);
-    const sym = (CURRENCIES[activeCur] && CURRENCIES[activeCur].symbol) || "€";
-    el.textContent = `3 interest-free payments of ${per3} · Less than ${sym}${perNightVal} per night in year one`;
-  });
+function selectionTotals(items, discount = 1) {
+  const parts = items.map((p) => lineAmount(p.id, p.priceEur, 1));
+  const currencies = [...new Set(parts.map((part) => part.currency))];
+  if (currencies.length !== 1) {
+    const lines = items.map((p) => ({ id: p.id, eur: p.priceEur, qty: 1 }));
+    return {
+      rawText: formatLines(lines),
+      finalText: formatLines(lines, discount),
+      saveText: ""
+    };
+  }
+  const currency = currencies[0];
+  const raw = parts.reduce((sum, part) => sum + part.amount, 0);
+  const finalAmount = raw * discount;
+  const save = raw - finalAmount;
+  return {
+    rawText: formatMoney(currency, raw),
+    finalText: formatMoney(currency, finalAmount),
+    saveText: save > 0.004 ? `Save ${formatMoney(currency, save)}` : ""
+  };
 }
 
 function bagProgressHtml() {
@@ -1892,10 +1895,11 @@ function bagProgressHtml() {
       </div>`;
   }
   const hasSuite = state.bag.some((i) => i.id === SUITE_PRODUCT.id);
+  const hasSolis = state.bag.some((i) => i.id === "somneve-solis-lamp");
   const pct = hasSuite ? 100 : Math.min(100, Math.round((totalQty / 3) * 100));
-  const msg = hasSuite || totalQty >= 3
-    ? "Complimentary express delivery, duties included, and Ritual privilege active."
-    : `Complimentary express delivery included · Add ${3 - totalQty} more ${3 - totalQty === 1 ? "piece" : "pieces"} for 12% Ritual savings.`;
+  const msg = hasSuite || hasSolis
+    ? "Complimentary express delivery, duties included. Solis and the Complete Suite ship within EMEA only."
+    : "Complimentary express delivery, duties included.";
   return `
     <div class="bag-progress">
       <p class="bag-progress-text">${msg}</p>
@@ -1938,10 +1942,10 @@ function bagGiftNoteHtml() {
     <div class="bag-gift-wrap">
       <label class="bag-gift-toggle">
         <input type="checkbox" id="bag-gift-checkbox" ${checked} />
-        <span>Include a handwritten linen gift card (complimentary)</span>
+        <span>Add a gift note on the cotton card (complimentary)</span>
       </label>
       <div class="bag-gift-field${openCls}" id="bag-gift-field">
-        <textarea id="bag-gift-textarea" rows="2" maxlength="220" placeholder="Write a personal note for the cotton card...">${safeVal}</textarea>
+        <textarea id="bag-gift-textarea" rows="2" maxlength="220" placeholder="Write a note for the cotton card.">${safeVal}</textarea>
       </div>
     </div>`;
 }
@@ -1985,42 +1989,43 @@ function initRitualFinder() {
     const tone = picksState.tone;
     const ids = [];
     let title = "The Side-Sleeper Silk Ritual";
-    let why = "Designed to reduce overnight facial friction while keeping your cheek gently cradled on cool 30-momme silk.";
+    let why = "Contoured for side sleepers, with less pressure on your cheek, and a 30-momme silk cover.";
 
     if (picksState.focus === "light" && !usCa) {
       ids.push("somneve-solis-lamp", "somneve-nuage-pillowcase");
       if (picksState.posture === "side") ids.unshift("somneve-larc-pillow");
-      title = "The Evening Wind-Down Sanctuary";
-      why = "Pairs pure 670nm zero-blue amber bedside light with 130 GSM mulberry silk for calmer evenings and cooler rest.";
+      title = "The Amber Light and Silk Edit";
+      why = "Pure 670 nm amber light with 0.0% blue light, paired with 130 GSM mulberry silk.";
     } else if (picksState.focus === "lashes") {
       ids.push("somneve-voile-mask", "somneve-nuage-pillowcase");
       if (picksState.posture !== "back") ids.unshift("somneve-larc-pillow");
       title = "The Zero-Lash Blackout Ritual";
-      why = "12 mm soft domes give eyelash extensions room to blink freely while 4 mm slim sides lie flat for side sleepers.";
+      why = "12 mm soft domes leave room to blink without touching lashes, with 4 mm slim sides for side sleepers.";
     } else if (picksState.focus === "hair") {
       ids.push("somneve-nuage-pillowcase", "somneve-voile-mask");
       if (picksState.posture === "side") ids.unshift("somneve-larc-pillow");
-      title = "The 30-Momme Hair & Skin Edit";
-      why = "36% denser Grade-6A mulberry silk glides smoothly over fine hair and evening skincare without pulling.";
+      title = "The 30-Momme Silk Edit";
+      why = "At 130 GSM, 30-momme silk holds 36% more silk fiber than standard 22-momme and glides smoothly over hair and evening skincare.";
     } else {
       ids.push("somneve-larc-pillow", "somneve-nuage-pillowcase");
       if (!usCa && picksState.posture === "combo") ids.push("somneve-voile-mask");
-      title = picksState.posture === "back" ? "The Restorative Silk & Support Edit" : "The Side-Sleeper Skincare Ritual";
-      why = "Contoured CertiPUR-EU support with bilateral cheek cradles wrapped in OEKO-TEX Class I 30-momme silk.";
+      title = picksState.posture === "back" ? "The Silk and Support Edit" : "The Side-Sleeper Silk Ritual";
+      why = "Contoured CertiPUR-EU support with bilateral cheek cradles, wrapped in OEKO-TEX Class I 30-momme silk.";
     }
 
     const items = ids.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
     const discount = items.length >= 3 ? 0.88 : 1;
+    const totals = selectionTotals(items, discount);
+    const includesSolis = items.some((p) => p.id === "somneve-solis-lamp");
     const finishFor = (p) => {
       if (p.finishes.includes(tone)) return tone;
       if (tone === "Alabaster" && p.finishes.includes("Champagne Ivory")) return "Champagne Ivory";
       return p.finishes[0];
     };
 
-    const rawPrice = formatLines(items.map((p) => ({ id: p.id, eur: p.priceEur, qty: 1 })));
-    const finalPrice = discount < 1
-      ? formatLines(items.map((p) => ({ id: p.id, eur: p.priceEur, qty: 1 })), discount)
-      : rawPrice;
+    const offerLabel = items.length >= 3
+      ? (includesSolis ? "3-Piece Ritual (12% off, ships within EMEA only)" : "3-Piece Ritual (12% off)")
+      : "Tailored Pairing";
 
     resultEl.innerHTML = `
       <p class="eyebrow">Your Tailored Recommendation</p>
@@ -2045,10 +2050,10 @@ function initRitualFinder() {
       </div>
       <div class="rf-res-footer">
         <div class="rf-res-total-row">
-          <span class="eyebrow">${items.length >= 3 ? "3-Piece Ritual (12% Off)" : "Tailored Pairing"}</span>
+          <span class="eyebrow">${offerLabel}</span>
           <span class="font-mono">
-            <strong>${finalPrice}</strong>
-            ${discount < 1 ? `<span class="rf-res-compare">${rawPrice}</span>` : ""}
+            <strong>${totals.finalText}</strong>
+            ${discount < 1 ? `<span class="rf-res-compare">${totals.rawText}</span>` : ""}
           </span>
         </div>
         <button type="button" class="btn btn-primary" id="rf-add-all-btn" style="width:100%;">Add Recommended Ritual to Bag</button>
@@ -2112,6 +2117,16 @@ function initRitualBuilder() {
       el.classList.toggle("active", (t === 4 && count === 4) || (t === 3 && count === 3) || (t === 2 && count === 2));
     });
 
+    const tier4 = document.querySelector("[data-rb-tier='4']");
+    if (tier4) {
+      if (usCa) {
+        tier4.innerHTML = "<strong>All 4 (Suite)</strong> · EMEA only";
+      } else {
+        const suiteCur = SUITE_SAVE[state.currency] != null ? state.currency : "EUR";
+        tier4.innerHTML = `<strong>All 4 (Suite)</strong> · Save ${formatMoney(suiteCur, SUITE_SAVE[suiteCur])} · EMEA only`;
+      }
+    }
+
     const tierEl = document.getElementById("rb-summary-tier");
     const totalEl = document.getElementById("rb-summary-total");
     const compareEl = document.getElementById("rb-summary-compare");
@@ -2129,23 +2144,25 @@ function initRitualBuilder() {
     }
 
     if (addBtn) addBtn.disabled = false;
-    const rawStr = formatLines(items.map((p) => ({ id: p.id, eur: p.priceEur, qty: 1 })));
+    const includesSolis = items.some((p) => p.id === "somneve-solis-lamp");
 
     if (count === 4 && !usCa) {
       const cur = SUITE_SAVE[state.currency] != null ? state.currency : "EUR";
-      if (tierEl) tierEl.textContent = "Complete Night Ritual Suite · Linen Trunk Included";
+      if (tierEl) tierEl.textContent = "Complete Night Ritual Suite · Linen trunk included · EMEA only";
       if (totalEl) totalEl.textContent = formatPrice(SUITE_PRODUCT.priceEur, SUITE_PRODUCT.id);
       if (compareEl) compareEl.textContent = formatMoney(cur, SUITE_COMPARE[cur]);
       if (saveEl) saveEl.textContent = `Save ${formatMoney(cur, SUITE_SAVE[cur])}`;
     } else if (count >= 3) {
-      const discStr = formatLines(items.map((p) => ({ id: p.id, eur: p.priceEur, qty: 1 })), 0.88);
-      if (tierEl) tierEl.textContent = `${count}-Piece Ritual · 12% Privilege Applied`;
-      if (totalEl) totalEl.textContent = discStr;
-      if (compareEl) compareEl.textContent = rawStr;
-      if (saveEl) saveEl.textContent = "Save 12%";
+      const totals = selectionTotals(items, 0.88);
+      const shipNote = includesSolis ? " · Ships within EMEA only" : "";
+      if (tierEl) tierEl.textContent = `${count}-Piece Ritual · 12% off${shipNote}`;
+      if (totalEl) totalEl.textContent = totals.finalText;
+      if (compareEl) compareEl.textContent = totals.rawText;
+      if (saveEl) saveEl.textContent = totals.saveText;
     } else {
-      if (tierEl) tierEl.textContent = count === 2 ? "2-Piece Pairing · Complimentary Gift Wrapping" : "1 Piece Selected · Add 2 more for 12% savings";
-      if (totalEl) totalEl.textContent = rawStr;
+      if (tierEl) tierEl.textContent = count === 2 ? "2-Piece Pairing" : "1 piece selected · Add 2 more for 12% off";
+      const totals = selectionTotals(items, 1);
+      if (totalEl) totalEl.textContent = totals.finalText;
       if (compareEl) compareEl.textContent = "";
       if (saveEl) saveEl.textContent = "";
     }
