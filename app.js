@@ -594,18 +594,19 @@ function syncMobileBagBar() {
   let bar = document.getElementById("mobile-bag-bar");
   const totalQty = state.bag.reduce((s, i) => s + i.qty, 0);
 
+  const checkoutOn = window.SOMNEVE_SHOPIFY_CONFIG && window.SOMNEVE_SHOPIFY_CONFIG.enabled === true;
   if (!bar && totalQty > 0) {
     bar = document.createElement("button");
     bar.type = "button";
     bar.id = "mobile-bag-bar";
     bar.className = "mobile-bag-bar";
-    bar.setAttribute("aria-label", "Open Ritual Bag and Checkout");
+    bar.setAttribute("aria-label", checkoutOn ? "Open Ritual Bag and Checkout" : "Open your bag");
     bar.innerHTML = `
       <span class="mobile-bag-bar-info">
         <span class="mobile-bag-bar-label" id="mobile-bag-bar-qty"></span>
         <span class="mobile-bag-bar-total" id="mobile-bag-bar-total"></span>
       </span>
-      <span class="mobile-bag-bar-cta">View Bag &amp; Buy →</span>
+      <span class="mobile-bag-bar-cta">${checkoutOn ? "View Bag &amp; Buy →" : "View bag"}</span>
     `;
     bar.addEventListener("click", openBag);
     document.body.appendChild(bar);
@@ -670,9 +671,9 @@ function openReservationModal() {
   document.getElementById("bag-drawer")?.classList.remove("open");
   document.getElementById("spec-modal-title").textContent = "Edition I Early Access Reservation";
   document.getElementById("spec-modal-body").innerHTML = `
-    <p class="eyebrow">No Payment Due Today · Priority Allocation (${total})</p>
+    <p class="eyebrow">Email only. Priority Allocation (${total})</p>
     <p style="font-size:0.88rem;color:var(--ink-secondary);margin:0.65rem 0 1.25rem;">
-      Waitlist early access 1 February 2027. Public launch 2 February 2027. We dispatch from 1 February 2027, in small batches from our Lisbon and EU hub. Reserve your bag for a private checkout link and 10% off before the public opening. We ship across EMEA.
+      Waitlist early access 1 February 2027. Public launch 2 February 2027. We dispatch from 1 February 2027, in small batches from our Lisbon and EU hub. Reserving takes only your email, and you receive 10% off your first order before the public opening. No payment or card is taken now. We email you before dispatch to complete your order. We ship across EMEA.
     </p>
     <div style="padding:0.9rem;background:var(--bg-travertine);margin-bottom:1.25rem;font-family:var(--font-mono);font-size:0.72rem;">
       ${state.bag.map((i) => `<div>${i.qty} × ${i.name} (${i.finish}${i.size ? `, ${i.size}` : ""})</div>`).join("")}
@@ -809,7 +810,13 @@ async function handleCheckoutClick() {
     return;
   }
 
-  const btn = document.getElementById("checkout-btn");
+  const checkoutOn = window.SOMNEVE_SHOPIFY_CONFIG && window.SOMNEVE_SHOPIFY_CONFIG.enabled === true;
+  if (!checkoutOn) {
+    openReservationModal();
+    return;
+  }
+
+  const btn = document.getElementById("reserve-btn");
   const original = btn.textContent;
   btn.textContent = "Preparing Express Checkout…";
   btn.disabled = true;
@@ -1400,7 +1407,7 @@ document.addEventListener("DOMContentLoaded", () => {
     else if (bagAction === "swap-suite") swapBagForSuite();
   });
 
-  document.getElementById("checkout-btn")?.addEventListener("click", handleCheckoutClick);
+  document.getElementById("reserve-btn")?.addEventListener("click", handleCheckoutClick);
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {

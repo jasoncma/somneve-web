@@ -115,7 +115,7 @@
       footer_bottom_left: "© 2026 SOMNÈVE · Designed in Lisbon · EMEA, the United States, and Canada",
       bag_subtotal_label: "Estimated Subtotal",
       bag_subtotal_note: "Complimentary express shipping · Duties included · 60-night trial.",
-      bag_checkout: "Proceed to Checkout",
+      bag_checkout: "Reserve with email",
       bag_empty_title: "Your bag is empty.",
       bag_empty_body: "Explore Edition I to build your evening routine.",
       bag_remove: "Remove",
@@ -245,7 +245,7 @@
       footer_bottom_left: "© 2026 SOMNÈVE · Imaginé à Lisbonne · EMEA, États-Unis et Canada",
       bag_subtotal_label: "Sous-total Estimé",
       bag_subtotal_note: "Livraison express offerte · Douanes incluses · Essai 60 nuits.",
-      bag_checkout: "Passer au Paiement",
+      bag_checkout: "Réserver par e-mail",
       bag_empty_title: "Votre panier est vide.",
       bag_empty_body: "Découvrez l'Édition I pour composer votre rituel du soir.",
       bag_remove: "Retirer",
@@ -375,7 +375,7 @@
       footer_bottom_left: "© 2026 SOMNÈVE · Diseñado en Lisboa · EMEA, Estados Unidos y Canadá",
       bag_subtotal_label: "Subtotal Estimado",
       bag_subtotal_note: "Envío exprés gratuito · Aduanas incluidas · Prueba de 60 noches.",
-      bag_checkout: "Finalizar Compra",
+      bag_checkout: "Reservar con el correo",
       bag_empty_title: "Tu bolsa está vacía.",
       bag_empty_body: "Explora la Edición I para crear tu rutina nocturna.",
       bag_remove: "Quitar",
@@ -505,7 +505,7 @@
       footer_bottom_left: "© 2026 SOMNÈVE · Desenhado em Lisboa · EMEA, Estados Unidos e Canadá",
       bag_subtotal_label: "Subtotal Estimado",
       bag_subtotal_note: "Envio expresso gratuito · Taxas incluídas · Teste de 60 noites.",
-      bag_checkout: "Avançar para Pagamento",
+      bag_checkout: "Reservar por e-mail",
       bag_empty_title: "O seu saco está vazio.",
       bag_empty_body: "Explore a Edição I para criar o seu ritual noturno.",
       bag_remove: "Remover",
@@ -635,7 +635,7 @@
       footer_bottom_left: "© 2026 SOMNÈVE · Entworfen in Lissabon · EMEA, Vereinigte Staaten und Kanada",
       bag_subtotal_label: "Geschätzte Zwischensumme",
       bag_subtotal_note: "Kostenloser Expressversand · Zölle inklusive · 60 Nächte testen.",
-      bag_checkout: "Zur Kasse gehen",
+      bag_checkout: "Mit E-Mail reservieren",
       bag_empty_title: "Ihre Tasche ist leer.",
       bag_empty_body: "Entdecken Sie Edition I für Ihre Abendroutine.",
       bag_remove: "Entfernen",
@@ -765,7 +765,7 @@
       footer_bottom_left: "© 2026 SOMNÈVE · صُمم في لشبونة · EMEA وأمريكا وكندا",
       bag_subtotal_label: "المجموع التقديري",
       bag_subtotal_note: "شحن سريع مجاني · شامل الجمارك · تجربة 60 ليلة.",
-      bag_checkout: "إتمام الطلب",
+      bag_checkout: "احجز بالبريد",
       bag_empty_title: "حقيبتك فارغة حالياً.",
       bag_empty_body: "استكشفي الإصدار الأول لبناء روتينك المسائي.",
       bag_remove: "حذف",
@@ -941,7 +941,7 @@
     setText("#bag-drawer .drawer-header h3", "your_bag");
     setText("#bag-drawer .subtotal-row .eyebrow", "bag_subtotal_label");
     setText("#bag-drawer .subtotal-note", "bag_subtotal_note");
-    setText("#checkout-btn", "bag_checkout");
+    setText("#reserve-btn", "bag_checkout");
     setText("[data-i18n-currency-label]", "currency_label");
     setText("[data-i18n-language-label]", "language_label");
     setText(".mobile-nav-footer > p.eyebrow", "mobile_nav_footer_note");

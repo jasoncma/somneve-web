@@ -133,7 +133,7 @@ for page in pages:
 valentines = read("valentines.html")
 for needle in [
     "Valentine's Day, reserved | SOMNÈVE",
-    "Reserve a SOMNÈVE piece for Valentine's Day. Nothing to pay today, and a printable card to give on the day. Reserve by 10 February.",
+    "Reserve a SOMNÈVE piece for Valentine's Day with your email. No payment or card is taken now, and a printable card is yours to give on the day. Reserve by 10 February.",
     "A gift for the quiet hours",
     "https://somneve.com/valentines",
     "https://somneve.com/downloads/valentines-reserved-card.pdf",
