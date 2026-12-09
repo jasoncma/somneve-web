@@ -55,7 +55,7 @@
       need_01_kicker: "01 · Side Sleepers",
       need_01_title: "L'Arc Anti-Wrinkle Pillow",
       need_02_kicker: "02 · Hair & Skincare",
-      need_02_title: "Nuage 30mm Silk",
+      need_02_title: "Nuage 30-momme Silk",
       need_03_kicker: "03 · Lash Extensions",
       need_03_title: "Voile 3D Mask",
       need_04_kicker: "04 · Evening Light",
@@ -64,7 +64,7 @@
       col_title: "The Collection",
       col_save_prefix: "Save",
       col_save_suffix: "on the Complete Suite →",
-      larc_tagline: "Contoured side-sleeper support · 30mm silk cover",
+      larc_tagline: "Contoured side-sleeper support · 30-momme silk cover",
       nuage_tagline: "130 GSM Grade-6A silk · French seams",
       voile_tagline: "12 mm soft domes · 4 mm slim sides",
       solis_tagline: "0% blue amber glow · Cordless USB-C",
@@ -127,6 +127,7 @@
       bag_upsell_pair_sub: "12 mm zero-lash silk · {price}",
       bag_upsell_pair_btn: "+ Add",
       pdp_duties: "Duties & Express Delivery Included",
+      ships_emea_now: "Ships within EMEA for now.",
       pdp_finish: "Finish",
       pdp_size: "Specification / Size",
       pdp_acc_specs: "Materials & Specifications",
@@ -185,7 +186,7 @@
       need_01_kicker: "01 · Sur le Côté",
       need_01_title: "L'Arc Anti-Wrinkle Pillow",
       need_02_kicker: "02 · Cheveux & Peau",
-      need_02_title: "Taie Nuage 30mm",
+      need_02_title: "Taie Nuage 30-momme",
       need_03_kicker: "03 · Extensions de Cils",
       need_03_title: "Masque Voile 3D",
       need_04_kicker: "04 · Lumière du Soir",
@@ -194,7 +195,7 @@
       col_title: "La Collection",
       col_save_prefix: "Économisez",
       col_save_suffix: "sur le Coffret Complet →",
-      larc_tagline: "Soutien latéral ergonomique · Housse soie 30mm",
+      larc_tagline: "Soutien latéral ergonomique · Housse soie 30-momme",
       nuage_tagline: "Soie Grade 6A 130 GSM · Coutures anglaises",
       voile_tagline: "Dômes doux 12 mm · Bords fins 4 mm",
       solis_tagline: "Lueur ambrée 0% bleu · Sans fil USB-C",
@@ -254,9 +255,10 @@
       bag_upsell_suite_sub: "Les 4 pièces en coffret lin · {price}",
       bag_upsell_suite_btn: "Choisir",
       bag_upsell_pair_eyebrow: "Souvent Associés",
-      bag_upsell_pair_sub: "Soie 30mm zéro pression cils · {price}",
+      bag_upsell_pair_sub: "Soie 30-momme zéro pression cils · {price}",
       bag_upsell_pair_btn: "+ Ajouter",
       pdp_duties: "Droits de Douane & Livraison Express Inclus",
+      ships_emea_now: "Livraison en EMEA pour le moment.",
       pdp_finish: "Finition",
       pdp_size: "Format / Taille",
       pdp_acc_specs: "Matières & Caractéristiques",
@@ -315,7 +317,7 @@
       need_01_kicker: "01 · Dormir de Lado",
       need_01_title: "L'Arc Anti-Wrinkle Pillow",
       need_02_kicker: "02 · Cabello y Piel",
-      need_02_title: "Funda Nuage 30mm",
+      need_02_title: "Funda Nuage 30-momme",
       need_03_kicker: "03 · Pestañas",
       need_03_title: "Antifaz Voile 3D",
       need_04_kicker: "04 · Luz Nocturna",
@@ -324,7 +326,7 @@
       col_title: "La Colección",
       col_save_prefix: "Ahorra",
       col_save_suffix: "con el Set Completo →",
-      larc_tagline: "Soporte lateral ergonómico · Funda de seda 30mm",
+      larc_tagline: "Soporte lateral ergonómico · Funda de seda 30-momme",
       nuage_tagline: "Seda Grado 6A 130 GSM · Costuras francesas",
       voile_tagline: "Cúpulas suaves de 12 mm · Laterales de 4 mm",
       solis_tagline: "Luz ámbar 0% azul · Sin cables USB-C",
@@ -384,9 +386,10 @@
       bag_upsell_suite_sub: "Las 4 piezas en estuche de lino · {price}",
       bag_upsell_suite_btn: "Mejorar",
       bag_upsell_pair_eyebrow: "Suelen Combinarse",
-      bag_upsell_pair_sub: "Seda 30mm sin presión en pestañas · {price}",
+      bag_upsell_pair_sub: "Seda 30-momme sin presión en pestañas · {price}",
       bag_upsell_pair_btn: "+ Añadir",
       pdp_duties: "Aduanas y Envío Exprés Incluidos",
+      ships_emea_now: "Envío dentro de EMEA por ahora.",
       pdp_finish: "Acabado",
       pdp_size: "Formato / Medida",
       pdp_acc_specs: "Materiales y Especificaciones",
@@ -445,7 +448,7 @@
       need_01_kicker: "01 · Dormir de Lado",
       need_01_title: "L'Arc Anti-Wrinkle Pillow",
       need_02_kicker: "02 · Cabelo e Pele",
-      need_02_title: "Fronha Nuage 30mm",
+      need_02_title: "Fronha Nuage 30-momme",
       need_03_kicker: "03 · Pestanas",
       need_03_title: "Máscara Voile 3D",
       need_04_kicker: "04 · Luz de Noite",
@@ -454,7 +457,7 @@
       col_title: "A Coleção",
       col_save_prefix: "Poupe",
       col_save_suffix: "no Conjunto Completo →",
-      larc_tagline: "Apoio lateral ergonómico · Fronha de seda 30mm",
+      larc_tagline: "Apoio lateral ergonómico · Fronha de seda 30-momme",
       nuage_tagline: "Seda Grau 6A 130 GSM · Costuras francesas",
       voile_tagline: "Cúpulas suaves de 12 mm · Laterais de 4 mm",
       solis_tagline: "Luz âmbar 0% azul · Sem fios USB-C",
@@ -514,9 +517,10 @@
       bag_upsell_suite_sub: "As 4 peças em caixa de linho · {price}",
       bag_upsell_suite_btn: "Atualizar",
       bag_upsell_pair_eyebrow: "Frequentemente Combinados",
-      bag_upsell_pair_sub: "Seda 30mm sem pressão nas pestanas · {price}",
+      bag_upsell_pair_sub: "Seda 30-momme sem pressão nas pestanas · {price}",
       bag_upsell_pair_btn: "+ Juntar",
       pdp_duties: "Taxas e Envio Expresso Incluídos",
+      ships_emea_now: "Envio na EMEA por agora.",
       pdp_finish: "Acabamento",
       pdp_size: "Formato / Tamanho",
       pdp_acc_specs: "Materiais e Especificações",
@@ -575,7 +579,7 @@
       need_01_kicker: "01 · Seitenschläfer",
       need_01_title: "L'Arc Anti-Wrinkle Pillow",
       need_02_kicker: "02 · Haar & Haut",
-      need_02_title: "Nuage 30mm Seide",
+      need_02_title: "Nuage 30-momme Seide",
       need_03_kicker: "03 · Wimpern",
       need_03_title: "Voile 3D Maske",
       need_04_kicker: "04 · Abendlicht",
@@ -584,7 +588,7 @@
       col_title: "Die Kollektion",
       col_save_prefix: "Sparen Sie",
       col_save_suffix: "mit dem Komplett-Set →",
-      larc_tagline: "Seitenschläfer-Kontur · 30mm Seidenbezug",
+      larc_tagline: "Seitenschläfer-Kontur · 30-momme Seidenbezug",
       nuage_tagline: "130 GSM Grade-6A Seide · Französische Nähte",
       voile_tagline: "12 mm Augenkuppeln · 4 mm flache Seiten",
       solis_tagline: "0% Blaulicht Amber · Kabellos USB-C",
@@ -647,6 +651,7 @@
       bag_upsell_pair_sub: "12 mm Zero-Lash Seide · {price}",
       bag_upsell_pair_btn: "+ Hinzufügen",
       pdp_duties: "Zölle & Expressversand Inklusive",
+      ships_emea_now: "Versand vorerst innerhalb der EMEA.",
       pdp_finish: "Ausführung",
       pdp_size: "Format / Größe",
       pdp_acc_specs: "Materialien & Spezifikationen",
@@ -777,6 +782,7 @@
       bag_upsell_pair_sub: "حرير 30 موم مريح للرموش · {price}",
       bag_upsell_pair_btn: "+ إضافة",
       pdp_duties: "شامل الجمارك والشحن السريع",
+      ships_emea_now: "الشحن داخل EMEA في الوقت الحالي.",
       pdp_finish: "اللون",
       pdp_size: "المقاس / المواصفات",
       pdp_acc_specs: "الخامات والمواصفات",
@@ -831,6 +837,9 @@
     const stored = loadRaw("somneve_lang_v1");
     if (stored && SUPPORTED_LANGS.includes(stored)) return stored;
 
+    const geoLang = (document.documentElement.getAttribute("data-geo-lang") || "").toLowerCase().split("-")[0];
+    if (SUPPORTED_LANGS.includes(geoLang)) return geoLang;
+
     const navLangs = Array.isArray(navigator.languages) && navigator.languages.length
       ? navigator.languages
       : [navigator.language || "en"];
@@ -840,19 +849,6 @@
       if (SUPPORTED_LANGS.includes(code)) return code;
     }
     return "en";
-  }
-
-  function inferCurrencyFromTimezone() {
-    try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-      if (/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Moncton|Regina|Whitehorse|Yellowknife|Iqaluit|Rainy_River|Atikokan|Glace_Bay|Goose_Bay)/.test(tz)) {
-        return { currency: "CAD" };
-      }
-      if (/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Anchorage|Boise|Indiana\/|Kentucky\/|North_Dakota\/)/.test(tz) || tz === "Pacific/Honolulu") {
-        return { currency: "USD" };
-      }
-    } catch {}
-    return { currency: "EUR" };
   }
 
   let currentLang = detectBrowserLang();
@@ -1132,49 +1128,47 @@
     }
   }
 
+  function geoUrl() {
+    const country = (getQueryParam("country") || "").toUpperCase();
+    if (/^[A-Z]{2}$/.test(country)) return `/api/geo?country=${country}`;
+    return "/api/geo";
+  }
+
   async function detectGeoOnFirstVisit(onGeoResolved) {
     const queryCur = (getQueryParam("currency") || "").toUpperCase();
     const manualCur = loadRaw("somneve_currency_v1");
     const manualLang = loadRaw("somneve_lang_v1");
     const queryLang = (getQueryParam("lang") || "").toLowerCase().split("-")[0];
+    const supportedCur = ["EUR", "USD", "CAD", "GBP", "AED"];
 
-    if (queryCur && ["EUR", "USD", "CAD"].includes(queryCur)) {
+    if (queryCur && supportedCur.includes(queryCur)) {
       onGeoResolved({ currency: queryCur, country: null, fromUser: true });
+    }
+
+    if ((manualCur || (queryCur && supportedCur.includes(queryCur))) && (manualLang || (queryLang && SUPPORTED_LANGS.includes(queryLang)))) {
       return;
     }
 
-    // Respect user's explicit currency selection
-    if (manualCur) {
-      const savedCountry = loadRaw("somneve_country_v1");
-      if (savedCountry) return;
-    }
-
     try {
-      const res = await fetch("/api/geo", { headers: { Accept: "application/json" } });
+      const res = await fetch(geoUrl(), { headers: { Accept: "application/json" } });
       if (res.ok) {
         const data = await res.json();
-        if (data.country) saveRaw("somneve_country_v1", data.country);
-        if (!manualCur && data.currency) {
+        if (data.country && !getQueryParam("country")) saveRaw("somneve_country_v1", data.country);
+        if (!manualCur && !(queryCur && supportedCur.includes(queryCur)) && data.currency) {
           onGeoResolved({ currency: data.currency, country: data.country, fromUser: false });
+        } else if (data.country) {
+          onGeoResolved({ currency: null, country: data.country, fromUser: false });
         }
-        if (!manualLang && !queryLang && data.language && SUPPORTED_LANGS.includes(data.language)) {
-          if (currentLang === "en" && data.language !== "en") {
-            currentLang = data.language;
-            applyTranslations();
-            if (typeof window.somneveOnLangChange === "function") {
-              window.somneveOnLangChange(currentLang, false);
-            }
+        if (!manualLang && !queryLang && data.language && SUPPORTED_LANGS.includes(data.language) && currentLang !== data.language) {
+          currentLang = data.language;
+          applyTranslations();
+          if (typeof window.somneveOnLangChange === "function") {
+            window.somneveOnLangChange(currentLang, false);
           }
         }
-        return;
       }
     } catch {
-      // Static local preview fallback
-    }
-
-    if (!manualCur) {
-      const fallback = inferCurrencyFromTimezone();
-      onGeoResolved({ currency: fallback.currency, country: null, fromUser: false });
+      // Leave the canonical EUR price in the HTML.
     }
   }
 

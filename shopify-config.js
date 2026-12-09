@@ -121,6 +121,9 @@ window.createShopifyCheckout = async function createShopifyCheckout(bagItems, cu
       || product.options[item.finish] || product.default;
     return { merchandiseId, quantity: item.qty };
   });
+  // Product prices on the site are the fixed prices.json amounts, not a
+  // Storefront @inContext price. buyerIdentity.countryCode stays the visitor
+  // country (or the country that matches a manual currency) so checkout does too.
   const buyerCountry = emeaBuyerCountry(countryCode, currencyCode);
   const response = await fetch(`https://${cfg.storeDomain}/api/${cfg.apiVersion}/graphql.json`, {
     method: "POST",
