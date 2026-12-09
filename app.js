@@ -1305,11 +1305,11 @@ function openReservationModal() {
     <div style="padding:0.9rem;background:var(--bg-travertine);margin-bottom:1.25rem;font-family:var(--font-mono);font-size:0.72rem;">
       ${state.bag.map((i) => `<div>${i.qty} × ${i.name} (${i.finish}${i.size ? `, ${i.size}` : ""})</div>`).join("")}
     </div>
-    <form id="reservation-form" class="underline-form" method="post" action="/api/waitlist">
+    <form id="reservation-form" class="underline-form ph-no-capture" method="post" action="/api/waitlist">
       <input type="hidden" name="source" value="founding-bag-reservation" />
       <div class="underline-field">
         <label for="res-email">Email Address</label>
-        <input id="res-email" name="email" type="email" required placeholder="name@domain.com" autocomplete="email" />
+        <input id="res-email" name="email" class="ph-no-capture" type="email" required placeholder="name@domain.com" autocomplete="email" />
       </div>
       <div class="underline-field">
         <label for="res-region">Delivery country</label>
@@ -1411,6 +1411,14 @@ async function submitLead(payload, submitButton) {
     if (res.ok && data && data.ok === true) {
       showToast(LEAD_SAVED);
       trackGenerateLead(payload && payload.source, utm);
+      try {
+        if (window.SOMNEVE_ANALYTICS && typeof window.SOMNEVE_ANALYTICS.waitlistSignup === "function") {
+          window.SOMNEVE_ANALYTICS.waitlistSignup(payload && payload.source, utm);
+        }
+        if (window.SOMNEVE_ANALYTICS && typeof window.SOMNEVE_ANALYTICS.lead === "function") {
+          window.SOMNEVE_ANALYTICS.lead(payload && payload.source);
+        }
+      } catch (ignore) {}
       return true;
     }
     showToast(LEAD_ERROR, 6000);

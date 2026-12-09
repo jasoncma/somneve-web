@@ -827,7 +827,7 @@
             </p></details>
           </div>
 
-          <form id="waitlist-form" class="underline-form" method="post" action="/api/waitlist" aria-label="Founding Edition Private Waitlist">
+          <form id="waitlist-form" class="underline-form ph-no-capture" method="post" action="/api/waitlist" aria-label="Founding Edition Private Waitlist">
             <input type="hidden" name="source" value="founding-edition-waitlist" />
             <input type="hidden" name="country" id="waitlist-country" value="" />
             <input type="hidden" name="interest" id="waitlist-interest" value="" />
@@ -839,7 +839,7 @@
             <div class="underline-row">
               <div class="underline-field">
                 <label for="waitlist-email" data-i18n="waitlist_email_label">Email Address</label>
-                <input id="waitlist-email" name="email" type="email" required placeholder="claire@domain.com" autocomplete="email" />
+                <input id="waitlist-email" name="email" class="ph-no-capture" type="email" required placeholder="claire@domain.com" autocomplete="email" />
               </div>
               <div class="underline-field">
                 <label for="waitlist-region" data-i18n="waitlist_region_label">Shipping country</label>

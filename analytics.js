@@ -1,17 +1,33 @@
 /* SOMNÈVE analytics. One shared script for every HTML page.
    The page stays readable with JavaScript off: this file only adds a banner and,
-   after an explicit Accept, Google Analytics 4. Decline means no gtag at all.
-   Measurement ID G-G3D6Z8N8K5 is a public GA4 id. No user id and no personal data. */
+   after an explicit choice, the tags that choice allows.
+   Analytics consent loads Google Analytics 4 (G-G3D6Z8N8K5) and PostHog EU.
+   Marketing consent loads the Meta pixel. The two choices are separate.
+   Decline, or a box left unchecked, loads nothing for that category.
+   No user id, no email, and no phone are sent. Session recording stays off. */
 (function () {
   "use strict";
 
   var MEASUREMENT_ID = "G-G3D6Z8N8K5";
+  var POSTHOG_TOKEN = "phc_tBgNRKganyZfE6yo4dapDPhsABeuGcYNu7FFUTdpmqto";
+  var POSTHOG_HOST = "https://eu.i.posthog.com";
+  var META_PIXEL_ID = "1851451932787751";
   var CONSENT_KEY = "somneve_consent_v1";
+  var MARKETING_KEY = "somneve_consent_marketing_v1";
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  var EMAIL_KEYS = { email: 1, $email: 1, phone: 1, $phone: 1, em: 1, ph: 1, $input_value: 1 };
+  var EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+
   var FALLBACK = {
     consent_label: "Your privacy choice",
     consent_title: "A small question before you look around.",
-    consent_body: "May we use cookies to see how people move through our pages? It helps us keep the site calm and clear. Nothing is tracked unless you say yes. You can change your mind any time from the footer.",
+    consent_body: "Nothing is on until you say yes. You can change your mind any time from the footer.",
+    consent_analytics: "Analytics",
+    consent_analytics_note: "How people move through our pages. Google Analytics and PostHog (EU). No email.",
+    consent_marketing: "Marketing",
+    consent_marketing_note: "Ad measurement with Meta. No email or phone.",
     consent_decline: "Decline",
+    consent_save: "Save",
     consent_accept: "Accept",
     consent_settings: "Cookie settings"
   };
@@ -20,6 +36,14 @@
   var consentResizeBound = false;
   var configured = false;
   var queue = [];
+  var posthogRequested = false;
+  var posthogReady = false;
+  var posthogQueue = [];
+  var metaRequested = false;
+  var metaScriptLoaded = false;
+  var metaConfigured = false;
+  var metaQueue = [];
+  var viewContentSent = false;
 
   function t(key) {
     try {
@@ -31,15 +55,31 @@
     return FALLBACK[key] || "";
   }
 
-  function getChoice() {
-    try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
+  function readKey(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
   }
 
-  function setChoice(value) {
+  function writeKey(key, value) {
     try {
-      localStorage.setItem(CONSENT_KEY, value);
-      localStorage.setItem(CONSENT_KEY + "_at", new Date().toISOString());
+      localStorage.setItem(key, value);
+      localStorage.setItem(key + "_at", new Date().toISOString());
     } catch (e) {}
+  }
+
+  function getChoice() {
+    return readKey(CONSENT_KEY);
+  }
+
+  function getMarketing() {
+    return readKey(MARKETING_KEY);
+  }
+
+  function analyticsGranted() {
+    return getChoice() === "granted";
+  }
+
+  function marketingGranted() {
+    return getMarketing() === "granted";
   }
 
   function ensureStub() {
@@ -50,7 +90,7 @@
   }
 
   function grantAndConfig() {
-    if (getChoice() !== "granted" || typeof window.gtag !== "function") return;
+    if (!analyticsGranted() || typeof window.gtag !== "function") return;
     window.gtag("consent", "update", { analytics_storage: "granted" });
     if (!configured) {
       configured = true;
@@ -65,7 +105,8 @@
   }
 
   function loadAnalytics() {
-    if (getChoice() !== "granted") return;
+    if (!analyticsGranted()) return;
+    loadPostHog();
     try {
       ensureStub();
       if (scriptRequested) {
@@ -85,7 +126,7 @@
       script.async = true;
       script.src = "https://www.googletagmanager.com/gtag/js?id=" + MEASUREMENT_ID;
       script.onload = function () {
-        if (getChoice() !== "granted") {
+        if (!analyticsGranted()) {
           queue = [];
           try { window.gtag("consent", "update", { analytics_storage: "denied" }); } catch (e) {}
           return;
@@ -99,14 +140,15 @@
 
   function revokeAnalytics() {
     queue = [];
-    if (getChoice() === "granted") return;
+    revokePostHog();
+    if (analyticsGranted()) return;
     if (typeof window.gtag !== "function") return;
     try { window.gtag("consent", "update", { analytics_storage: "denied" }); } catch (e) {}
   }
 
   function flushQueue() {
-    if (getChoice() !== "granted" || !configured || typeof window.gtag !== "function") {
-      if (getChoice() !== "granted") queue = [];
+    if (!analyticsGranted() || !configured || typeof window.gtag !== "function") {
+      if (!analyticsGranted()) queue = [];
       return;
     }
     while (queue.length) {
@@ -117,13 +159,277 @@
 
   function send(name, params) {
     try {
-      if (getChoice() !== "granted") return;
+      if (!analyticsGranted()) return;
       if (!configured || typeof window.gtag !== "function") {
         queue.push([name, params]);
         return;
       }
       window.gtag("event", name, params);
     } catch (e) {}
+  }
+
+  /* Official PostHog snippet loader. It does not request array.js until init runs,
+     and init runs only after Analytics consent. */
+  function installPosthogStub() {
+    if (window.posthog && window.posthog.__SV) return;
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  }
+
+  function scrubValue(value, depth) {
+    if (value == null || depth > 8) return value;
+    if (typeof value === "string") {
+      if (!EMAIL_RE.test(value)) return value;
+      var cleaned = value.replace(EMAIL_RE, "").trim();
+      return cleaned;
+    }
+    if (typeof value !== "object") return value;
+    if (Object.prototype.toString.call(value) === "[object Date]") return value;
+    if (Array.isArray(value)) {
+      var arr = [];
+      for (var i = 0; i < value.length; i++) arr.push(scrubValue(value[i], depth + 1));
+      return arr;
+    }
+    var out = {};
+    for (var key in value) {
+      if (!Object.prototype.hasOwnProperty.call(value, key)) continue;
+      if (EMAIL_KEYS[String(key).toLowerCase()]) continue;
+      out[key] = scrubValue(value[key], depth + 1);
+    }
+    return out;
+  }
+
+  function stripPosthogEvent(event) {
+    try {
+      if (!event || !analyticsGranted()) return null;
+      if (event.properties) event.properties = scrubValue(event.properties, 0);
+      if (event.$set) event.$set = scrubValue(event.$set, 0);
+      if (event.$set_once) event.$set_once = scrubValue(event.$set_once, 0);
+      return event;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function flushPosthogQueue() {
+    if (!analyticsGranted() || !posthogReady || !window.posthog || typeof window.posthog.capture !== "function") {
+      if (!analyticsGranted()) posthogQueue = [];
+      return;
+    }
+    while (posthogQueue.length) {
+      var entry = posthogQueue.shift();
+      try { window.posthog.capture(entry[0], entry[1]); } catch (e) {}
+    }
+  }
+
+  function loadPostHog() {
+    if (!analyticsGranted()) return;
+    try {
+      installPosthogStub();
+      if (posthogReady && window.posthog && typeof window.posthog.opt_in_capturing === "function") {
+        window.posthog.opt_in_capturing({ captureEventName: false });
+        try { window.posthog.stopSessionRecording(); } catch (e) {}
+        flushPosthogQueue();
+        return;
+      }
+      if (posthogRequested) return;
+      posthogRequested = true;
+      window.posthog.init(POSTHOG_TOKEN, {
+        api_host: POSTHOG_HOST,
+        person_profiles: "identified_only",
+        capture_pageview: true,
+        autocapture: true,
+        disable_session_recording: true,
+        disable_surveys: true,
+        property_denylist: ["email", "$email", "phone", "$phone", "$input_value"],
+        before_send: stripPosthogEvent,
+        loaded: function (ph) {
+          posthogReady = true;
+          if (!analyticsGranted()) {
+            posthogQueue = [];
+            try { ph.opt_out_capturing(); } catch (e) {}
+            return;
+          }
+          try { ph.stopSessionRecording(); } catch (e) {}
+          flushPosthogQueue();
+        }
+      });
+    } catch (e) {}
+  }
+
+  function revokePostHog() {
+    posthogQueue = [];
+    if (analyticsGranted()) return;
+    if (!window.posthog || typeof window.posthog.opt_out_capturing !== "function") return;
+    try { window.posthog.opt_out_capturing(); } catch (e) {}
+  }
+
+  function cleanLabel(value) {
+    var text = String(value == null ? "" : value).replace(/[\r\n\t]/g, " ").replace(/\s+/g, " ").trim();
+    if (!text || text.indexOf("@") !== -1) return "waitlist";
+    if (text.length > 80) text = text.slice(0, 80);
+    return text;
+  }
+
+  function cleanUtm(value) {
+    if (typeof value !== "string") return "";
+    return value.trim().replace(/[^A-Za-z0-9._~+-]/g, "").slice(0, 100);
+  }
+
+  function leadAnalyticsParams(source, utm) {
+    var params = { form: cleanLabel(source) };
+    var bag = utm || {};
+    for (var i = 0; i < UTM_KEYS.length; i++) {
+      var key = UTM_KEYS[i];
+      var value = cleanUtm(bag[key]);
+      if (value) params[key] = value;
+    }
+    return params;
+  }
+
+  function captureWaitlistSignup(source, utm) {
+    if (!analyticsGranted()) return;
+    var params = leadAnalyticsParams(source, utm);
+    if (!posthogReady || !window.posthog || typeof window.posthog.capture !== "function") {
+      posthogQueue.push(["waitlist_signup", params]);
+      loadPostHog();
+      return;
+    }
+    try { window.posthog.capture("waitlist_signup", params); } catch (e) {}
+  }
+
+  /* Standard Meta fbevents base. The script tag is inserted only after Marketing consent. */
+  function installMetaStub() {
+    if (window.fbq) return;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+  }
+
+  function findFbeventsScript() {
+    var nodes = document.getElementsByTagName("script");
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].src && nodes[i].src.indexOf("fbevents.js") !== -1) return nodes[i];
+    }
+    return null;
+  }
+
+  function productViewParams() {
+    var root = document.getElementById("pdp-root");
+    if (!root) return null;
+    var handle = root.getAttribute("data-product-id") || "";
+    var sku = "";
+    var scripts = document.querySelectorAll('script[type="application/ld+json"]');
+    for (var i = 0; i < scripts.length; i++) {
+      try {
+        var data = JSON.parse(scripts[i].textContent || "");
+        if (data && data["@type"] === "Product" && data.sku) {
+          sku = String(data.sku);
+          break;
+        }
+      } catch (e) {}
+    }
+    var contentId = sku || handle;
+    if (!contentId) return null;
+    var params = { content_ids: [contentId], content_type: "product" };
+    var priceEl = root.querySelector(".pdp-purchase-col .pdp-price-val[data-price-eur]") || root.querySelector(".pdp-price-val[data-price-eur]");
+    var price = priceEl ? Number(priceEl.getAttribute("data-price-eur")) : NaN;
+    if (isFinite(price)) {
+      params.value = Math.round(price * 100) / 100;
+      params.currency = "EUR";
+    }
+    return params;
+  }
+
+  function trackMetaViewContent() {
+    if (viewContentSent || !metaConfigured || !marketingGranted() || typeof window.fbq !== "function") return;
+    var params = productViewParams();
+    if (!params) return;
+    viewContentSent = true;
+    try { window.fbq("track", "ViewContent", params); } catch (e) {}
+  }
+
+  function flushMetaQueue() {
+    if (!marketingGranted() || !metaConfigured || typeof window.fbq !== "function") {
+      if (!marketingGranted()) metaQueue = [];
+      return;
+    }
+    while (metaQueue.length) {
+      var params = metaQueue.shift();
+      try { window.fbq("track", "Lead", params); } catch (e) {}
+    }
+  }
+
+  function configureMeta() {
+    if (!marketingGranted() || typeof window.fbq !== "function") return;
+    try { window.fbq("consent", "grant"); } catch (e) {}
+    if (!metaConfigured) {
+      metaConfigured = true;
+      window.fbq("init", META_PIXEL_ID);
+      window.fbq("track", "PageView");
+      trackMetaViewContent();
+    }
+    flushMetaQueue();
+  }
+
+  function onMetaScript() {
+    metaScriptLoaded = true;
+    if (!marketingGranted()) return;
+    configureMeta();
+  }
+
+  function loadMeta() {
+    if (!marketingGranted()) return;
+    try {
+      if (metaConfigured) {
+        try { window.fbq("consent", "grant"); } catch (e) {}
+        flushMetaQueue();
+        return;
+      }
+      if (metaScriptLoaded) {
+        configureMeta();
+        return;
+      }
+      installMetaStub();
+      if (!metaRequested) {
+        metaRequested = true;
+        var script = findFbeventsScript();
+        if (script) {
+          script.addEventListener("load", onMetaScript);
+          script.addEventListener("error", function () {});
+          if (script.readyState === "complete" || script.readyState === "loaded") onMetaScript();
+        }
+      }
+    } catch (e) {}
+  }
+
+  function revokeMeta() {
+    metaQueue = [];
+    if (marketingGranted()) return;
+    if (typeof window.fbq !== "function") return;
+    try { window.fbq("consent", "revoke"); } catch (e) {}
+  }
+
+  function trackMetaLead(source) {
+    if (!marketingGranted()) return;
+    var params = { content_name: cleanLabel(source) };
+    if (!metaConfigured || typeof window.fbq !== "function") {
+      metaQueue.push(params);
+      loadMeta();
+      return;
+    }
+    try { window.fbq("track", "Lead", params); } catch (e) {}
+  }
+
+  function applyConsent() {
+    if (analyticsGranted()) loadAnalytics();
+    else revokeAnalytics();
+    if (marketingGranted()) loadMeta();
+    else revokeMeta();
   }
 
   function sanitizeItems(items) {
@@ -207,11 +513,20 @@
     if (node) node.textContent = value;
   }
 
+  function syncChoiceInputs() {
+    var analyticsBox = document.getElementById("consent-analytics");
+    var marketingBox = document.getElementById("consent-marketing");
+    if (analyticsBox) analyticsBox.checked = analyticsGranted();
+    if (marketingBox) marketingBox.checked = marketingGranted();
+  }
+
   function refreshConsentCopy() {
     var box = document.getElementById("consent-banner");
     if (box) box.setAttribute("aria-label", t("consent_label"));
     fill("consent-title", t("consent_title"));
     fill("consent-body", t("consent_body"));
+    fill("consent-analytics-label", t("consent_analytics"));
+    fill("consent-analytics-note", t("consent_analytics_note"));
     fill("consent-decline", t("consent_decline"));
     fill("consent-accept", t("consent_accept"));
     fill("consent-settings-link", t("consent_settings"));
@@ -276,11 +591,11 @@
       if (!choiceBtn || !box.contains(choiceBtn)) return;
       var value = choiceBtn.getAttribute("data-consent");
       if (value !== "granted" && value !== "denied") return;
-      setChoice(value);
+      writeKey(CONSENT_KEY, value);
+      writeKey(MARKETING_KEY, value);
       if (box.parentNode) box.parentNode.removeChild(box);
       syncConsentOffset();
-      if (value === "granted") loadAnalytics();
-      else revokeAnalytics();
+      applyConsent();
     });
     if (document.body) document.body.appendChild(box);
     syncConsentOffset();
@@ -318,14 +633,16 @@
       addFooterLink();
       document.addEventListener("click", onReserveClick, true);
       var choice = getChoice();
-      if (choice === "granted") loadAnalytics();
-      else if (choice !== "denied") showBanner();
+      if (choice === "granted" || choice === "denied") applyConsent();
+      else showBanner();
     } catch (e) {}
   }
 
   window.SOMNEVE_ANALYTICS = {
     reserve: trackReserve,
     beginCheckout: trackBeginCheckout,
+    waitlistSignup: captureWaitlistSignup,
+    lead: trackMetaLead,
     openSettings: showBanner
   };
 

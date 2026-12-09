@@ -5,7 +5,9 @@
  *   node .github/scripts/test_waitlist.mjs
  */
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { onRequestOptions, onRequestPost } from "../../functions/api/waitlist.js";
 
 const SUCCESS = "Thank you. Your Edition I reservation is saved.";
@@ -629,8 +631,69 @@ test("client script confirms only ok true, times out, and keeps the email", () =
   assert.equal(docs.includes("\u2013"), false, "docs/analytics.md has an en dash");
 });
 
+function htmlFiles(dir, out) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) htmlFiles(path, out);
+    else if (entry.name.endsWith(".html")) out.push(path);
+  }
+  return out;
+}
+
+test("saved waitlist does not send the email to analytics", () => {
+  const root = fileURLToPath(new URL("../..", import.meta.url));
+  const app = readFileSync(new URL("../../app.js", import.meta.url), "utf8");
+  const analytics = readFileSync(new URL("../../analytics.js", import.meta.url), "utf8");
+  const home = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
+  assert.match(app, /trackGenerateLead\(payload && payload\.source, utm\)/);
+  assert.match(app, /SOMNEVE_ANALYTICS\.waitlistSignup\(payload && payload\.source, utm\)/);
+  assert.match(app, /SOMNEVE_ANALYTICS\.lead\(payload && payload\.source\)/);
+  assert.equal(/waitlistSignup\(\s*payload\s*[,)]/.test(app), false);
+  assert.equal(/\.lead\(\s*payload\s*[,)]/.test(app), false);
+  assert.equal(app.includes("payload.email"), false);
+  const paramsFn = analytics.slice(
+    analytics.indexOf("function leadAnalyticsParams"),
+    analytics.indexOf("function captureWaitlistSignup")
+  );
+  assert.equal(paramsFn.includes("email"), false);
+  assert.match(analytics, /posthog\.capture\("waitlist_signup", params\)/);
+  assert.equal(/posthog\.identify\s*\(/.test(analytics), false);
+  assert.equal(/setPersonProperties\s*\(/.test(analytics), false);
+  assert.match(analytics, /fbq\("init", META_PIXEL_ID\)/);
+  assert.equal(/fbq\("init", META_PIXEL_ID,/.test(analytics), false);
+  assert.match(analytics, /opt_out_capturing/);
+  assert.match(analytics, /fbq\("consent", "revoke"\)/);
+  const loadPost = analytics.slice(analytics.indexOf("function loadPostHog"), analytics.indexOf("function revokePostHog"));
+  const loadMeta = analytics.slice(analytics.indexOf("function loadMeta"), analytics.indexOf("function revokeMeta"));
+  assert.ok(loadPost.indexOf('if (!analyticsGranted()) return;') < loadPost.indexOf("posthog.init"));
+  assert.ok(loadMeta.indexOf('if (!marketingGranted()) return;') < loadMeta.indexOf("installMetaStub"));
+  assert.match(home, /id="waitlist-form" class="underline-form ph-no-capture"/);
+  assert.match(home, /id="waitlist-email"[^>]*class="ph-no-capture"/);
+  assert.match(app, /id="reservation-form" class="underline-form ph-no-capture"/);
+  assert.match(app, /id="res-email"[^>]*class="ph-no-capture"/);
+  for (const file of htmlFiles(root, [])) {
+    const html = readFileSync(file, "utf8");
+    assert.equal(html.includes("posthog"), false, file + " must not embed PostHog");
+    assert.equal(html.includes("fbevents"), false, file + " must not embed fbevents");
+    assert.equal(html.includes("connect.facebook.net"), false, file + " must not embed the Meta pixel");
+  }
+});
+
 test("public address stays plain text and touched copy has no em or en dashes", () => {
-  const files = ["robots.txt", "agents.md", "llms.txt", "llms-full.txt", "index.html", "app.js", "functions/api/waitlist.js"];
+  const files = [
+    "robots.txt",
+    "agents.md",
+    "llms.txt",
+    "llms-full.txt",
+    "index.html",
+    "app.js",
+    "analytics.js",
+    "i18n.js",
+    "docs/analytics.md",
+    "docs/shopify-meta-purchase-pixel.js",
+    "functions/api/waitlist.js"
+  ];
   for (const file of files) {
     const text = readFileSync(new URL("../../" + file, import.meta.url), "utf8");
     assert.equal(text.includes("\u2014"), false, file + " has an em dash");
