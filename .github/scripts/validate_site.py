@@ -21,6 +21,8 @@ for p in cat["products"]:
 
 # 3. JSON-LD parses everywhere; homepage has all 5 products with canonical offer URLs
 pages = ["index.html", "404.html", "valentines.html"] + sorted(glob.glob("products/*.html"))
+journal_pages = ["journal/index.html"] + sorted(glob.glob("journal/*/index.html"))
+pages = pages + journal_pages
 by_sku = {p["sku"]: p for p in cat["products"]}
 home = {}
 for page in pages:
@@ -149,7 +151,81 @@ if "The Founding privilege" in valentines: fail("founding panel must not be stat
 for f in ["llms.txt", "llms-full.txt", "agents.md"]:
     if "https://somneve.com/valentines" not in read(f): fail("%s missing /valentines" % f)
 
-# 9. Every HTML page includes the shared analytics script (home, products, valentines, 404, journal when present).
+# 9. Journal: crawlable pages, schema, sitemap, source links, no draft scaffolding, no dashes
+journal_urls = [
+    "https://somneve.com/journal/",
+    "https://somneve.com/journal/how-to-choose-a-silk-pillowcase/",
+    "https://somneve.com/journal/what-is-momme/",
+    "https://somneve.com/journal/silk-vs-satin-pillowcase/",
+    "https://somneve.com/journal/sleep-lines-on-your-face/",
+    "https://somneve.com/journal/sleep-mask-side-sleeping-lashes/",
+    "https://somneve.com/journal/red-light-before-bed/",
+    "https://somneve.com/journal/bedroom-like-a-luxury-hotel/",
+]
+for loc in journal_urls:
+    if "<loc>%s</loc>" % loc not in sm: fail("sitemap.xml missing %s" % loc)
+if len(journal_pages) != 8: fail("expected 8 journal pages, found %d" % len(journal_pages))
+source_counts = {
+    "how-to-choose-a-silk-pillowcase": 13,
+    "what-is-momme": 7,
+    "silk-vs-satin-pillowcase": 19,
+    "sleep-lines-on-your-face": 9,
+    "sleep-mask-side-sleeping-lashes": 15,
+    "red-light-before-bed": 15,
+    "bedroom-like-a-luxury-hotel": 12,
+}
+faq_counts = {
+    "how-to-choose-a-silk-pillowcase": 5,
+    "what-is-momme": 5,
+    "silk-vs-satin-pillowcase": 6,
+    "sleep-lines-on-your-face": 5,
+    "sleep-mask-side-sleeping-lashes": 5,
+    "red-light-before-bed": 5,
+    "bedroom-like-a-luxury-hotel": 5,
+}
+for page in journal_pages:
+    html = read(page)
+    if "\u2014" in html or "\u2013" in html: fail("%s contains an em or en dash" % page)
+    for banned in ("DRAFT", "FOR COUNSEL", "internal link to add", "Target keyword", "Mapped product", "Journal Research Brief", "Made in"):
+        if banned in html: fail("%s contains %r" % (page, banned))
+    if 'href="/journal/"' not in html: fail("%s missing Journal footer link" % page)
+    if page == "journal/index.html":
+        if '"@type": "CollectionPage"' not in html or '"@type": "ItemList"' not in html:
+            fail("journal index missing CollectionPage or ItemList")
+        if "The SOMNÈVE Journal" not in html: fail("journal index missing title")
+        continue
+    slug = page.split("/")[1]
+    if '"@type": "Article"' not in html or '"@type": "FAQPage"' not in html:
+        fail("%s missing Article or FAQPage JSON-LD" % page)
+    if html.count('"@type": "Question"') != faq_counts[slug]:
+        fail("%s FAQ count %d, expected %d" % (page, html.count('"@type": "Question"'), faq_counts[slug]))
+    start = html.find('<div class="journal-prose">')
+    if start < 0: fail("%s missing prose" % page); continue
+    i = start + len('<div class="journal-prose">')
+    depth = 1
+    prose = None
+    while i < len(html) and depth:
+        nxt_open = html.find("<div", i)
+        nxt_close = html.find("</div>", i)
+        if nxt_close < 0: break
+        if nxt_open != -1 and nxt_open < nxt_close:
+            depth += 1
+            i = nxt_open + 4
+        else:
+            depth -= 1
+            end = nxt_close + len("</div>")
+            i = end
+            if depth == 0: prose = html[start:end]
+    if prose is None: fail("%s prose did not close" % page); continue
+    nlinks = len(re.findall(r'href="https?://', prose))
+    if nlinks != source_counts[slug]:
+        fail("%s source links %d, expected %d" % (page, nlinks, source_counts[slug]))
+    visible = re.sub(r"<[^>]+>", " ", prose)
+    for sentence in re.split(r"(?<=[.!?])\s+", visible):
+        if re.search(r"OEKO-TEX", sentence) and re.search(r"SOMNÈVE|Nuage", sentence):
+            fail("%s implies an OEKO-TEX claim: %s" % (page, sentence[:160]))
+
+# 10. Every HTML page includes the shared analytics script (home, products, valentines, 404, journal).
 html_pages = []
 for root, dirs, files in os.walk("."):
     dirs[:] = [d for d in dirs if d not in (".git", "node_modules")]
