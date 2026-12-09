@@ -1633,6 +1633,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderBag();
   initScrollReveals();
   initPDPControls();
+  initAmbientVideos();
   fetch("/prices.json")
     .then((res) => (res.ok ? res.json() : null))
     .then((data) => {
@@ -1751,3 +1752,81 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+
+/* Progressive ambient quiet-luxury video loops (zero LCP hit, auto-pause offscreen, respects reduced motion) */
+function initAmbientVideos() {
+  const slots = Array.from(document.querySelectorAll("[data-ambient-video]"));
+  if (!slots.length) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (navigator.connection && navigator.connection.saveData) return;
+
+  function mountSlot(slot) {
+    if (slot.dataset.videoMounted === "1") return;
+    slot.dataset.videoMounted = "1";
+    const src = slot.dataset.ambientVideo;
+    if (!src) return;
+    const video = document.createElement("video");
+    video.className = slot.dataset.videoClass || "hero-video";
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("loop", "");
+    video.preload = "metadata";
+    if (slot.dataset.poster) video.poster = slot.dataset.poster;
+    video.src = src;
+
+    const markReady = () => {
+      video.classList.add("is-ready");
+      const p = video.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    };
+    video.addEventListener("canplay", markReady, { once: true });
+    slot.appendChild(video);
+
+    if ("IntersectionObserver" in window) {
+      const playObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const p = video.play();
+              if (p && typeof p.catch === "function") p.catch(() => {});
+            } else {
+              video.pause();
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      playObs.observe(slot);
+    }
+  }
+
+  slots.forEach((slot) => {
+    if (slot.dataset.eager === "true") {
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(() => mountSlot(slot), { timeout: 900 });
+      } else {
+        window.setTimeout(() => mountSlot(slot), 180);
+      }
+    } else if ("IntersectionObserver" in window) {
+      const loadObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              loadObs.unobserve(slot);
+              mountSlot(slot);
+            }
+          });
+        },
+        { rootMargin: "320px 0px" }
+      );
+      loadObs.observe(slot);
+    } else {
+      mountSlot(slot);
+    }
+  });
+}

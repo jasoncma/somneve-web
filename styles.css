@@ -4081,6 +4081,7 @@ select.lang-select::-ms-expand {
 .editorial-interlude-bg {
   position: absolute;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -4089,7 +4090,7 @@ select.lang-select::-ms-expand {
 
 .editorial-interlude-inner {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: 680px;
 }
 
@@ -4106,4 +4107,86 @@ select.lang-select::-ms-expand {
   letter-spacing: -0.01em;
   color: var(--ink-on-dark);
   margin: 0.85rem 0 0;
+  text-shadow: 0 1px 18px rgba(18, 14, 11, 0.55);
+}
+
+/* === Ambient silk loop (editorial interlude and Nuage study) === */
+.editorial-interlude-video-slot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.editorial-interlude-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-expo);
+}
+
+.editorial-interlude-video.is-ready {
+  opacity: 0.42;
+}
+
+.pdp-motion-card {
+  margin-top: 1.25rem;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.pdp-motion-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-espresso);
+}
+
+.pdp-motion-frame-wide {
+  aspect-ratio: 16 / 9;
+}
+
+.pdp-motion-poster,
+.pdp-motion-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pdp-motion-video {
+  opacity: 0;
+  transition: opacity 750ms var(--ease-expo);
+}
+
+.pdp-motion-video.is-ready {
+  opacity: 1;
+}
+
+.pdp-motion-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-interlude-video,
+  .pdp-motion-video {
+    display: none !important;
+  }
 }
