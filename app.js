@@ -665,6 +665,7 @@ function addToBag(productId, finishOverride, sizeOverride, openAfter = true) {
   renderBag();
   if (openAfter) {
     openBag();
+  } else {
     showToast(`Added ${itemData.name} to bag`);
   }
 }
@@ -1436,7 +1437,7 @@ window.somneveOnLangChange = function somneveOnLangChange() {
 document.addEventListener("DOMContentLoaded", () => {
   fillUtmInputs(document.getElementById("waitlist-form"));
   initFoundingBar();
-  initFoundingPanel();
+  // Mid-scroll popup intentionally disabled for calm luxury browsing.
 
   const currencySelect = document.getElementById("currency-select");
   if (currencySelect) {
