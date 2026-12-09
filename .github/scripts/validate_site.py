@@ -43,6 +43,32 @@ for loc in [p["url"] for p in cat["products"]] + ["https://somneve.com/.well-kno
     if "<loc>%s</loc>" % loc not in sm: fail("sitemap.xml missing %s" % loc)
 
 # 5. published prices match the fixed retail list. No rate conversion.
+if "currencies" in cat or "rate" in json.dumps(cat):
+    fail("catalog.json must not publish a currency conversion rate")
+if "Do not convert from euros." not in cat["brand"].get("pricing_note", ""):
+    fail("catalog.json missing fixed-price note")
+if "Do not convert from euros." not in json.dumps(ucp):
+    fail("ucp missing fixed-price note")
+prices = json.loads(read("prices.json"))["products"]
+for p in cat["products"]:
+    row = prices.get(p["id"])
+    if not row: fail("catalog product missing from prices.json: %s" % p["id"]); continue
+    for key, field in (("eur", "price_eur"), ("gbp", "price_gbp"), ("aed", "price_aed"), ("usd", "price_usd"), ("cad", "price_cad")):
+        if key in row:
+            if p.get(field) != row[key]: fail("%s %s is %s, prices.json says %s" % (p["id"], field, p.get(field), row[key]))
+        elif field in p:
+            fail("%s must not publish %s" % (p["id"], field))
+for f in ["llms.txt", "llms-full.txt", "agents.md"]:
+    if "Do not convert from euros." not in read(f): fail("%s missing fixed-price note" % f)
+for root, dirs, files in os.walk("."):
+    dirs[:] = [d for d in dirs if d != ".git"]
+    for fn in files:
+        p = os.path.join(root, fn)
+        try: txt = read(p)
+        except Exception: continue
+        cleaned = re.sub(r"(?:font-size|line-height)\s*:\s*(?:1\.08|0\.86)(?:rem)?", "", txt)
+        if re.search(r"1\.08|0\.86|3\.96", cleaned):
+            fail("conversion rate still published in %s" % p)
 fixed = {
     255: (375, 215, 1000),
     120: (175, 100, 475),

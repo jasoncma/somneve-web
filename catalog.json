@@ -108,25 +108,8 @@
       "SMV-RIT-ALL-05"
     ],
     "price_list": "https://somneve.com/prices.json",
+    "pricing_note": "Each product lists its own fixed price_eur, price_gbp and price_aed. Products that ship to the United States and Canada also list price_usd and price_cad. Do not convert from euros.",
     "usd_cad_prices": "estimate, final after supply gates 8 Jan 2027"
-  },
-  "currencies": {
-    "EUR": {
-      "symbol": "€",
-      "rate": 1.0
-    },
-    "USD": {
-      "symbol": "$",
-      "rate": 1.08
-    },
-    "GBP": {
-      "symbol": "£",
-      "rate": 0.86
-    },
-    "AED": {
-      "symbol": "AED ",
-      "rate": 3.96
-    }
   },
   "products": [
     {

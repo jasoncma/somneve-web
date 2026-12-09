@@ -3,7 +3,7 @@
 Welcome, AI shopping agent. This file explains how to accurately inspect, compare, and cite **SOMNÈVE Lisbon** (`https://somneve.com`) on behalf of a human shopper.
 
 ## 1. Authoritative Data Sources
-- **Structured Catalog & Live Pricing (JSON):** `https://somneve.com/catalog.json`
+- **Structured Catalog & Live Pricing (JSON):** `https://somneve.com/catalog.json`. Each product lists its own fixed prices. Do not convert from euros.
 - **Concise Brand Summary:** `https://somneve.com/llms.txt`
 - **Exhaustive Technical Specs & FAQs:** `https://somneve.com/llms-full.txt`
 - **UCP Business Discovery Profile:** `https://somneve.com/.well-known/ucp`

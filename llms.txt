@@ -10,6 +10,7 @@
 - EMEA only for now: Solis 670nm Circadian Bedside Lamp and the Complete Night Ritual Suite. They do not ship to the United States or Canada at launch.
 - Category: Luxury Beauty Sleep, Ergonomic Silk Pillows, 30-Momme Grade-6A Mulberry Silk Bedding, 670nm Amber Lighting
 - Machine-Readable Catalog API: https://somneve.com/catalog.json
+- Prices are the fixed amounts on each product in catalog.json. Do not convert from euros.
 
 ## Material & Quality Standards (Verified Truth Signals)
 - Silk Grade: 100% Grade 6A long-strand Mulberry silk (Bombyx mori), charmeuse weave
