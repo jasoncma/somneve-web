@@ -24,7 +24,7 @@
       announce_label: "Announcements",
       announce_founding: "Join by 2 February for the 10% Founding privilege.",
       announce_duties: "Duties and taxes included.",
-      announce_trial: "60-night sleep trial.",
+      announce_trial: "A 60-night sleep trial on L'Arc and Solis.",
       partner_eyebrow: "03 · Hotels & Spas",
       partner_title: "Hospitality & Ateliers",
       partner_body: "We partner with boutique hotels, spas, and aesthetic clinics to place L'Arc pillows and 670nm bedside lamps in private suites.",
@@ -133,6 +133,7 @@
       pdp_acc_specs: "Materials & Specifications",
       pdp_acc_care: "Care & Longevity",
       pdp_acc_shipping: "Shipping & 60-Night Trial",
+      pdp_acc_shipping_plain: "Shipping & Returns",
       pdp_pair_eyebrow: "Complete Your Sanctuary",
       pdp_pair_title: "Pair With Edition I",
       pdp_view_details: "View Details",
@@ -155,7 +156,7 @@
       announce_label: "Annonces",
       announce_founding: "Avant le 2 février, privilège fondateur de 10%.",
       announce_duties: "Droits et taxes inclus.",
-      announce_trial: "Essai de 60 nuits.",
+      announce_trial: "Un essai de 60 nuits sur L'Arc et Solis.",
       partner_eyebrow: "03 · Hôtels et spas",
       partner_title: "Programme partenaires boutiques",
       partner_body: "Nous travaillons avec des spas de luxe, des hôtels, des conciergeries beauté et des boutiques bien-être pour placer les oreillers L'Arc et les lampes de chevet 670 nm dans les chambres privées.",
@@ -264,6 +265,7 @@
       pdp_acc_specs: "Matières & Caractéristiques",
       pdp_acc_care: "Entretien & Durabilité",
       pdp_acc_shipping: "Livraison & Essai 60 Nuits",
+      pdp_acc_shipping_plain: "Livraison & Retours",
       pdp_pair_eyebrow: "Complétez Votre Chambre",
       pdp_pair_title: "Associer à l'Édition I",
       pdp_view_details: "Voir la Pièce",
@@ -286,7 +288,7 @@
       announce_label: "Anuncios",
       announce_founding: "Antes del 2 de febrero, privilegio fundador del 10%.",
       announce_duties: "Impuestos y aranceles incluidos.",
-      announce_trial: "Prueba de 60 noches.",
+      announce_trial: "Una prueba de 60 noches en L'Arc y Solis.",
       partner_eyebrow: "03 · Hoteles y spas",
       partner_title: "Programa de socios boutique",
       partner_body: "Trabajamos con spas de lujo, hoteles, concierges de belleza y boutiques de bienestar para colocar las almohadas L'Arc y las lámparas de mesilla de 670 nm en habitaciones privadas.",
@@ -395,6 +397,7 @@
       pdp_acc_specs: "Materiales y Especificaciones",
       pdp_acc_care: "Cuidado y Durabilidad",
       pdp_acc_shipping: "Envío y Prueba de 60 Noches",
+      pdp_acc_shipping_plain: "Envío y devoluciones",
       pdp_pair_eyebrow: "Completa Tu Descanso",
       pdp_pair_title: "Combina Con Edición I",
       pdp_view_details: "Ver Detalles",
@@ -417,7 +420,7 @@
       announce_label: "Anúncios",
       announce_founding: "Até 2 de fevereiro, privilégio fundador de 10%.",
       announce_duties: "Impostos incluídos.",
-      announce_trial: "Teste de 60 noites.",
+      announce_trial: "Um teste de 60 noites em L'Arc e Solis.",
       partner_eyebrow: "03 · Hotéis e spas",
       partner_title: "Programa de parceiros boutique",
       partner_body: "Trabalhamos com spas de luxo, hotéis, concierges de beleza e boutiques de bem-estar para colocar as almofadas L'Arc e os candeeiros de cabeceira de 670 nm em quartos privados.",
@@ -526,6 +529,7 @@
       pdp_acc_specs: "Materiais e Especificações",
       pdp_acc_care: "Cuidados e Longevidade",
       pdp_acc_shipping: "Envio e Teste de 60 Noites",
+      pdp_acc_shipping_plain: "Envio e devoluções",
       pdp_pair_eyebrow: "Complete o Seu Quarto",
       pdp_pair_title: "Combine Com a Edição I",
       pdp_view_details: "Ver Detalhes",
@@ -548,7 +552,7 @@
       announce_label: "Hinweise",
       announce_founding: "Bis 2. Februar: 10% Gründerprivileg.",
       announce_duties: "Zölle und Steuern inklusive.",
-      announce_trial: "60 Nächte Probe.",
+      announce_trial: "Eine 60-Nächte-Probe für L'Arc und Solis.",
       partner_eyebrow: "03 · Hotels und Spas",
       partner_title: "Boutique-Partnerprogramm",
       partner_body: "Wir arbeiten mit Luxus-Spas, Hotels, Beauty-Concierges und Wellness-Boutiquen, um L'Arc-Kissen und 670-nm-Nachttischlampen in privaten Zimmern zu platzieren.",
@@ -657,6 +661,7 @@
       pdp_acc_specs: "Materialien & Spezifikationen",
       pdp_acc_care: "Pflege & Langlebigkeit",
       pdp_acc_shipping: "Versand & 60 Nächte Testen",
+      pdp_acc_shipping_plain: "Versand & Rückgabe",
       pdp_pair_eyebrow: "Vervollständigen Sie Ihr Ritual",
       pdp_pair_title: "Passend aus Edition I",
       pdp_view_details: "Details ansehen",
@@ -679,7 +684,7 @@
       announce_label: "إعلانات",
       announce_founding: "قبل 2 فبراير، امتياز التأسيس 10%.",
       announce_duties: "الرسوم والضرائب مشمولة.",
-      announce_trial: "تجربة 60 ليلة.",
+      announce_trial: "تجربة 60 ليلة على L'Arc وSolis.",
       partner_eyebrow: "03 · فنادق وسبا",
       partner_title: "برنامج شركاء البوتيك",
       partner_body: "نعمل مع المنتجعات الفاخرة والفنادق وكونسيرج الجمال ومتاجر العافية لنضع وسائد لارك ومصابيح السرير 670 نانومتر في الغرف الخاصة.",
@@ -788,6 +793,7 @@
       pdp_acc_specs: "الخامات والمواصفات",
       pdp_acc_care: "العناية والمتانة",
       pdp_acc_shipping: "الشحن وتجربة 60 ليلة",
+      pdp_acc_shipping_plain: "الشحن والإرجاع",
       pdp_pair_eyebrow: "أكملي غرفتك",
       pdp_pair_title: "ينسجم مع الإصدار الأول",
       pdp_view_details: "عرض التفاصيل",
@@ -1101,7 +1107,8 @@
       if (accs.length >= 3) {
         writeHtml(accs[0], `${t("pdp_acc_specs")} <span>+</span>`);
         writeHtml(accs[1], `${t("pdp_acc_care")} <span>+</span>`);
-        writeHtml(accs[2], `${t("pdp_acc_shipping")} <span>+</span>`);
+        const trialShipping = /larc-pillow|solis-lamp|complete-suite/.test(location.pathname || "");
+        writeHtml(accs[2], `${t(trialShipping ? "pdp_acc_shipping" : "pdp_acc_shipping_plain")} <span>+</span>`);
       }
       const pairSec = document.querySelector("#pdp-root > section:last-of-type");
       if (pairSec) {
