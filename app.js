@@ -150,6 +150,171 @@ const SUITE_PRODUCT = {
   defaultSize: "EU Standard Pillowcase"
 };
 
+/* Colorway media map for smooth swatch-to-photo switching across homepage, PDPs, and bag */
+const FINISH_MEDIA = {
+  "somneve-larc-pillow": {
+    "Champagne Ivory": {
+      base: "assets/opt/pillow",
+      fallback: "assets/pillow.jpg",
+      widths: [320, 640, 960, 1152],
+      width: 1152,
+      height: 864,
+      hasModern: true,
+      alt: "L'Arc Anti-Wrinkle Ergonomic Pillow in Champagne Ivory 30-momme silk"
+    },
+    "Espresso Taupe": {
+      base: "assets/opt/pillow-espresso",
+      fallback: "assets/pillow-espresso.jpg",
+      widths: [320, 640, 960, 1152],
+      width: 1152,
+      height: 864,
+      hasModern: false,
+      alt: "L'Arc Anti-Wrinkle Ergonomic Pillow in Espresso Taupe 30-momme silk"
+    }
+  },
+  "somneve-nuage-pillowcase": {
+    "Champagne Ivory": {
+      base: "assets/opt/pillowcase",
+      fallback: "assets/pillowcase.jpg",
+      widths: [320, 640, 960, 1152],
+      width: 1152,
+      height: 864,
+      hasModern: true,
+      alt: "Nuage 30-Momme Mulberry Silk Pillowcase in Champagne Ivory"
+    },
+    "Espresso Taupe": {
+      base: "assets/opt/pillowcase-espresso",
+      fallback: "assets/pillowcase-espresso.jpg",
+      widths: [320, 640, 960, 1152],
+      width: 1152,
+      height: 864,
+      hasModern: false,
+      alt: "Nuage 30-Momme Mulberry Silk Pillowcase in Espresso Taupe"
+    },
+    "Alabaster": {
+      base: "assets/opt/pillowcase-alabaster",
+      fallback: "assets/pillowcase-alabaster.jpg",
+      widths: [320, 640, 960, 1152],
+      width: 1152,
+      height: 864,
+      hasModern: false,
+      alt: "Nuage 30-Momme Mulberry Silk Pillowcase in Warm Alabaster"
+    }
+  },
+  "somneve-voile-mask": {
+    "Espresso Taupe": {
+      base: "assets/opt/mask",
+      fallback: "assets/mask.jpg",
+      widths: [320, 640, 960, 1152],
+      width: 1152,
+      height: 864,
+      hasModern: true,
+      alt: "Voile 3D Zero-Lash Blackout Silk Mask in Espresso Taupe"
+    },
+    "Champagne Ivory": {
+      base: "assets/opt/mask-champagne",
+      fallback: "assets/mask-champagne.jpg",
+      widths: [320, 640, 960, 1152],
+      width: 1152,
+      height: 864,
+      hasModern: false,
+      alt: "Voile 3D Zero-Lash Blackout Silk Mask in Champagne Ivory"
+    }
+  },
+  "somneve-complete-ritual": {
+    "Champagne Ivory & Travertine Trunk": {
+      base: "assets/opt/hero",
+      fallback: "assets/hero.jpg",
+      widths: [320, 640, 960, 1344],
+      width: 1344,
+      height: 756,
+      hasModern: true,
+      alt: "The Complete Night Ritual Suite in Champagne Ivory silk"
+    },
+    "Espresso Taupe & Travertine Trunk": {
+      base: "assets/opt/suite-espresso",
+      fallback: "assets/suite-espresso.jpg",
+      widths: [320, 640, 960, 1344],
+      width: 1344,
+      height: 756,
+      hasModern: false,
+      alt: "The Complete Night Ritual Suite in Espresso Taupe silk"
+    }
+  }
+};
+
+function getFinishMedia(productId, finish) {
+  const byProduct = FINISH_MEDIA[productId];
+  return byProduct && byProduct[finish] ? byProduct[finish] : null;
+}
+
+function getFinishImage(productId, finish, fallback) {
+  const media = getFinishMedia(productId, finish);
+  return media ? media.fallback : fallback;
+}
+
+function swapPictureToFinish(imgEl, productId, finish) {
+  const media = getFinishMedia(productId, finish);
+  if (!imgEl || !media) return;
+  const prefix = IS_PDP ? "../" : "";
+  const base = `${prefix}${media.base}`;
+  const srcsetFor = (ext) => media.widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(", ");
+  const fallbackWidth = media.widths.includes(960) ? 960 : media.widths[media.widths.length - 1];
+  const targetSrc = `${base}-${fallbackWidth}.jpg`;
+  if (imgEl.getAttribute("src") === targetSrc) return;
+
+  const applySwap = () => {
+    const picture = imgEl.closest("picture");
+    if (picture) {
+      picture.querySelectorAll("source").forEach((source) => {
+        if (media.hasModern) {
+          const type = source.getAttribute("type") || "";
+          const ext = type.includes("avif") ? "avif" : "webp";
+          source.removeAttribute("media");
+          source.srcset = srcsetFor(ext);
+        } else {
+          source.setAttribute("media", "not all");
+        }
+      });
+    }
+    imgEl.srcset = srcsetFor("jpg");
+    imgEl.src = targetSrc;
+    imgEl.width = media.width;
+    imgEl.height = media.height;
+    imgEl.alt = media.alt;
+  };
+
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    applySwap();
+    return;
+  }
+
+  imgEl.classList.add("is-swapping");
+  window.setTimeout(() => {
+    applySwap();
+    const finishFade = () => imgEl.classList.remove("is-swapping");
+    if (imgEl.complete) {
+      window.requestAnimationFrame(finishFade);
+    } else {
+      imgEl.addEventListener("load", finishFade, { once: true });
+      imgEl.addEventListener("error", finishFade, { once: true });
+      window.setTimeout(finishFade, 420);
+    }
+  }, 110);
+}
+
+const preloadedFinishUrls = new Set();
+function preloadFinishMedia(productId, finish) {
+  const media = getFinishMedia(productId, finish);
+  if (!media) return;
+  const prefix = IS_PDP ? "../" : "";
+  const url = `${prefix}${media.base}-960.jpg`;
+  if (preloadedFinishUrls.has(url)) return;
+  preloadedFinishUrls.add(url);
+  const img = new Image();
+  img.src = url;
+}
+
 function loadStored(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -481,6 +646,7 @@ function addToBag(productId, finishOverride, sizeOverride, openAfter = true) {
   if (existing) {
     existing.qty += 1;
     existing.priceEur = itemData.priceEur;
+    existing.image = getFinishImage(itemData.id, finish, itemData.image);
   }
   else {
     state.bag.push({
@@ -490,7 +656,7 @@ function addToBag(productId, finishOverride, sizeOverride, openAfter = true) {
       finish,
       size,
       priceEur: itemData.priceEur,
-      image: itemData.image,
+      image: getFinishImage(itemData.id, finish, itemData.image),
       qty: 1
     });
   }
@@ -917,6 +1083,7 @@ function initPDPControls() {
         picture.querySelectorAll("source").forEach((source) => {
           const type = source.getAttribute("type") || "";
           const ext = type.includes("avif") ? "avif" : "webp";
+          source.removeAttribute("media");
           source.srcset = srcsetFor(ext);
         });
       }
@@ -967,6 +1134,7 @@ function initPDPControls() {
 
   // PDP Finish Swatches
   pdpRoot.querySelectorAll('[data-action="select-finish"]').forEach((btn) => {
+    btn.addEventListener("pointerenter", () => preloadFinishMedia(productId, btn.dataset.finish));
     btn.addEventListener("click", () => {
       const finish = btn.dataset.finish;
       state.selectedFinishes[productId] = finish;
@@ -974,6 +1142,7 @@ function initPDPControls() {
       btn.classList.add("active");
       const label = document.getElementById("pdp-finish-label");
       if (label) label.textContent = finish;
+      swapPictureToFinish(mainImg, productId, finish);
       updateStickyPDPBar(productId);
     });
   });
@@ -1324,6 +1493,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // Homepage product grid delegation
   const grid = document.getElementById("product-grid");
   if (grid) {
+    grid.addEventListener("pointerover", (e) => {
+      const btn = e.target.closest('[data-action="select-finish"]');
+      if (btn) preloadFinishMedia(btn.dataset.id, btn.dataset.finish);
+    });
     grid.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-action]");
       if (!btn) return;
@@ -1335,6 +1508,8 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.classList.add("active");
         const label = card.querySelector(`[data-finish-label="${id}"]`);
         if (label) label.textContent = finish;
+        const primaryImg = card.querySelector(".product-img-primary");
+        swapPictureToFinish(primaryImg, id, finish);
       } else if (action === "add-to-bag") {
         addToBag(id);
       } else if (action === "open-specs") {
