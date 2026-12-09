@@ -125,7 +125,8 @@
             "SMV-SOL-670-04",
             "SMV-RIT-ALL-05"
           ],
-          "price_list": "https://somneve.com/prices.json"
+          "price_list": "https://somneve.com/prices.json",
+          "pricing_note": "Each product in catalog.json lists its own fixed price_eur, price_gbp and price_aed. Products that ship to the United States and Canada also list price_usd and price_cad. Do not convert from euros."
         }
       ],
       "dev.ucp.shopping.checkout": [

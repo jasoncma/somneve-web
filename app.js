@@ -4,12 +4,24 @@
    ========================================================================== */
 
 const CURRENCIES = {
-  EUR: { symbol: "€", rate: 1.0 },
-  USD: { symbol: "$", rate: 1.08 },
-  CAD: { symbol: "CA$", rate: 1.5 },
-  GBP: { symbol: "£", rate: 0.86 },
-  AED: { symbol: "AED ", rate: 3.96 }
+  EUR: { symbol: "€" },
+  USD: { symbol: "$" },
+  CAD: { symbol: "CA$" },
+  GBP: { symbol: "£" },
+  AED: { symbol: "AED " }
 };
+
+/* Fixed retail list. Display never multiplies by a currency rate. */
+const PRICE_TABLE = {
+  "somneve-larc-pillow": { EUR: 255, GBP: 215, AED: 1000, USD: 375, CAD: 495 },
+  "somneve-nuage-pillowcase": { EUR: 120, GBP: 100, AED: 475, USD: 175, CAD: 265 },
+  "somneve-voile-mask": { EUR: 90, GBP: 75, AED: 350, USD: 135, CAD: 195 },
+  "somneve-solis-lamp": { EUR: 460, GBP: 385, AED: 1800 },
+  "somneve-complete-ritual": { EUR: 695, GBP: 575, AED: 2500 }
+};
+
+const SUITE_COMPARE = { EUR: 925, GBP: 775, AED: 3625 };
+const SUITE_SAVE = { EUR: 230, GBP: 200, AED: 1125 };
 
 let PRICES = null;
 const EMEA_ONLY_IDS = new Set(["somneve-solis-lamp", "somneve-complete-ritual"]);
@@ -18,13 +30,10 @@ function marketIsUsOrCa() {
   return state.currency === "USD" || state.currency === "CAD";
 }
 
-function fixedAmount(eurAmount, productId) {
-  if (!PRICES || (state.currency !== "USD" && state.currency !== "CAD")) return null;
-  const products = PRICES.products || {};
-  const row = (productId && products[productId]) || Object.values(products).find((item) => item.eur === eurAmount);
-  if (!row) return null;
-  const amount = state.currency === "USD" ? row.usd : row.cad;
-  return amount == null ? null : amount;
+function listedAmount(productId, currency) {
+  const row = PRICE_TABLE[productId];
+  if (!row || row[currency] == null) return null;
+  return row[currency];
 }
 
 function usCaShippingText() {
@@ -115,7 +124,7 @@ const PRODUCTS = [
     sku: "SMV-SOL-670-04",
     name: "Solis 670nm Circadian Lamp",
     subtitle: "Hand-blown alabaster & honed travertine cordless lamp with 0% blue light",
-    priceEur: 195,
+    priceEur: 460,
     image: "assets/lamp.jpg",
     finishes: ["Travertine & Brushed Brass"],
     defaultSize: "Cordless USB-C",
@@ -134,8 +143,8 @@ const SUITE_PRODUCT = {
   id: "somneve-complete-ritual",
   slug: "complete-suite.html",
   name: "The Complete Night Ritual Suite",
-  priceEur: 495,
-  compareAtEur: 660,
+  priceEur: 695,
+  compareAtEur: 925,
   image: "brand-kit/packaging-mockup.jpg",
   finish: "Champagne Ivory & Travertine Trunk",
   defaultSize: "EU Standard Pillowcase"
@@ -154,6 +163,25 @@ function saveStored(key, val) {
   try {
     localStorage.setItem(key, JSON.stringify(val));
   } catch {}
+}
+
+function catalogPriceEur(productId) {
+  if (productId === SUITE_PRODUCT.id) return SUITE_PRODUCT.priceEur;
+  const product = PRODUCTS.find((p) => p.id === productId);
+  return product ? product.priceEur : null;
+}
+
+function repriceBag(bag) {
+  if (!Array.isArray(bag)) return [];
+  let changed = false;
+  const next = bag.map((item) => {
+    const price = catalogPriceEur(item && item.id);
+    if (price == null || item.priceEur === price) return item;
+    changed = true;
+    return Object.assign({}, item, { priceEur: price });
+  });
+  if (changed) saveStored("somneve_bag_v1", next);
+  return next;
 }
 
 const state = {
@@ -178,24 +206,27 @@ const state = {
     climate: "warm",
     palette: "Champagne Ivory"
   },
-  bag: loadStored("somneve_bag_v1", [])
+  bag: repriceBag(loadStored("somneve_bag_v1", []))
 };
 
 function formatMoney(currency, amount) {
-  const rounded = Math.round(amount);
-  if (currency === "USD") return `$${rounded.toLocaleString("en-US")}`;
-  if (currency === "CAD") return `CA$${rounded.toLocaleString("en-US")}`;
-  if (currency === "EUR") return `€${rounded.toLocaleString("en-US")}`;
+  const whole = Math.abs(amount - Math.round(amount)) < 1e-9;
+  const text = whole
+    ? Math.round(amount).toLocaleString("en-US")
+    : amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  if (currency === "USD") return `$${text}`;
+  if (currency === "CAD") return `CA$${text}`;
+  if (currency === "EUR") return `€${text}`;
   const cfg = CURRENCIES[currency] || CURRENCIES.EUR;
-  return `${cfg.symbol}${rounded.toLocaleString("en-US")}`;
+  return `${cfg.symbol}${text}`;
 }
 
 function lineAmount(productId, eurUnit, qty = 1) {
-  const fixed = fixedAmount(eurUnit, productId);
-  if (fixed != null) return { currency: state.currency, amount: fixed * qty };
-  if (state.currency === "USD" || state.currency === "CAD") return { currency: "EUR", amount: eurUnit * qty };
-  const cfg = CURRENCIES[state.currency] || CURRENCIES.EUR;
-  return { currency: state.currency, amount: Math.round(eurUnit * qty * cfg.rate) };
+  const listed = listedAmount(productId, state.currency);
+  if (listed != null) return { currency: state.currency, amount: listed * qty };
+  const eur = listedAmount(productId, "EUR");
+  if (eur != null) return { currency: "EUR", amount: eur * qty };
+  return { currency: "EUR", amount: eurUnit * qty };
 }
 
 function formatLines(lines, discount = 1) {
@@ -244,9 +275,13 @@ function syncDisplayedPrices() {
   const suitePrice = document.getElementById("suite-price");
   const suiteCompare = document.getElementById("suite-compare");
   const suiteSave = document.getElementById("suite-save");
+  const suiteCurrency = SUITE_COMPARE[state.currency] != null ? state.currency : "EUR";
   if (suitePrice) suitePrice.textContent = formatPrice(SUITE_PRODUCT.priceEur, SUITE_PRODUCT.id);
-  if (suiteCompare) suiteCompare.textContent = formatPrice(SUITE_PRODUCT.compareAtEur);
-  if (suiteSave) suiteSave.textContent = `Save ${formatPrice(SUITE_PRODUCT.compareAtEur - SUITE_PRODUCT.priceEur)}`;
+  if (suiteCompare) suiteCompare.textContent = formatMoney(suiteCurrency, SUITE_COMPARE[suiteCurrency]);
+  if (suiteSave) suiteSave.textContent = `Save ${formatMoney(suiteCurrency, SUITE_SAVE[suiteCurrency])}`;
+  document.querySelectorAll("[data-suite-save]").forEach((el) => {
+    el.textContent = formatMoney(suiteCurrency, SUITE_SAVE[suiteCurrency]);
+  });
 }
 
 /* AI Ritual Concierge (Homepage) */
@@ -432,7 +467,10 @@ function addToBag(productId, finishOverride, sizeOverride, openAfter = true) {
   const key = `${itemData.id}__${finish}__${size}`;
   const existing = state.bag.find((i) => i.key === key);
 
-  if (existing) existing.qty += 1;
+  if (existing) {
+    existing.qty += 1;
+    existing.priceEur = itemData.priceEur;
+  }
   else {
     state.bag.push({
       key,
@@ -461,6 +499,34 @@ function updateQty(key, delta) {
   if (state.bag[idx].qty <= 0) state.bag.splice(idx, 1);
   saveStored("somneve_bag_v1", state.bag);
   renderBag();
+}
+
+function suiteUpsellHtml() {
+  const ids = new Set(state.bag.map((item) => item.id));
+  const ready = ids.has("somneve-larc-pillow") && ids.has("somneve-nuage-pillowcase") && !ids.has(SUITE_PRODUCT.id);
+  if (!ready) return "";
+  const currency = SUITE_SAVE[state.currency] != null ? state.currency : "EUR";
+  const price = formatPrice(SUITE_PRODUCT.priceEur, SUITE_PRODUCT.id);
+  const save = formatMoney(currency, SUITE_SAVE[currency]);
+  const i18n = window.SOMNEVE_I18N;
+  const eyebrow = i18n ? i18n.t("bag_upsell_suite_eyebrow", { save }) : `Complete Your Night · Save ${save}`;
+  const title = i18n ? i18n.t("bag_upsell_suite_title") : "Upgrade to Complete Suite";
+  const sub = i18n ? i18n.t("bag_upsell_suite_sub", { price }) : `All 4 pieces in linen trunk · ${price}`;
+  const btn = i18n ? i18n.t("bag_upsell_suite_btn") : "Upgrade";
+  return `
+    <div class="suite-upsell">
+      <p class="eyebrow">${eyebrow}</p>
+      <p class="font-serif" style="font-size:1.15rem;margin:0.15rem 0;">${title}</p>
+      <p style="font-size:0.84rem;color:var(--ink-secondary);margin-bottom:0.7rem;">${sub}</p>
+      <button type="button" class="btn btn-outline btn-sm" data-bag-action="swap-suite">${btn}</button>
+    </div>`;
+}
+
+function swapBagForSuite() {
+  state.bag = state.bag.filter((item) => item.id !== "somneve-larc-pillow" && item.id !== "somneve-nuage-pillowcase");
+  saveStored("somneve_bag_v1", state.bag);
+  addToBag(SUITE_PRODUCT.id, state.selectedFinishes[SUITE_PRODUCT.id], state.selectedSizes[SUITE_PRODUCT.id], false);
+  showToast("Your bag now holds the Complete Suite.");
 }
 
 function renderBag() {
@@ -509,7 +575,7 @@ function renderBag() {
         </div>
       </div>`
     )
-    .join("");
+    .join("") + suiteUpsellHtml();
 }
 
 function syncMobileBagBar() {
@@ -1271,6 +1337,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (bagAction === "inc") updateQty(key, 1);
     else if (bagAction === "dec") updateQty(key, -1);
     else if (bagAction === "remove") updateQty(key, -999);
+    else if (bagAction === "swap-suite") swapBagForSuite();
   });
 
   document.getElementById("checkout-btn")?.addEventListener("click", handleCheckoutClick);

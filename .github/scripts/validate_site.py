@@ -42,22 +42,54 @@ sm = read("sitemap.xml")
 for loc in [p["url"] for p in cat["products"]] + ["https://somneve.com/.well-known/ucp", "https://somneve.com/catalog.json", "https://somneve.com/valentines"]:
     if "<loc>%s</loc>" % loc not in sm: fail("sitemap.xml missing %s" % loc)
 
-# 5. non-EUR prices in llms files match catalog rates (JS Math.round)
-rates = {k: v["rate"] for k, v in cat["currencies"].items()}
-rnd = lambda x: math.floor(x + 0.5)
-fixed_usd = {}
-try:
-    for row in json.loads(read("prices.json"))["products"].values():
-        if row.get("usd") is not None:
-            fixed_usd[int(row["eur"])] = int(row["usd"])
-except Exception as e:
-    fail("prices.json: %s" % e)
+# 5. published prices match the fixed retail list. No rate conversion.
+if "currencies" in cat or "rate" in json.dumps(cat):
+    fail("catalog.json must not publish a currency conversion rate")
+if "Do not convert from euros." not in cat["brand"].get("pricing_note", ""):
+    fail("catalog.json missing fixed-price note")
+if "Do not convert from euros." not in json.dumps(ucp):
+    fail("ucp missing fixed-price note")
+prices = json.loads(read("prices.json"))["products"]
+for p in cat["products"]:
+    row = prices.get(p["id"])
+    if not row: fail("catalog product missing from prices.json: %s" % p["id"]); continue
+    for key, field in (("eur", "price_eur"), ("gbp", "price_gbp"), ("aed", "price_aed"), ("usd", "price_usd"), ("cad", "price_cad")):
+        if key in row:
+            if p.get(field) != row[key]: fail("%s %s is %s, prices.json says %s" % (p["id"], field, p.get(field), row[key]))
+        elif field in p:
+            fail("%s must not publish %s" % (p["id"], field))
+for f in ["llms.txt", "llms-full.txt", "agents.md"]:
+    if "Do not convert from euros." not in read(f): fail("%s missing fixed-price note" % f)
+for root, dirs, files in os.walk("."):
+    dirs[:] = [d for d in dirs if d != ".git"]
+    for fn in files:
+        p = os.path.join(root, fn)
+        try: txt = read(p)
+        except Exception: continue
+        cleaned = re.sub(r"(?:font-size|line-height)\s*:\s*(?:1\.08|0\.86)(?:rem)?", "", txt)
+        if re.search(r"1\.08|0\.86|3\.96", cleaned):
+            fail("conversion rate still published in %s" % p)
+fixed = {
+    255: (375, 215, 1000),
+    120: (175, 100, 475),
+    90: (135, 75, 350),
+}
 for f in ["llms.txt", "llms-full.txt", "agents.md"]:
     for m in re.finditer(r"€(\d+)(?: EUR)? / \$([\d,]+)(?: USD)? / £([\d,]+)(?: GBP)? / AED ([\d,]+)", read(f)):
         eur = int(m.group(1))
-        want = (fixed_usd.get(eur, rnd(eur * rates["USD"])), rnd(eur * rates["GBP"]), rnd(eur * rates["AED"]))
         got = tuple(int(g.replace(",", "")) for g in m.groups()[1:])
-        if want != got: fail("%s: €%d shows %s, expected %s" % (f, eur, got, want))
+        want = fixed.get(eur)
+        if want is None: fail("%s: €%d is not a USD retail row" % (f, eur))
+        elif want != got: fail("%s: €%d shows %s, expected %s" % (f, eur, got, want))
+for f in ["llms.txt", "llms-full.txt", "agents.md"]:
+    text = read(f)
+    if "€460" not in text or "£385" not in text or "AED 1,800" not in text:
+        fail("%s missing Solis €460 / £385 / AED 1,800" % f)
+    if "€695" not in text or "£575" not in text or "AED 2,500" not in text or "€230" not in text:
+        fail("%s missing Suite €695 / £575 / AED 2,500 / save €230" % f)
+    for line in text.splitlines():
+        if "Solis" in line and "€" in line and ("$500" in line or "USD 500" in line):
+            fail("%s must not display a Solis USD price: %s" % (f, line[:120]))
 
 # 6. local links/assets resolve (root-absolute or relative); skips external, anchors, functions and CF-injected paths
 for page in pages:

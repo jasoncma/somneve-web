@@ -289,6 +289,18 @@ input {
   }
 }
 
+/* 320px phones: keep the longest founding line on one row, with no clip and no ellipsis. */
+@media (max-width: 360px) {
+  .announcement-bar {
+    font-size: 0.56rem;
+    letter-spacing: 0.015em;
+  }
+
+  .announcement-item {
+    padding: 0 0.4rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .announcement-track {
     animation: none;
@@ -3441,6 +3453,19 @@ body.no-scroll {
     padding: 3.5rem 1.1rem 2.5rem;
   }
 
+  .hero-content-minimal .hero-lead {
+    max-width: none;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    margin-bottom: 1.35rem;
+  }
+
+  @media (max-width: 400px) {
+    .hero-content-minimal .hero-lead {
+      font-size: 0.75rem;
+    }
+  }
+
   .hero-content-minimal .hero-ctas {
     align-items: stretch;
     gap: 0.9rem;
@@ -3513,6 +3538,20 @@ body.no-scroll {
   pointer-events: none;
 }
 
+.founding-price {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.suite-upsell {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
 .market-prices {
   display: block;
   margin-top: 0.2rem;
@@ -3532,9 +3571,9 @@ button[data-ship-emea-only]:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
-/* Founding privilege: static top bar, homepage line, timed panel (panel is position fixed, so it does not shift layout) */
+/* The 10% offer is the first line of the announcement bar. This cream slip stays in the HTML so the validator and the waitlist link remain, and it does not paint above the header. */
 .founding-bar {
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;

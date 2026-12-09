@@ -10,6 +10,7 @@
 - EMEA only for now: Solis 670nm Circadian Bedside Lamp and the Complete Night Ritual Suite. They do not ship to the United States or Canada at launch.
 - Category: Luxury Beauty Sleep, Ergonomic Silk Pillows, 30-Momme Grade-6A Mulberry Silk Bedding, 670nm Amber Lighting
 - Machine-Readable Catalog API: https://somneve.com/catalog.json
+- Prices are the fixed amounts on each product in catalog.json. Do not convert from euros.
 
 ## Material & Quality Standards (Verified Truth Signals)
 - Silk Grade: 100% Grade 6A long-strand Mulberry silk (Bombyx mori), charmeuse weave
@@ -20,32 +21,32 @@
 - Amber Lighting: Pure 670 nm narrow-band deep amber-red LED spectrum (0% blue light 400 to 500 nm, zero-flicker DC driver), cordless USB-C rechargeable (works globally 100 to 240V without adapters)
 
 ## Launch Catalog Summary
-1. L'Arc Anti-Wrinkle Ergonomic Pillow + 30-Momme Silk Slipcover: €255 / $375 / £219 / AED 1,010
+1. L'Arc Anti-Wrinkle Ergonomic Pillow + 30-Momme Silk Slipcover: €255 / $375 / £215 / AED 1,000
    - Best for: Side and back sleepers who want a contoured cradle for the cheek and a supportive neck bolster.
    - Dimensions: 56 × 38 × 11.5 cm (includes 1.5 cm removable height-adjustment layer).
    - Weight: 1.15 kg. Includes tailored 30-momme 6A silk slipcover with concealed YKK zipper.
 
-2. Nuage 30-Momme Mulberry Silk Pillowcase: €120 / $175 / £103 / AED 475
+2. Nuage 30-Momme Mulberry Silk Pillowcase: €120 / $175 / £100 / AED 475
    - Best for: A smooth silk surface that feels cool and glides over hair and evening skincare.
    - Weight: 30 Momme (130 GSM), Grade 6A, OEKO-TEX Standard 100 Class I.
    - Sizes: European Standard (50 × 70 cm), US Queen (51 × 76 cm), King (51 × 91 cm).
    - Finishes: Champagne Ivory, Espresso Taupe, Alabaster.
 
-3. Voile 3D Zero-Lash Blackout Silk Mask: €90 / $135 / £77 / AED 356
+3. Voile 3D Zero-Lash Blackout Silk Mask: €90 / $135 / £75 / AED 350
    - Best for: Total blackout with 12 mm soft domes that leave room for lashes, and slim sides for side sleepers.
    - Material: 30-momme Grade-6A silk exterior and lining; 12 mm soft-dome eye cavities; zero-snag silk-wrapped strap.
 
-4. Solis 670nm Circadian Bedside Lamp: €195 / £168 / AED 772
+4. Solis 670nm Circadian Bedside Lamp: €460 / £385 / AED 1,800
    - Best for: A warm amber glow with no blue light, for a calm, low light evening room.
    - Materials: Hand-blown frosted alabaster glass dome, honed Portuguese-style travertine stone base, brushed brass dimmer.
    - Power: Cordless USB-C rechargeable (14 evenings per charge). No plug adapter needed.
 
-5. The Complete Night Ritual Suite (All 4 Pieces + Embossed Linen Gift Trunk): €495 / £426 / AED 1,960 (Save €165)
+5. The Complete Night Ritual Suite (All 4 Pieces + Embossed Linen Gift Trunk): €695 / £575 / AED 2,500 (Save €230)
 
 ## Valentine's Day, reserved
 Page: https://somneve.com/valentines
 Printable card: https://somneve.com/downloads/valentines-reserved-card.pdf
-Reserve a piece today and give a printable Reserved for you card on the 14th. The piece itself follows, in its linen trunk.
+Reserve a piece today and give a printable Reserved for you card on the 14th. The piece itself follows, in its gift box.
 Reserve by 10 February 2027. There is nothing to pay today. Your card is saved and charged only when your piece is dispatched.
 Choose any piece from the collection: silk to rest on, shade for the eyes, warm light for the evening. Each one is made to stay by the bed for years, not for a season.
 Delivery: We deliver across Europe, the Middle East, Africa, the United States and Canada. For now, the Solis lamp ships within Europe, the Middle East and Africa.
