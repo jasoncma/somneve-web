@@ -1762,7 +1762,8 @@ input {
   background-color: var(--bg-surface);
 }
 
-.subtotal-row {
+.subtotal-row,
+.bag-ritual-discount {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -3290,7 +3291,7 @@ body.no-scroll {
   transition: opacity 550ms var(--ease-expo), transform 950ms var(--ease-expo);
 }
 
-.product-card-portrait:hover .product-img-secondary {
+.product-image-portrait:hover .product-img-secondary {
   opacity: 1;
   transform: scale(1.03);
 }
