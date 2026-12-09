@@ -413,9 +413,19 @@ function emeaShipNote() {
   return fallback;
 }
 
+function i18nText(key, fallback) {
+  try {
+    if (window.SOMNEVE_I18N && typeof window.SOMNEVE_I18N.t === "function") {
+      const text = window.SOMNEVE_I18N.t(key);
+      if (text && text !== key) return text;
+    }
+  } catch (e) {}
+  return fallback;
+}
+
 function taxNoteFor(currency) {
-  if (currency === "USD" || currency === "CAD") return "plus local sales tax, duties included";
-  return "incl. VAT";
+  if (currency === "USD" || currency === "CAD") return i18nText("tax_plus_local", "plus local sales tax, duties included");
+  return i18nText("tax_incl_vat", "incl. VAT");
 }
 
 const state = {
@@ -864,7 +874,9 @@ function renderConcierge() {
 }
 
 /* Persistent Shopping Bag */
-const REACH_LABEL = "Tell me when it reaches me";
+function reachLabel() {
+  return i18nText("reach_me", "Tell me when it reaches me");
+}
 
 function reachCountry() {
   const geo = (document.documentElement.getAttribute("data-geo-country") || "").toUpperCase();
@@ -934,14 +946,14 @@ function applyShipRestrictions() {
       btn.disabled = false;
       btn.removeAttribute("aria-disabled");
       btn.dataset.reachMe = country;
-      btn.textContent = REACH_LABEL;
+      btn.textContent = reachLabel();
     } else {
+      if (btn.dataset.reachMe && btn.dataset.labelOriginal) {
+        btn.textContent = btn.dataset.labelOriginal;
+      }
       delete btn.dataset.reachMe;
       btn.disabled = blocked;
       btn.setAttribute("aria-disabled", blocked ? "true" : "false");
-      if (btn.textContent.trim() === REACH_LABEL && btn.dataset.labelOriginal) {
-        btn.textContent = btn.dataset.labelOriginal;
-      }
     }
   });
 }
@@ -1217,7 +1229,7 @@ function openSpecModal(productId) {
       modalAdd.disabled = false;
       modalAdd.removeAttribute("aria-disabled");
       modalAdd.dataset.reachMe = notifyCountry;
-      modalAdd.textContent = REACH_LABEL;
+      modalAdd.textContent = reachLabel();
     } else {
       modalAdd.disabled = true;
       modalAdd.setAttribute("aria-disabled", "true");
