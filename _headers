@@ -32,8 +32,32 @@
 /brand-kit/*
   Cache-Control: public, max-age=31536000, immutable
 
+# HTML must revalidate so a new deploy reaches iPhone Safari without a CDN purge.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/products/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/valentines
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.css
+  Cache-Control: public, max-age=300, must-revalidate
+
+/*.js
+  Cache-Control: public, max-age=300, must-revalidate
+
 # Draft cards may be replaced at the same filename (short cache, not for indexing).
 /downloads/*
   Content-Type: application/pdf
   X-Robots-Tag: noindex
   Cache-Control: public, max-age=300
+
+/downloads/valentines-reserved-card.pdf
+  Content-Type: application/pdf
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=14400
