@@ -396,7 +396,7 @@ for page in sorted(html_pages):
     if not re.search(r'<script[^>]+src="[^"]*analytics\.js(?:\?[^"]*)?"', html):
         fail("%s missing analytics.js" % page)
     for bust in re.findall(r'\?v=([^"\']+)', html):
-        if bust != "20261209-v92":
+        if bust != "20261209-v93":
             fail("%s cache bust is %s" % (page, bust))
 
 print("OK: all static checks passed" if not fails else "%d check(s) failed" % len(fails))

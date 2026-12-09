@@ -17,6 +17,7 @@
   };
 
   var scriptRequested = false;
+  var consentResizeBound = false;
   var configured = false;
   var queue = [];
 
@@ -216,9 +217,22 @@
     fill("consent-settings-link", t("consent_settings"));
   }
 
+  function syncConsentOffset() {
+    var box = document.getElementById("consent-banner");
+    if (!document.body) return;
+    if (!box) {
+      document.body.classList.remove("has-consent-banner");
+      document.documentElement.style.removeProperty("--consent-bar-height");
+      return;
+    }
+    document.body.classList.add("has-consent-banner");
+    document.documentElement.style.setProperty("--consent-bar-height", box.offsetHeight + "px");
+  }
+
   function showBanner() {
     if (document.getElementById("consent-banner")) {
       refreshConsentCopy();
+      syncConsentOffset();
       return;
     }
     var box = document.createElement("section");
@@ -264,10 +278,16 @@
       if (value !== "granted" && value !== "denied") return;
       setChoice(value);
       if (box.parentNode) box.parentNode.removeChild(box);
+      syncConsentOffset();
       if (value === "granted") loadAnalytics();
       else revokeAnalytics();
     });
     if (document.body) document.body.appendChild(box);
+    syncConsentOffset();
+    if (!consentResizeBound) {
+      consentResizeBound = true;
+      window.addEventListener("resize", syncConsentOffset);
+    }
   }
 
   function addFooterLink() {

@@ -69,6 +69,11 @@
       voile_tagline: "12 mm soft domes · 4 mm slim sides",
       solis_tagline: "0% blue amber glow · Cordless USB-C",
       add_to_bag: "Add to Bag",
+      read_more: "Read more",
+      read_less: "Read less",
+      reach_me: "Tell me when it reaches me",
+      tax_incl_vat: "incl. VAT",
+      tax_plus_local: "plus local sales tax, duties included",
       proof_eyebrow: "Our Lisbon Studio",
       proof_title: "Why You Feel the Difference.",
       proof_1_title: "36% Heavier Silk",
@@ -213,6 +218,11 @@
       voile_tagline: "Dômes doux 12 mm · Bords fins 4 mm",
       solis_tagline: "Lueur ambrée 0% bleu · Sans fil USB-C",
       add_to_bag: "Ajouter au Panier",
+      read_more: "Lire plus",
+      read_less: "Lire moins",
+      reach_me: "Prévenez-moi quand il arrive",
+      tax_incl_vat: "TVA incluse",
+      tax_plus_local: "plus taxes locales, droits inclus",
       proof_eyebrow: "Notre Atelier à Lisbonne",
       proof_title: "Pourquoi la Différence Se Sent Dès la Première Nuit.",
       proof_1_title: "36% Plus Dense en Soie",
@@ -357,6 +367,11 @@
       voile_tagline: "Cúpulas suaves de 12 mm · Laterales de 4 mm",
       solis_tagline: "Luz ámbar 0% azul · Sin cables USB-C",
       add_to_bag: "Añadir a la Bolsa",
+      read_more: "Leer más",
+      read_less: "Leer menos",
+      reach_me: "Avísenme cuando llegue",
+      tax_incl_vat: "IVA incluido",
+      tax_plus_local: "más impuestos locales, aranceles incluidos",
       proof_eyebrow: "Nuestro Estudio en Lisboa",
       proof_title: "Por Qué Se Nota la Diferencia.",
       proof_1_title: "36% Más Seda Pura",
@@ -501,6 +516,11 @@
       voile_tagline: "Cúpulas suaves de 12 mm · Laterais de 4 mm",
       solis_tagline: "Luz âmbar 0% azul · Sem fios USB-C",
       add_to_bag: "Adicionar ao Saco",
+      read_more: "Ler mais",
+      read_less: "Ler menos",
+      reach_me: "Avisem-me quando chegar",
+      tax_incl_vat: "IVA incluído",
+      tax_plus_local: "mais impostos locais, taxas incluídas",
       proof_eyebrow: "O Nosso Ateliê em Lisboa",
       proof_title: "Porque Sente a Diferença.",
       proof_1_title: "36% Mais Seda Pura",
@@ -645,6 +665,11 @@
       voile_tagline: "12 mm Augenkuppeln · 4 mm flache Seiten",
       solis_tagline: "0% Blaulicht Amber · Kabellos USB-C",
       add_to_bag: "In die Tasche",
+      read_more: "Mehr lesen",
+      read_less: "Weniger anzeigen",
+      reach_me: "Sagt mir Bescheid, wenn es ankommt",
+      tax_incl_vat: "inkl. MwSt.",
+      tax_plus_local: "zuzüglich lokaler Steuer, Zölle inklusive",
       proof_eyebrow: "Unser Studio in Lissabon",
       proof_title: "Warum Sie den Unterschied Spüren.",
       proof_1_title: "36% Schwerere Seide",
@@ -789,6 +814,11 @@
       voile_tagline: "قباب ناعمة 12 مم · جوانب نحيفة 4 مم",
       solis_tagline: "إضاءة كهرمانية 0% أزرق · لاسلكي USB-C",
       add_to_bag: "أضف إلى الحقيبة",
+      read_more: "اقرأ المزيد",
+      read_less: "عرض أقل",
+      reach_me: "أخبروني عندما يصل",
+      tax_incl_vat: "شامل ضريبة القيمة المضافة",
+      tax_plus_local: "بالإضافة إلى الضريبة المحلية، والرسوم مشمولة",
       proof_eyebrow: "استوديو لشبونة",
       proof_title: "لماذا تشعرين بالفرق من أول ليلة.",
       proof_1_title: "حرير أثقل بنسبة 36%",
@@ -996,6 +1026,7 @@
       document.querySelectorAll(".announcement-bar").forEach((bar) => {
         bar.setAttribute("aria-label", t("announce_label"));
       });
+      refreshReadMore();
       return;
     }
 
@@ -1141,6 +1172,7 @@
         remember(el);
         el.textContent = t(key);
       });
+      refreshReadMore();
 
       setText("#founding-edition .eyebrow", "waitlist_eyebrow");
       setText("#founding-edition .section-title", "waitlist_title");
@@ -1302,8 +1334,27 @@
     }
   }
 
+  function syncReadMore(details) {
+    const summary = details.querySelector(":scope > summary");
+    if (!summary) return;
+    summary.textContent = t(details.open ? "read_less" : "read_more");
+  }
+
+  function refreshReadMore() {
+    document.querySelectorAll("details.read-more").forEach(syncReadMore);
+  }
+
+  function bindReadMore() {
+    document.querySelectorAll("details.read-more").forEach((details) => {
+      if (details.dataset.readMoreBound === "1") return;
+      details.dataset.readMoreBound = "1";
+      details.addEventListener("toggle", () => syncReadMore(details));
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     mountLanguageControl();
+    bindReadMore();
     applyTranslations();
   });
 

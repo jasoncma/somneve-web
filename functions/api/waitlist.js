@@ -90,6 +90,7 @@ function klaviyoProperties(record) {
     source: record.source,
     reserved_items: record.items
   };
+  if (record.country) properties.country = record.country;
   for (const key of UTM_KEYS) {
     if (record[key]) properties[key] = record[key];
   }
@@ -382,6 +383,7 @@ async function readSubmission(request) {
       kind: "json",
       email: body.email,
       region: body.region,
+      country: body.country,
       source: body.source,
       items,
       utm: readUtmFields(body)
@@ -400,6 +402,7 @@ async function readSubmission(request) {
     }
     const email = form.get("email");
     const region = form.get("region");
+    const country = form.get("country");
     const source = form.get("source");
     const utm = {};
     for (const key of UTM_KEYS) {
@@ -410,6 +413,7 @@ async function readSubmission(request) {
       kind: "form",
       email: typeof email === "string" ? email : "",
       region: typeof region === "string" ? region : "",
+      country: typeof country === "string" ? country : "",
       source: typeof source === "string" && source ? source : "founding-edition-waitlist",
       items: [],
       utm
@@ -424,6 +428,7 @@ function normalize(submission) {
     kind: submission.kind || "json",
     email: clip(submission.email, 254).toLowerCase(),
     region: clip(submission.region || "EU", 40) || "EU",
+    country: /^[A-Za-z]{2}$/.test(clip(submission.country || "", 2)) ? clip(submission.country, 2).toUpperCase() : "",
     source: clip(submission.source || "waitlist", 80).replace(/[\r\n]/g, "") || "waitlist",
     items: submission.items || []
   };
@@ -452,6 +457,7 @@ export async function onRequestPost(context) {
       createdAt: new Date().toISOString(),
       ...submission.utm
     };
+    if (submission.country) record.country = submission.country;
     await saveLead(env, record);
     return reply(submission.kind, 200, { ok: true, message: SUCCESS_COPY }, submission, false);
   } catch (err) {
