@@ -3935,6 +3935,72 @@ body.has-sticky-bar .consent-banner { bottom: calc(96px + env(safe-area-inset-bo
   margin-top: 0.75rem;
 }
 
+/* Restrained Monochrome Verification & Lab Standards Strip */
+.cert-marks-strip {
+  margin-top: 2rem;
+  padding: 1.35rem 0;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: center;
+}
+
+.cert-mark {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem 0.25rem 0;
+  border-right: 1px solid var(--border-hairline);
+  text-decoration: none;
+  color: inherit;
+}
+
+.cert-mark:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.cert-mark-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+.cert-mark-sub {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+a.cert-mark:hover .cert-mark-title {
+  color: var(--accent-champagne);
+}
+
+@media (max-width: 1120px) {
+  .cert-marks-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cert-mark {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .cert-marks-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.85rem;
+  }
+}
+
 .provenance-intro {
   font-size: 0.94rem;
   line-height: 1.7;
