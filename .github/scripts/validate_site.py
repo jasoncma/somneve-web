@@ -83,10 +83,13 @@ for f in ["llms.txt", "llms-full.txt", "agents.md"]:
         elif want != got: fail("%s: €%d shows %s, expected %s" % (f, eur, got, want))
 for f in ["llms.txt", "llms-full.txt", "agents.md"]:
     text = read(f)
-    if "€460" not in text or "£385" not in text or "AED 1,800" not in text:
-        fail("%s missing Solis €460 / £385 / AED 1,800" % f)
-    if "€695" not in text or "£575" not in text or "AED 2,500" not in text or "€230" not in text:
-        fail("%s missing Suite €695 / £575 / AED 2,500 / save €230" % f)
+    if "€195" not in text or "£168" not in text or "AED 772" not in text:
+        fail("%s missing Solis €195 / £168 / AED 772" % f)
+    if "€495" not in text or "£426" not in text or "AED 1,960" not in text or "€165" not in text or "£132" not in text or "AED 637" not in text:
+        fail("%s missing Suite €495 / £426 / AED 1,960 / save €165, £132, AED 637" % f)
+    for old in ("€460", "£385", "AED 1,800", "€695", "£575", "AED 2,500", "€230", "€925"):
+        if old in text:
+            fail("%s still has old Solis or Suite figure %s" % (f, old))
     for line in text.splitlines():
         if "Solis" in line and "€" in line and ("$500" in line or "USD 500" in line):
             fail("%s must not display a Solis USD price: %s" % (f, line[:120]))

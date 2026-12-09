@@ -371,7 +371,7 @@
       "sku": "SMV-SOL-670-04",
       "name": "Solis 670nm Circadian Bedside Lamp",
       "subtitle": "Honed Travertine & Alabaster · 0% Blue Light · USB-C Cordless",
-      "price_eur": 460,
+      "price_eur": 195,
       "availability": "PreOrder",
       "availability_starts": "2027-02-01",
       "category": "Amber Evening Lighting",
@@ -437,16 +437,18 @@
       ],
       "ship_note": "Ships within EMEA only for now.",
       "price_note": "estimate, final after supply gates 8 Jan 2027",
-      "price_gbp": 385,
-      "price_aed": 1800
+      "price_gbp": 168,
+      "price_aed": 772
     },
     {
       "id": "somneve-complete-ritual",
       "sku": "SMV-RIT-ALL-05",
       "name": "The Complete Night Ritual Suite",
       "subtitle": "L'Arc Pillow + Nuage Pillowcase + Voile 3D Mask + Solis 670nm Lamp",
-      "price_eur": 695,
-      "compare_at_eur": 925,
+      "price_eur": 495,
+      "compare_at_eur": 660,
+      "compare_at_gbp": 558,
+      "compare_at_aed": 2597,
       "availability": "PreOrder",
       "availability_starts": "2027-02-01",
       "category": "Luxury Beauty Sleep Gift Set",
@@ -459,7 +461,9 @@
       "specifications": {
         "included_items": 4,
         "presentation": "Signature Lisbon embossed linen archival gift trunk",
-        "savings_eur": 230
+        "savings_eur": 165,
+        "savings_gbp": 132,
+        "savings_aed": 637
       },
       "finishes": [
         "Champagne Ivory & Travertine",
@@ -510,8 +514,8 @@
       ],
       "ship_note": "Ships within EMEA only for now.",
       "price_note": "estimate, final after supply gates 8 Jan 2027",
-      "price_gbp": 575,
-      "price_aed": 2500
+      "price_gbp": 426,
+      "price_aed": 1960
     }
   ]
 }
