@@ -149,5 +149,16 @@ if "The Founding privilege" in valentines: fail("founding panel must not be stat
 for f in ["llms.txt", "llms-full.txt", "agents.md"]:
     if "https://somneve.com/valentines" not in read(f): fail("%s missing /valentines" % f)
 
+# 9. Every HTML page includes the shared analytics script (home, products, valentines, 404, journal when present).
+html_pages = []
+for root, dirs, files in os.walk("."):
+    dirs[:] = [d for d in dirs if d not in (".git", "node_modules")]
+    for fn in files:
+        if fn.endswith(".html"):
+            html_pages.append(os.path.normpath(os.path.join(root, fn)))
+for page in sorted(html_pages):
+    if not re.search(r'<script[^>]+src="[^"]*analytics\.js(?:\?[^"]*)?"', read(page)):
+        fail("%s missing analytics.js" % page)
+
 print("OK: all static checks passed" if not fails else "%d check(s) failed" % len(fails))
 sys.exit(1 if fails else 0)

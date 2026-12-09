@@ -141,7 +141,13 @@
       toast_upgraded: "Upgraded to The Complete Night Ritual Suite",
       toast_empty_bag: "Add a piece to your bag first",
       preparing_checkout: "Preparing Express Checkout…",
-      save_word: "Save"
+      save_word: "Save",
+      consent_label: "Your privacy choice",
+      consent_title: "A small question before you look around.",
+      consent_body: "May we use cookies to see how people move through our pages? It helps us keep the site calm and clear. Nothing is tracked unless you say yes. You can change your mind any time from the footer.",
+      consent_decline: "Decline",
+      consent_accept: "Accept",
+      consent_settings: "Cookie settings"
     },
 
     fr: {
@@ -265,7 +271,13 @@
       toast_upgraded: "Mis à jour vers Le Coffret Complet",
       toast_empty_bag: "Ajoutez d'abord une pièce à votre panier",
       preparing_checkout: "Préparation du paiement express…",
-      save_word: "Économisez"
+      save_word: "Économisez",
+      consent_label: "Votre choix de confidentialité",
+      consent_title: "Une petite question avant de regarder.",
+      consent_body: "Puis-je utiliser des cookies pour voir comment on parcourt nos pages ? Cela nous aide à garder le site calme et clair. Rien n'est suivi sans votre oui. Vous pouvez changer d'avis à tout moment depuis le pied de page.",
+      consent_decline: "Refuser",
+      consent_accept: "Accepter",
+      consent_settings: "Réglages des cookies"
     },
 
     es: {
@@ -389,7 +401,13 @@
       toast_upgraded: "Actualizado al Set Completo",
       toast_empty_bag: "Añade una pieza a tu bolsa primero",
       preparing_checkout: "Preparando pago exprés…",
-      save_word: "Ahorra"
+      save_word: "Ahorra",
+      consent_label: "Tu elección de privacidad",
+      consent_title: "Una pregunta breve antes de mirar.",
+      consent_body: "¿Podemos usar cookies para ver cómo se mueven las personas por nuestras páginas? Nos ayuda a mantener el sitio sereno y claro. No hay seguimiento si no dices que sí. Puedes cambiar de idea cuando quieras desde el pie de página.",
+      consent_decline: "Rechazar",
+      consent_accept: "Aceptar",
+      consent_settings: "Ajustes de cookies"
     },
 
     pt: {
@@ -513,7 +531,13 @@
       toast_upgraded: "Atualizado para o Conjunto Completo",
       toast_empty_bag: "Adicione primeiro uma peça ao seu saco",
       preparing_checkout: "A preparar checkout expresso…",
-      save_word: "Poupe"
+      save_word: "Poupe",
+      consent_label: "A sua escolha de privacidade",
+      consent_title: "Uma pergunta breve antes de olhar.",
+      consent_body: "Podemos usar cookies para ver como as pessoas percorrem as nossas páginas? Ajuda-nos a manter o site calmo e claro. Nada é seguido sem o seu sim. Pode mudar de ideias quando quiser, no rodapé.",
+      consent_decline: "Recusar",
+      consent_accept: "Aceitar",
+      consent_settings: "Definições de cookies"
     },
 
     de: {
@@ -637,7 +661,13 @@
       toast_upgraded: "Auf Das Komplett-Set gewechselt",
       toast_empty_bag: "Fügen Sie zuerst ein Stück hinzu",
       preparing_checkout: "Express-Checkout wird vorbereitet…",
-      save_word: "Sparen Sie"
+      save_word: "Sparen Sie",
+      consent_label: "Ihre Entscheidung zum Datenschutz",
+      consent_title: "Eine kleine Frage, bevor Sie sich umsehen.",
+      consent_body: "Dürfen wir Cookies nutzen, um zu sehen, wie Menschen durch unsere Seiten gehen? Das hilft uns, die Seite ruhig und klar zu halten. Ohne Ihr Ja wird nichts erfasst. Sie können Ihre Entscheidung jederzeit in der Fußzeile ändern.",
+      consent_decline: "Ablehnen",
+      consent_accept: "Akzeptieren",
+      consent_settings: "Cookie-Einstellungen"
     },
 
     ar: {
@@ -761,7 +791,13 @@
       toast_upgraded: "تمت الترقية إلى المجموعة الكاملة",
       toast_empty_bag: "أضيفي قطعة إلى الحقيبة أولاً",
       preparing_checkout: "جاري تجهيز الدفع السريع…",
-      save_word: "وفر"
+      save_word: "وفر",
+      consent_label: "اختيارك للخصوصية",
+      consent_title: "سؤال صغير قبل أن تتجول.",
+      consent_body: "هل نستخدم ملفات تعريف الارتباط لنرى كيف يتحرك الناس في صفحاتنا؟ يساعدنا ذلك على إبقاء الموقع هادئاً وواضحاً. لا يتم تتبع أي شيء إلا إذا قلت نعم. يمكنك تغيير رأيك في أي وقت من التذييل.",
+      consent_decline: "رفض",
+      consent_accept: "موافقة",
+      consent_settings: "إعدادات ملفات الارتباط"
     }
   };
 
