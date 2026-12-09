@@ -742,6 +742,22 @@ function fillUtmInputs(form) {
   }
 }
 
+function trackGenerateLead(formName, utm) {
+  if (typeof window.gtag !== "function") return;
+  let consent = "";
+  try {
+    consent = localStorage.getItem("somneve_consent_v1") || "";
+  } catch (e) {
+    return;
+  }
+  if (consent !== "granted") return;
+  const params = { form: formName || "founding-edition-waitlist" };
+  for (const key of UTM_KEYS) {
+    if (utm && utm[key]) params[key] = utm[key];
+  }
+  window.gtag("event", "generate_lead", params);
+}
+
 async function submitLead(payload, submitButton) {
   const endpoint = window.SOMNEVE_SHOPIFY_CONFIG?.waitlistEndpoint || "/api/waitlist";
   const utm = readUtmParams();
@@ -766,6 +782,7 @@ async function submitLead(payload, submitButton) {
     }
     if (res.ok && data && data.ok === true) {
       showToast(LEAD_SAVED);
+      trackGenerateLead(payload && payload.source, utm);
       return true;
     }
     showToast(LEAD_ERROR, 6000);

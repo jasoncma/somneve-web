@@ -518,6 +518,20 @@ test("client script confirms only ok true, times out, and keeps the email", () =
   assert.match(app, /fillUtmInputs\(document\.getElementById\("waitlist-form"\)\)/);
   assert.match(app, /Object\.assign\(\{\}, payload, utm\)/);
   assert.equal(app.includes('replace(/[^A-Za-z0-9._~+-]/g, "")'), true);
+  assert.match(app, /function trackGenerateLead/);
+  assert.match(app, /if \(typeof window\.gtag !== "function"\) return;/);
+  assert.match(app, /localStorage\.getItem\("somneve_consent_v1"\)/);
+  assert.match(app, /consent !== "granted"/);
+  assert.match(app, /window\.gtag\("event", "generate_lead", params\)/);
+  assert.match(app, /trackGenerateLead\(payload && payload\.source, utm\)/);
+  assert.equal(app.includes("googletagmanager.com"), false);
+  assert.equal(app.includes("gtag/js"), false);
+  const docs = readFileSync(new URL("../../docs/analytics.md", import.meta.url), "utf8");
+  assert.match(docs, /### `generate_lead`/);
+  assert.match(docs, /founding-edition-waitlist/);
+  assert.match(docs, /same origin Referer/);
+  assert.equal(docs.includes("\u2014"), false, "docs/analytics.md has an em dash");
+  assert.equal(docs.includes("\u2013"), false, "docs/analytics.md has an en dash");
 });
 
 test("public address stays plain text and touched copy has no em or en dashes", () => {
