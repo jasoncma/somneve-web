@@ -2536,7 +2536,7 @@ body.no-scroll {
 
   /* Above-the-fold mobile Hero with strong editorial readability */
   .hero {
-    min-height: 76svh;
+    min-height: 0;
   }
 
   /* Lighter upper scrim so the window light reads. The bottom stays dark for the type. */
@@ -3474,7 +3474,7 @@ body.no-scroll {
 
 @media (max-width: 768px) {
   .hero-cinema {
-    min-height: 76svh;
+    min-height: 0;
   }
 
   .hero-content-minimal {
@@ -3527,8 +3527,17 @@ body.no-scroll {
   }
 
   .product-grid-gallery {
-    grid-template-columns: 1fr;
-    gap: 1.35rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+
+  #collection.section {
+    padding-top: 1.35rem;
+    padding-bottom: 2rem;
+  }
+
+  #collection .section-header-tight {
+    margin-bottom: 1rem;
   }
 
   .product-image-portrait {
@@ -4121,7 +4130,7 @@ select.lang-select::-ms-expand {
 
 @media (max-width: 768px) {
   body.has-consent-banner .hero-content {
-    padding-bottom: calc(1.35rem + var(--consent-bar-height, 0px));
+    padding-bottom: 1.15rem;
   }
 }
 
@@ -4253,10 +4262,10 @@ select.lang-select::-ms-expand {
   }
 }
 
-/* Phone consent banner is full width. Lift the hero CTAs above the measured bar. */
+/* Phone consent banner is full width. The short hero ends at the shop button, so the collection can start on the first screen. */
 @media (max-width: 768px) {
   body:has(#consent-banner) .hero-cinema .hero-content-minimal {
-    padding-bottom: calc(1.35rem + var(--consent-bar-height, 6rem));
+    padding-bottom: 1.15rem;
   }
 }
 
@@ -4840,6 +4849,68 @@ select.lang-select::-ms-expand {
 @media (max-width: 560px) {
   .rb-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+.read-more {
+  margin: 0.85rem 0 0;
+}
+
+.read-more > summary {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  color: inherit;
+}
+
+.read-more > summary::-webkit-details-marker,
+.read-more > summary::marker {
+  content: "";
+  display: none;
+}
+
+.hero .read-more > summary {
+  color: var(--ink-on-dark);
+}
+
+.product-card-portrait {
+  position: relative;
+}
+
+.product-card-portrait .product-title-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.product-card-portrait .product-tagline,
+.product-card-portrait .swatch-row,
+.product-card-portrait .product-actions,
+.product-card-portrait .founding-price,
+.product-card-portrait .price-tax,
+.product-card-portrait .emea-only-note {
+  display: none;
+}
+
+.product-card-portrait .product-top-row {
+  align-items: flex-start;
+}
+
+@media (max-width: 768px) {
+  .product-card-portrait .product-body {
+    padding: 0.65rem 0.7rem 0.8rem;
+  }
+
+  .product-card-portrait .product-name {
+    font-size: 1.05rem;
+  }
+
+  .product-image-portrait {
+    aspect-ratio: 4 / 3;
   }
 }
 
