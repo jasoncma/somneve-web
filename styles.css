@@ -4,6 +4,85 @@
    Motion: easeOutExpo cubic-bezier(0.16, 1, 0.3, 1) · 900 to 1200ms reveals
    ========================================================================== */
 
+/* Self-hosted latin subsets. Variable files cover the weights in use.
+   Fallbacks match x-width and vertical metrics so a late swap does not move the hero. */
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/cormorant-garamond-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/cormorant-garamond-400-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-300.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Cormorant Fallback";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: local("Liberation Serif"), local("Times New Roman"), local("Times");
+  size-adjust: 98.39%;
+  ascent-override: 93.91%;
+  descent-override: 29.17%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Cormorant Fallback";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Liberation Serif"), local("Times New Roman"), local("Times");
+  size-adjust: 83.19%;
+  ascent-override: 111.07%;
+  descent-override: 34.50%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: local("Liberation Sans"), local("Arial");
+  size-adjust: 105.31%;
+  ascent-override: 91.99%;
+  descent-override: 22.91%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "JetBrains Fallback";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: local("Liberation Mono"), local("Courier New");
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
 :root {
   --bg-alabaster: #f6f2eb;
   --bg-travertine: #ece5da;
@@ -25,9 +104,9 @@
   --border-hairline: rgba(28, 25, 23, 0.12);
   --border-dark-hairline: rgba(244, 239, 230, 0.16);
 
-  --font-serif: "Cormorant Garamond", "Didot", Georgia, "Times New Roman", serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Cormorant Garamond", "Cormorant Fallback", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Inter Fallback", "Liberation Sans", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Fallback", "Liberation Mono", ui-monospace, monospace;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-quint: cubic-bezier(0.22, 1, 0.36, 1);
@@ -76,6 +155,18 @@ img {
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+picture.media-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.product-image-portrait picture.media-frame-secondary,
+.product-image-wrap picture.media-frame-secondary {
+  position: absolute;
+  inset: 0;
 }
 
 a {
@@ -543,7 +634,7 @@ input {
   line-height: 1.02;
   letter-spacing: -0.015em;
   margin-bottom: 1.5rem;
-  max-width: 14ch;
+  max-width: 6.68em;
 }
 
 .hero-title em {
@@ -858,6 +949,16 @@ input {
 .suite-media {
   position: relative;
   min-height: 380px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.suite-media picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .suite-media img {
@@ -2938,3 +3039,436 @@ body.no-scroll {
   }
 }
 
+
+/* ==========================================================================
+   v6 Visual-First Quiet Luxury & Conversion Architecture
+   ========================================================================== */
+
+@keyframes heroSilentDrift {
+  0% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.065) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.hero-cinema {
+  min-height: 86vh;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 46%;
+}
+
+.hero-ambient-still {
+  animation: heroSilentDrift 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ambient-still {
+    animation: none;
+  }
+}
+
+.hero-content-minimal {
+  padding: clamp(5rem, 11vh, 7.5rem) 0 clamp(3.5rem, 7.5vh, 5.25rem);
+}
+
+.hero-minimal-inner {
+  max-width: 640px;
+}
+
+.hero-content-minimal .hero-lead {
+  max-width: 44ch;
+  margin-bottom: 2rem;
+}
+
+.hero-content-minimal .hero-ctas {
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.hero-text-link {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 230, 0.92);
+  border-bottom: 1px solid rgba(244, 239, 230, 0.45);
+  padding-bottom: 0.3rem;
+  transition: color 240ms ease, border-color 240ms ease;
+}
+
+.hero-text-link:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+/* Tighter Editorial Section Rhythm */
+.section-compact {
+  padding: clamp(3.5rem, 6.5vw, 5.5rem) 0;
+}
+
+.section-header-tight {
+  margin-bottom: clamp(1.85rem, 3.5vw, 2.75rem);
+}
+
+.section-link-quiet {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  border-bottom: 1px solid rgba(28, 25, 23, 0.28);
+  padding-bottom: 0.25rem;
+  transition: color 220ms ease, border-color 220ms ease;
+}
+
+.section-link-quiet:hover {
+  color: var(--ink-primary);
+  border-color: var(--ink-primary);
+}
+
+/* 4-Tile Visual Shop-by-Need Router */
+.visual-router-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.8vw, 1.4rem);
+}
+
+.visual-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--bg-espresso);
+}
+
+.visual-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 950ms var(--ease-expo);
+}
+
+.visual-tile:hover img {
+  transform: scale(1.05);
+}
+
+.visual-tile-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.35rem 1.25rem;
+  background: linear-gradient(
+    to top,
+    rgba(20, 16, 13, 0.84) 0%,
+    rgba(20, 16, 13, 0.24) 48%,
+    rgba(20, 16, 13, 0.02) 100%
+  );
+  color: var(--ink-on-dark);
+}
+
+.visual-tile-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #e2caa3;
+  margin-bottom: 0.28rem;
+}
+
+.visual-tile-overlay strong {
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+/* 4:5 Portrait Gallery Product Grid with Secondary Hover Image */
+.product-grid-gallery {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.15rem, 2vw, 1.75rem);
+}
+
+.product-card-portrait {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.product-image-portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.product-image-portrait .product-img-secondary {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 550ms var(--ease-expo), transform 950ms var(--ease-expo);
+}
+
+.product-card-portrait:hover .product-img-secondary {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.product-card-portrait .product-body {
+  padding: 1.25rem 1.25rem 1.35rem;
+}
+
+.product-card-portrait .product-name {
+  font-size: 1.32rem;
+  line-height: 1.18;
+}
+
+.product-tagline {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin: 0.2rem 0 1rem;
+  line-height: 1.45;
+}
+
+.product-card-portrait .swatch-row {
+  margin-top: auto;
+  margin-bottom: 1rem;
+}
+
+.product-actions-single {
+  grid-template-columns: 1fr;
+  margin-top: 0;
+}
+
+.product-actions-single .btn {
+  width: 100%;
+}
+
+/* 3-Photo Visual Proof Triptych */
+.proof-triptych {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.proof-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  overflow: hidden;
+}
+
+.proof-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-travertine);
+}
+
+.proof-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 950ms var(--ease-expo);
+}
+
+.proof-card:hover .proof-media img {
+  transform: scale(1.04);
+}
+
+.proof-caption {
+  padding: 1.45rem 1.5rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.proof-caption h3 {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.proof-caption p {
+  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+/* Collapsible Material Comparison Drawer */
+.spec-drawer {
+  margin-top: 2.25rem;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.spec-drawer summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.25rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+.spec-drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.spec-drawer[open] .faq-plus {
+  transform: rotate(45deg);
+}
+
+.spec-drawer-body {
+  padding: 0 0 1.75rem;
+}
+
+/* Clean Suite + Quiet 4-Pillar Trust Bar */
+.suite-feature-clean {
+  margin-top: 0;
+}
+
+.luxury-trust-bar {
+  margin-top: 2.25rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding: 1.65rem 0 0;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.luxury-trust-bar > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.luxury-trust-bar strong {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.luxury-trust-bar span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Responsive v6 Breakpoints */
+@media (max-width: 1120px) {
+  .product-grid-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .visual-router-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .luxury-trust-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-cinema {
+    min-height: 76svh;
+  }
+
+  .hero-content-minimal {
+    padding: 3.5rem 1.1rem 2.5rem;
+  }
+
+  .hero-content-minimal .hero-ctas {
+    align-items: stretch;
+    gap: 0.9rem;
+  }
+
+  .hero-text-link {
+    align-self: center;
+    padding: 0.35rem 0;
+  }
+
+  .section-compact {
+    padding: 2.65rem 0;
+  }
+
+  .visual-router-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .visual-tile-overlay {
+    padding: 0.9rem 0.85rem;
+  }
+
+  .visual-tile-kicker {
+    font-size: 0.54rem;
+    letter-spacing: 0.12em;
+  }
+
+  .visual-tile-overlay strong {
+    font-size: 1.12rem;
+  }
+
+  .product-grid-gallery {
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+
+  .product-image-portrait {
+    aspect-ratio: 4 / 5;
+  }
+
+  .proof-triptych {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .luxury-trust-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.75rem;
+  }
+
+  .luxury-trust-bar strong {
+    font-size: 1.06rem;
+  }
+
+  .luxury-trust-bar span {
+    font-size: 0.58rem;
+  }
+}
+
+/* Empty slot for the approved hero loop (video mounts here later). Sits above the still, below the scrim. */
+.hero-video-slot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  pointer-events: none;
+}
