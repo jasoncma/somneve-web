@@ -281,9 +281,21 @@
     ]
   }
   </script>
+  <script>
+    try {
+      if (localStorage.getItem("somneve_founding_bar_dismissed") === "1") {
+        document.documentElement.classList.add("founding-bar-dismissed");
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <!-- Global Duties-Included Announcement -->
+  <div class="founding-bar" id="founding-bar">
+    <a class="founding-bar-link" href="/#founding-edition">Join before 2 February and receive 10% off your first order.</a>
+    <button type="button" class="founding-bar-dismiss" id="founding-bar-dismiss">Not now</button>
+  </div>
+
   <div class="announcement-bar">
     Waitlist early access 1 February 2027 <span>·</span> Public launch 2 February 2027 <span>·</span> Duties and taxes included <span>·</span> 60-Night Sleep Trial
   </div>
@@ -378,6 +390,7 @@
       <div class="container hero-content hero-content-minimal">
         <div class="hero-minimal-inner">
           <p class="hero-kicker">Waitlist early access 1 February 2027. Public launch 2 February 2027.</p>
+          <p class="hero-founding">Join our waitlist before 2 February, and your first piece comes with the 10% Founding privilege.</p>
           <h1 class="hero-title">Eight Hours of <em>Quiet</em> Care.</h1>
           <p class="hero-lead">
             Heavy 30-momme mulberry silk, contoured side-sleeper support, and warm zero-blue bedside light.
@@ -955,8 +968,8 @@
               <span class="brand-city">Lisbon</span>
             </span>
           </div>
-          <p style="font-size:0.84rem;color:var(--ink-secondary);max-width:34ch;">
-            Better sleep, thoughtfully made in Lisbon. 30-momme mulberry silk, ergonomic pillows, and warm 670nm bedside light.
+          <p style="font-size:0.84rem;color:var(--ink-secondary);max-width:40ch;">
+            Silk, light and calm for the night. Designed in Lisbon.
           </p>
         </div>
 
@@ -976,6 +989,7 @@
           <ul>
             <li><a href="#concierge">Shop by Need</a></li>
             <li><a href="#founding-edition">Private Early Access</a></li>
+            <li><a href="/valentines">Valentine's, reserved</a></li>
             <li><a href="#faq">60-Night Sleep Trial</a></li>
             <li><!--email_off--><a href="mailto:hello@somneve.com">hello@somneve.com</a><!--/email_off--></li>
           </ul>
