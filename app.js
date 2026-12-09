@@ -156,6 +156,13 @@ function resolveImg(relPath) {
   return `${ASSET_PREFIX}${relPath}`;
 }
 
+function imgDims(relPath) {
+  const name = relPath || "";
+  if (name.includes("lifestyle-sleep")) return 'width="864" height="1152"';
+  if (name.includes("packaging") || name.includes("hero") || name.includes("brand-board")) return 'width="1344" height="756"';
+  return 'width="1152" height="864"';
+}
+
 function showToast(message, duration) {
   const toast = document.getElementById("toast");
   if (!toast) return;
@@ -290,7 +297,7 @@ function renderConcierge() {
         .map(
           ({ product, why }) => `
         <div class="protocol-item">
-          <img src="${resolveImg(product.image)}" alt="${product.name}" />
+          <img src="${resolveImg(product.image)}" alt="${product.name}" ${imgDims(product.image)} decoding="async" />
           <div>
             <div class="protocol-item-name"><a href="/products/${product.slug}">${product.name}</a></div>
             <div class="protocol-item-why">${why}</div>
@@ -408,7 +415,7 @@ function renderBag() {
     .map(
       (item) => `
       <div class="bag-item">
-        <img src="${resolveImg(item.image)}" alt="${item.name}" />
+        <img src="${resolveImg(item.image)}" alt="${item.name}" ${imgDims(item.image)} decoding="async" />
         <div>
           <div class="bag-item-meta">
             <div>
@@ -696,7 +703,29 @@ function initPDPControls() {
     const thumb = thumbs[activeThumbIdx];
     thumbs.forEach((t) => t.classList.remove("active"));
     thumb.classList.add("active");
-    if (mainImg && thumb.dataset.src) {
+    if (mainImg && thumb.dataset.base) {
+      const base = thumb.dataset.base;
+      const widths = (thumb.dataset.widths || "").split(",").filter(Boolean);
+      const srcsetFor = (ext) => widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(", ");
+      const picture = mainImg.closest("picture");
+      if (picture) {
+        picture.querySelectorAll("source").forEach((source) => {
+          const type = source.getAttribute("type") || "";
+          const ext = type.includes("avif") ? "avif" : "webp";
+          source.srcset = srcsetFor(ext);
+        });
+      }
+      const fallbackWidth = widths.includes("960") ? "960" : widths[widths.length - 1];
+      mainImg.srcset = srcsetFor("jpg");
+      mainImg.src = `${base}-${fallbackWidth}.jpg`;
+      const thumbImg = thumb.querySelector("img");
+      if (thumbImg && thumbImg.width && thumbImg.height) {
+        mainImg.width = thumbImg.width;
+        mainImg.height = thumbImg.height;
+      }
+      mainImg.alt = thumb.dataset.alt || mainImg.alt;
+    } else if (mainImg && thumb.dataset.src) {
+      mainImg.removeAttribute("srcset");
       mainImg.src = thumb.dataset.src;
       mainImg.alt = thumb.dataset.alt || mainImg.alt;
     }
