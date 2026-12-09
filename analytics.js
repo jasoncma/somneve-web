@@ -55,6 +55,30 @@
     return FALLBACK[key] || "";
   }
 
+  /* Re-ask after 12 months. A saved choice older than this, or one with no valid timestamp,
+     counts as unset, so the banner shows again. Keep equal to CONSENT_MAX_AGE_MS in measurement.js. */
+  var CONSENT_MAX_AGE_MS = 365 * 24 * 3600 * 1000;
+
+  function consentExpired(key) {
+    var at = NaN;
+    try { at = Date.parse(localStorage.getItem(key + "_at") || ""); } catch (e) {}
+    return !isFinite(at) || Date.now() - at > CONSENT_MAX_AGE_MS;
+  }
+
+  function clearKey(key) {
+    try {
+      localStorage.removeItem(key);
+      localStorage.removeItem(key + "_at");
+    } catch (e) {}
+  }
+
+  /* Forget choices older than 12 months so every reader, including app.js, sees them as unset. */
+  var consentWasExpired = false;
+  function dropExpiredConsent() {
+    if (readKey(CONSENT_KEY) && consentExpired(CONSENT_KEY)) { clearKey(CONSENT_KEY); consentWasExpired = true; }
+    if (readKey(MARKETING_KEY) && consentExpired(MARKETING_KEY)) { clearKey(MARKETING_KEY); consentWasExpired = true; }
+  }
+
   function readKey(key) {
     try { return localStorage.getItem(key); } catch (e) { return null; }
   }
@@ -333,7 +357,7 @@
         }
       } catch (e) {}
     }
-    var contentId = sku || handle;
+    var contentId = handle || sku; /* handle matches bag, GA4 and Shopify pixel ids */
     if (!contentId) return null;
     var params = { content_ids: [contentId], content_type: "product" };
     var priceEl = root.querySelector(".pdp-purchase-col .pdp-price-val[data-price-eur]") || root.querySelector(".pdp-price-val[data-price-eur]");
@@ -350,7 +374,7 @@
     var params = productViewParams();
     if (!params) return;
     viewContentSent = true;
-    try { window.fbq("track", "ViewContent", params); } catch (e) {}
+    metaTrack("ViewContent", params);
   }
 
   function flushMetaQueue() {
@@ -370,7 +394,9 @@
     if (!metaConfigured) {
       metaConfigured = true;
       window.fbq("init", META_PIXEL_ID);
-      window.fbq("track", "PageView");
+      window.SOMNEVE_META_READY = true;
+      announce("somneve:meta-ready", {});
+      metaTrack("PageView");
       trackMetaViewContent();
     }
     flushMetaQueue();
@@ -425,11 +451,29 @@
     try { window.fbq("track", "Lead", params); } catch (e) {}
   }
 
-  function applyConsent() {
+  function announce(name, detail) {
+    try { document.dispatchEvent(new CustomEvent(name, { detail: detail })); } catch (e) {}
+  }
+
+  /* One door for Meta browser events. measurement.js adds the event_id and the server copy. */
+  function metaTrack(name, params) {
+    if (window.SOMNEVE_MEASURE && typeof window.SOMNEVE_MEASURE.meta === "function") {
+      window.SOMNEVE_MEASURE.meta(name, params);
+      return;
+    }
+    try { window.fbq("track", name, params || {}); } catch (e) {}
+  }
+
+  function applyConsent(source) {
     if (analyticsGranted()) loadAnalytics();
     else revokeAnalytics();
     if (marketingGranted()) loadMeta();
     else revokeMeta();
+    announce("somneve:consent", {
+      analytics: analyticsGranted(),
+      marketing: marketingGranted(),
+      source: source === "choice" ? "choice" : "boot"
+    });
   }
 
   function sanitizeItems(items) {
@@ -595,7 +639,7 @@
       writeKey(MARKETING_KEY, value);
       if (box.parentNode) box.parentNode.removeChild(box);
       syncConsentOffset();
-      applyConsent();
+      applyConsent("choice");
     });
     if (document.body) document.body.appendChild(box);
     syncConsentOffset();
@@ -632,9 +676,10 @@
       hookLanguage();
       addFooterLink();
       document.addEventListener("click", onReserveClick, true);
+      dropExpiredConsent();
       var choice = getChoice();
       if (choice === "granted" || choice === "denied") applyConsent();
-      else showBanner();
+      if (!((choice === "granted" || choice === "denied") && !consentWasExpired)) showBanner();
     } catch (e) {}
   }
 
@@ -643,6 +688,7 @@
     beginCheckout: trackBeginCheckout,
     waitlistSignup: captureWaitlistSignup,
     lead: trackMetaLead,
+    event: send,
     openSettings: showBanner
   };
 

@@ -132,14 +132,14 @@ Without that link, the storefront session and the checkout session split, and `b
 
 Do not send Meta `Purchase` from somneve.com. Payment finishes on Shopify's hosted checkout. The owner installs a customer events custom pixel in Shopify admin. The site does not load this file.
 
-The pixel is named `Meta purchase`. The code is `docs/shopify-meta-purchase-pixel.js`. It loads `fbevents` for dataset `1851451932787751`, with no advanced matching and no personal data. It sends `InitiateCheckout` on `checkout_started` and `Purchase` on `checkout_completed`. `value` is `event.data.checkout.totalPrice.amount`. `currency` is `event.data.checkout.currencyCode`, which is `EUR` for a euro order.
+The pixel is named `Somneve Meta`. The code is `docs/somneve-meta-customer-event-pixel.js`. It loads `fbevents` for dataset `1851451932787751`, with no advanced matching and no personal data. It sends `InitiateCheckout` on `checkout_started`. On `checkout_completed` it sends `Purchase` when the order total is above zero, and `Reservation` when the total is zero. `currency` is the checkout currency code, which is `EUR` for a euro order.
 
 ### Install
 
 1. In Shopify admin, open Settings, then Customer events.
 2. Choose Add custom pixel.
-3. Name the pixel `Meta purchase`.
-4. Paste the full contents of `docs/shopify-meta-purchase-pixel.js`.
+3. Name the pixel `Somneve Meta`.
+4. Paste the full contents of `docs/somneve-meta-customer-event-pixel.js`. Set the pixel permission to Marketing.
 5. Save, then connect the pixel.
 6. Place a euro test order. In Events Manager, confirm `InitiateCheckout` when checkout starts and `Purchase` when it completes, with the order total and currency `EUR`.
 
