@@ -36,20 +36,20 @@
     "somneve-solis-lamp": {
       "sku": "SMV-SOL-670-04",
       "name": "Solis 670nm Circadian Bedside Lamp",
-      "eur": 460,
+      "eur": 195,
       "ships_to": "EMEA only",
       "comment": "estimate, final after supply gates 8 Jan 2027",
-      "gbp": 385,
-      "aed": 1800
+      "gbp": 168,
+      "aed": 772
     },
     "somneve-complete-ritual": {
       "sku": "SMV-RIT-ALL-05",
       "name": "The Complete Night Ritual Suite",
-      "eur": 695,
+      "eur": 495,
       "ships_to": "EMEA only",
       "comment": "estimate, final after supply gates 8 Jan 2027",
-      "gbp": 575,
-      "aed": 2500
+      "gbp": 426,
+      "aed": 1960
     }
   }
 }

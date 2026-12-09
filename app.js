@@ -16,12 +16,12 @@ const PRICE_TABLE = {
   "somneve-larc-pillow": { EUR: 255, GBP: 215, AED: 1000, USD: 375, CAD: 495 },
   "somneve-nuage-pillowcase": { EUR: 120, GBP: 100, AED: 475, USD: 175, CAD: 265 },
   "somneve-voile-mask": { EUR: 90, GBP: 75, AED: 350, USD: 135, CAD: 195 },
-  "somneve-solis-lamp": { EUR: 460, GBP: 385, AED: 1800 },
-  "somneve-complete-ritual": { EUR: 695, GBP: 575, AED: 2500 }
+  "somneve-solis-lamp": { EUR: 195, GBP: 168, AED: 772 },
+  "somneve-complete-ritual": { EUR: 495, GBP: 426, AED: 1960 }
 };
 
-const SUITE_COMPARE = { EUR: 925, GBP: 775, AED: 3625 };
-const SUITE_SAVE = { EUR: 230, GBP: 200, AED: 1125 };
+const SUITE_COMPARE = { EUR: 660, GBP: 558, AED: 2597 };
+const SUITE_SAVE = { EUR: 165, GBP: 132, AED: 637 };
 
 let PRICES = null;
 const EMEA_ONLY_IDS = new Set(["somneve-solis-lamp", "somneve-complete-ritual"]);
@@ -124,7 +124,7 @@ const PRODUCTS = [
     sku: "SMV-SOL-670-04",
     name: "Solis 670nm Circadian Lamp",
     subtitle: "Hand-blown alabaster & honed travertine cordless lamp with 0% blue light",
-    priceEur: 460,
+    priceEur: 195,
     image: "assets/lamp.jpg",
     finishes: ["Travertine & Brushed Brass"],
     defaultSize: "Cordless USB-C",
@@ -143,8 +143,8 @@ const SUITE_PRODUCT = {
   id: "somneve-complete-ritual",
   slug: "complete-suite.html",
   name: "The Complete Night Ritual Suite",
-  priceEur: 695,
-  compareAtEur: 925,
+  priceEur: 495,
+  compareAtEur: 660,
   image: "brand-kit/packaging-mockup.jpg",
   finish: "Champagne Ivory & Travertine Trunk",
   defaultSize: "EU Standard Pillowcase"
