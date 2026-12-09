@@ -280,12 +280,16 @@ input {
 
 @media (max-width: 480px) {
   .announcement-bar {
-    font-size: 0.64rem;
-    letter-spacing: 0.035em;
+    --announce-h: 2.85rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.02em;
   }
 
   .announcement-item {
     padding: 0 0.7rem;
+    white-space: normal;
+    line-height: 1.2;
+    text-align: center;
   }
 }
 

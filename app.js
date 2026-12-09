@@ -129,7 +129,7 @@ const PRODUCTS = [
     name: "Solis 670nm Circadian Lamp",
     subtitle: "Hand-blown alabaster & honed travertine cordless lamp with 0% blue light",
     priceEur: 195,
-    image: "assets/lamp.jpg",
+    image: "assets/lamp-c1.jpg",
     finishes: ["Travertine & Brushed Brass"],
     defaultSize: "Cordless USB-C",
     dossier: {
@@ -227,8 +227,8 @@ const FINISH_MEDIA = {
   },
   "somneve-complete-ritual": {
     "Champagne Ivory & Travertine Trunk": {
-      base: "assets/opt/hero",
-      fallback: "assets/hero.jpg",
+      base: "assets/opt/hero-c1",
+      fallback: "assets/hero-c1.jpg",
       widths: [320, 640, 960, 1344],
       width: 1344,
       height: 756,
@@ -236,8 +236,8 @@ const FINISH_MEDIA = {
       alt: "The Complete Night Ritual Suite in Champagne Ivory silk"
     },
     "Espresso Taupe & Travertine Trunk": {
-      base: "assets/opt/suite-espresso",
-      fallback: "assets/suite-espresso.jpg",
+      base: "assets/opt/suite-espresso-c1",
+      fallback: "assets/suite-espresso-c1.jpg",
       widths: [320, 640, 960, 1344],
       width: 1344,
       height: 756,
@@ -1298,7 +1298,7 @@ function openReservationModal() {
   document.getElementById("spec-modal-body").innerHTML = `
     <p class="eyebrow">Email only. Priority Allocation (${total})</p>
     <p style="font-size:0.88rem;color:var(--ink-secondary);margin:0.65rem 0 1.25rem;">
-      Waitlist early access 1 February 2027. Public launch 2 February 2027. We dispatch from 1 February 2027, in small batches from our Lisbon and EU hub. Reserving takes only your email, and you receive 10% off your first order before the public opening. No payment or card is taken now. We email you before dispatch to complete your order. We ship across Europe, the UK, the Middle East and South Africa.
+      Waitlist early access 1 February 2027. Public launch 2 February 2027. We dispatch from 1 February 2027, in small batches from our Lisbon and EU hub. Reserving takes only your email. Join by 2 February 2027 for 10% off your first order, once (Founding privilege). No payment or card is taken now. We email you before dispatch to complete your order. We ship across Europe, the UK, the Middle East and South Africa.
     </p>
     <div style="padding:0.9rem;background:var(--bg-travertine);margin-bottom:1.25rem;font-family:var(--font-mono);font-size:0.72rem;">
       ${state.bag.map((i) => `<div>${i.qty} × ${i.name} (${i.finish}${i.size ? `, ${i.size}` : ""})</div>`).join("")}
@@ -1866,7 +1866,7 @@ function initFoundingPanel() {
     root.innerHTML =
       '<div class="founding-panel" id="founding-panel" role="dialog" aria-modal="true" aria-labelledby="founding-panel-title" aria-describedby="founding-panel-body" tabindex="-1">' +
       '<h2 id="founding-panel-title">The Founding privilege</h2>' +
-      '<p id="founding-panel-body">Join our waitlist before 2 February 2027 and receive 10% off your first order, once per person. Your code is valid until 28 February 2027.</p>' +
+      '<p id="founding-panel-body">Join by 2 February 2027 for 10% off your first order, once (Founding privilege). Your code is valid until 28 February 2027.</p>' +
       '<div class="founding-panel-actions">' +
       '<a class="btn btn-primary" id="founding-panel-join" href="/#founding-edition">Join the waitlist</a>' +
       '<button type="button" class="btn btn-outline" id="founding-panel-dismiss">Not now</button>' +
