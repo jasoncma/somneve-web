@@ -256,27 +256,32 @@ function getFinishImage(productId, finish, fallback) {
 function swapPictureToFinish(imgEl, productId, finish) {
   const media = getFinishMedia(productId, finish);
   if (!imgEl || !media) return;
-  const prefix = IS_PDP ? "../" : "";
-  const base = `${prefix}${media.base}`;
+  const base = `/${media.base.replace(/^\/+/, "")}`;
   const srcsetFor = (ext) => media.widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(", ");
   const fallbackWidth = media.widths.includes(960) ? 960 : media.widths[media.widths.length - 1];
   const targetSrc = `${base}-${fallbackWidth}.jpg`;
-  if (imgEl.getAttribute("src") === targetSrc) return;
+  if (imgEl.dataset.activeFinishSrc === targetSrc) return;
 
   const applySwap = () => {
     const picture = imgEl.closest("picture");
     if (picture) {
       picture.querySelectorAll("source").forEach((source) => {
+        if (!source.dataset.origType) {
+          source.dataset.origType = source.getAttribute("type") || "image/webp";
+        }
+        source.removeAttribute("media");
         if (media.hasModern) {
-          const type = source.getAttribute("type") || "";
-          const ext = type.includes("avif") ? "avif" : "webp";
-          source.removeAttribute("media");
+          const origType = source.dataset.origType;
+          const ext = origType.includes("avif") ? "avif" : "webp";
+          source.setAttribute("type", origType);
           source.srcset = srcsetFor(ext);
         } else {
-          source.setAttribute("media", "not all");
+          source.setAttribute("type", "image/jpeg");
+          source.srcset = srcsetFor("jpg");
         }
       });
     }
+    imgEl.dataset.activeFinishSrc = targetSrc;
     imgEl.srcset = srcsetFor("jpg");
     imgEl.src = targetSrc;
     imgEl.width = media.width;
@@ -307,8 +312,7 @@ const preloadedFinishUrls = new Set();
 function preloadFinishMedia(productId, finish) {
   const media = getFinishMedia(productId, finish);
   if (!media) return;
-  const prefix = IS_PDP ? "../" : "";
-  const url = `${prefix}${media.base}-960.jpg`;
+  const url = `/${media.base.replace(/^\/+/, "")}-960.jpg`;
   if (preloadedFinishUrls.has(url)) return;
   preloadedFinishUrls.add(url);
   const img = new Image();

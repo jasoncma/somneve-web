@@ -3278,7 +3278,7 @@ body.no-scroll {
   transition: opacity 550ms var(--ease-expo), transform 950ms var(--ease-expo);
 }
 
-.product-card-portrait:hover .product-img-secondary {
+.product-image-portrait:hover .product-img-secondary {
   opacity: 1;
   transform: scale(1.03);
 }
