@@ -1,4 +1,4 @@
-# DESIGN.md — SOMNÈVE Lisbon Design System & Agentic Architecture
+# DESIGN.md: SOMNÈVE Lisbon Design System & Agentic Architecture
 
 > Reference file for Codex, Shopify Hydrogen/OS 2.0 engineers, and brand designers.
 > Aesthetic lineage: **Kinetic Luxe Editorial** (Aesop × Tekla × Augustinus Bader × Byredo).
@@ -16,18 +16,18 @@
 ## 2. Typography
 - **Display & Brand Serif:** `Cormorant Garamond` (400 Regular / 400 Italic / 500 Medium)
 - **Editorial Sans:** `Inter` (300 Light body, 400/500 UI controls with `0.15em` uppercase tracking)
-- **Verified Lab Specs Mono:** `JetBrains Mono` (400 Regular — strictly for momme/GSM/nm/mm specs, SKUs, and pricing)
+- **Verified Lab Specs Mono:** `JetBrains Mono` (400 Regular: strictly for momme/GSM/nm/mm specs, SKUs, and pricing)
 
 ## 3. Motion & Texture Principles (Kinetic Luxe)
-- **Easing:** `cubic-bezier(0.16, 1, 0.3, 1)` (`easeOutExpo`) — never generic `ease-out` or bouncy springs.
-- **Durations:** Micro `240–320ms`, image hover `900ms`, scroll reveals `1100ms` (with `prefers-reduced-motion` fallback).
+- **Easing:** `cubic-bezier(0.16, 1, 0.3, 1)` (`easeOutExpo`): never generic `ease-out` or bouncy springs.
+- **Durations:** Micro `240 to 320ms`, image hover `900ms`, scroll reveals `1100ms` (with `prefers-reduced-motion` fallback).
 - **Texture:** Subtle inline SVG paper grain (`opacity: 0.026`) + `1px` architectural framing. No heavy drop shadows or rounded SaaS pills.
 
 ## 4. Brand Kit Assets (`/brand-kit/`)
-- `somneve-monogram.svg` — Crescent + silk ribbon mark (masthead, favicon, brass lamp laser-etch)
-- `somneve-primary-light.svg` / `somneve-primary-dark.svg` — Stacked lockups
-- `somneve-wordmark.svg` — Woven silk label & horizontal header lockup
-- `packaging-mockup.jpg` & `brand-board.jpg` — Archival linen gift trunk & material swatch board
+- `somneve-monogram.svg`: Crescent + silk ribbon mark (masthead, favicon, brass lamp laser-etch)
+- `somneve-primary-light.svg` / `somneve-primary-dark.svg`: Stacked lockups
+- `somneve-wordmark.svg`: Woven silk label & horizontal header lockup
+- `packaging-mockup.jpg` & `brand-board.jpg`: Archival linen gift trunk & material swatch board
 
 ## 5. Agentic Commerce Stack (Do Not Break During Shopify / Cloudflare Deploy)
 1. **Zero-JS Static HTML:** Keep all product names, prices, specs, and FAQs rendered statically in `index.html` (progressive enhancement only in `app.js`).
