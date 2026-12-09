@@ -1774,6 +1774,12 @@ function initAmbientVideos() {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (navigator.connection && navigator.connection.saveData) return;
 
+  const heroSlot = document.getElementById("hero-media-slot");
+  if (heroSlot && heroSlot.dataset.ambientVideo) {
+    const hero = heroSlot.closest(".hero-cinema");
+    if (hero) hero.classList.add("hero-has-video");
+  }
+
   function mountSlot(slot) {
     if (slot.dataset.videoMounted === "1") return;
     slot.dataset.videoMounted = "1";
@@ -1784,13 +1790,27 @@ function initAmbientVideos() {
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;
+    video.autoplay = true;
     video.playsInline = true;
     video.setAttribute("muted", "");
+    video.setAttribute("autoplay", "");
     video.setAttribute("playsinline", "");
     video.setAttribute("loop", "");
     video.preload = "metadata";
     if (slot.dataset.poster) video.poster = slot.dataset.poster;
-    video.src = src;
+    const webm = slot.dataset.ambientWebm;
+    if (webm) {
+      const webmSource = document.createElement("source");
+      webmSource.src = webm;
+      webmSource.type = "video/webm";
+      video.appendChild(webmSource);
+      const mp4Source = document.createElement("source");
+      mp4Source.src = src;
+      mp4Source.type = "video/mp4";
+      video.appendChild(mp4Source);
+    } else {
+      video.src = src;
+    }
 
     const markReady = () => {
       video.classList.add("is-ready");
@@ -1799,6 +1819,7 @@ function initAmbientVideos() {
     };
     video.addEventListener("canplay", markReady, { once: true });
     slot.appendChild(video);
+    if (webm) video.load();
 
     if ("IntersectionObserver" in window) {
       const playObs = new IntersectionObserver(
