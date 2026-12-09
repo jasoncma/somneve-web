@@ -22,7 +22,13 @@ for p in cat["products"]:
 # 3. JSON-LD parses everywhere; homepage has all 5 products with canonical offer URLs
 pages = ["index.html", "404.html", "valentines.html"] + sorted(glob.glob("products/*.html"))
 journal_pages = ["journal/index.html"] + sorted(glob.glob("journal/*/index.html"))
-pages = pages + journal_pages
+policy_pages = [
+    "privacy/index.html",
+    "terms/index.html",
+    "shipping/index.html",
+    "returns/index.html",
+]
+pages = pages + journal_pages + policy_pages
 by_sku = {p["sku"]: p for p in cat["products"]}
 home = {}
 for page in pages:
@@ -146,7 +152,7 @@ for needle in [
     "A gift for the quiet hours",
     "https://somneve.com/valentines",
     "https://somneve.com/downloads/valentines-reserved-card.pdf",
-    "We deliver across Europe, the Middle East, Africa, the United States and Canada. For now, the Solis lamp ships within Europe, the Middle East and Africa.",
+    "We deliver across Europe, the UK, the Middle East and South Africa, the United States and Canada. For now, the Solis lamp ships within Europe, the UK, the Middle East and South Africa.",
     "<!-- CONFIRM: shipping notice exists -->",
     "<!-- CONFIRM: checkout applies the code to reservations -->",
     'width="1344"',
@@ -234,7 +240,151 @@ for page in journal_pages:
         if re.search(r"OEKO-TEX", sentence) and re.search(r"SOMNÈVE|Nuage", sentence):
             fail("%s implies an OEKO-TEX claim: %s" % (page, sentence[:160]))
 
-# 10. Every HTML page includes the shared analytics script (home, products, valentines, 404, journal).
+# 10. Policy pages: indexable, no draft banner, linked, return promises, one cache bust.
+policy_urls = [
+    "https://somneve.com/privacy/",
+    "https://somneve.com/terms/",
+    "https://somneve.com/shipping/",
+    "https://somneve.com/returns/",
+]
+for loc in policy_urls:
+    if "<loc>%s</loc>" % loc not in sm: fail("sitemap.xml missing %s" % loc)
+for f in ["llms.txt", "llms-full.txt"]:
+    text = read(f)
+    for loc in policy_urls:
+        if loc not in text: fail("%s missing %s" % (f, loc))
+promise_60 = "60-night trial. Free returns with a prepaid label in every box. Duties included."
+promise_30 = "30-day returns. Free returns with a prepaid label in every box. Duties included."
+promise_by_page = {
+    "products/larc-pillow.html": promise_60,
+    "products/solis-lamp.html": promise_60,
+    "products/nuage-pillowcase.html": promise_30,
+    "products/voile-mask.html": promise_30,
+    "products/complete-suite.html": promise_30,
+}
+for page in policy_pages:
+    html = read(page)
+    if "DRAFT" in html: fail("%s still has a draft banner" % page)
+    if "noindex" in html: fail("%s is still noindex" % page)
+    if "\u2014" in html or "\u2013" in html: fail("%s contains an em or en dash" % page)
+    if ("SOMNÈVE" + " Lisbon") in html: fail("%s uses a banned place name" % page)
+    if ("charged at " + "dispatch") in html.lower(): fail("%s uses forbidden payment timing" % page)
+    if "policy-placeholder" in html or "PENDING" in html or "TO CONFIRM" in html:
+        fail("%s still has a placeholder" % page)
+    if "hello@somneve.com" not in html: fail("%s missing the contact email" % page)
+if "Return label carrier for the US and Canada confirmed by 18 December." not in read("returns/index.html"):
+    fail("returns page missing the 18 December carrier line")
+for page, promise in promise_by_page.items():
+    html = read(page)
+    if promise not in html: fail("%s missing promise" % page)
+    if 'id="reviews"' not in html or "data-reviews-slot" not in html: fail("%s missing reviews slot" % page)
+    if "14-day returns" in html: fail("%s still has 14-day returns" % page)
+    if "EU returns are handled locally" in html: fail("%s still says EU returns are handled locally" % page)
+for page in pages:
+    html = read(page)
+    for href in ("/privacy/", "/terms/", "/shipping/", "/returns"):
+        if 'href="%s"' % href not in html: fail("%s missing policy link %s" % (page, href))
+    if 'href="/returns/"' in html: fail("%s returns link must be /returns" % page)
+    if 'id="bag-drawer"' in html and 'class="drawer-policies"' not in html:
+        fail("%s bag drawer missing policy links" % page)
+    if 'id="bag-drawer"' in html and 'id="bag-duties"' not in html:
+        fail("%s bag drawer missing duties line" % page)
+return_days = {
+    "SMV-ARC-30-01": 60,
+    "SMV-SOL-670-04": 60,
+    "SMV-NUA-30-02": 30,
+    "SMV-VOI-30-03": 30,
+    "SMV-RIT-ALL-05": 30,
+}
+for page in ["index.html"] + sorted(glob.glob("products/*.html")):
+    html = read(page)
+    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+        try: data = json.loads(raw)
+        except Exception: continue
+        by_id = {}
+        products = []
+        stack = [data]
+        while stack:
+            node = stack.pop()
+            if isinstance(node, dict):
+                if node.get("@type") == "MerchantReturnPolicy":
+                    if node.get("@id"): by_id[node["@id"]] = node
+                    if "merchantReturnDays" in node: by_id.setdefault(id(node), node)
+                if node.get("@type") == "Product" and node.get("sku"):
+                    products.append(node)
+                stack.extend(node.values())
+            elif isinstance(node, list):
+                stack.extend(node)
+        for prod in products:
+            ref = (prod.get("offers") or {}).get("hasMerchantReturnPolicy")
+            if not isinstance(ref, dict):
+                fail("%s missing return policy for %s" % (page, prod.get("sku"))); continue
+            policy = ref if "merchantReturnDays" in ref else by_id.get(ref.get("@id"))
+            if not policy:
+                fail("%s return policy unresolved for %s" % (page, prod.get("sku"))); continue
+            sku = prod["sku"]
+            if policy.get("merchantReturnDays") != return_days.get(sku):
+                fail("%s return days %s for %s" % (page, policy.get("merchantReturnDays"), sku))
+            if policy.get("returnFees") != "https://schema.org/FreeReturn":
+                fail("%s return fees not FreeReturn for %s" % (page, sku))
+            if policy.get("returnMethod") != "https://schema.org/ReturnByMail":
+                fail("%s return method not ReturnByMail for %s" % (page, sku))
+            if policy.get("merchantReturnLink") != "https://somneve.com/returns":
+                fail("%s merchantReturnLink for %s" % (page, sku))
+            countries = policy.get("applicableCountry") or []
+            for code in ("US", "CA", "GB", "DE", "AE", "ZA"):
+                if code not in countries:
+                    fail("%s return policy missing %s for %s" % (page, code, sku))
+
+# 11. No customer-facing EMEA acronym, and no "all of Africa" ship zone.
+ZONE_BANNED = "Middle East and Africa"
+EMEA_WORD = re.compile(r"(?i)(?<![A-Za-z0-9_])EMEA(?![A-Za-z0-9_])")
+
+def public_html_text(html):
+    html = re.sub(r"<!--.*?-->", " ", html, flags=re.S)
+    chunks = []
+    def keep_jsonld(match):
+        if "ld+json" in match.group(1):
+            chunks.append(match.group(2))
+        return " "
+    html = re.sub(r"<script\b([^>]*)>(.*?)</script>", keep_jsonld, html, flags=re.S)
+    for attr in re.findall(r'\b(?:alt|aria-label|title|content|placeholder)="([^"]*)"', html, re.I):
+        chunks.append(attr)
+    chunks.append(re.sub(r"<[^>]+>", " ", html))
+    return "\n".join(chunks)
+
+def js_customer_strings(src):
+    src = re.sub(r"/\*.*?\*/", "", src, flags=re.S)
+    src = re.sub(r"//.*?$", "", src, flags=re.M)
+    lits = re.findall(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|`(?:\\.|[^`\\])*`', src)
+    kept = []
+    for lit in lits:
+        body = lit[1:-1]
+        body = re.sub(r"data-(?:ship|rb)-emea-only", "", body, flags=re.I)
+        body = re.sub(r"emea-only-note", "", body, flags=re.I)
+        kept.append(body)
+    return "\n".join(kept)
+
+def zone_fail(label, text):
+    if EMEA_WORD.search(text):
+        fail("%s contains EMEA" % label)
+    if ZONE_BANNED in text:
+        fail("%s contains %s" % (label, ZONE_BANNED))
+
+zone_html = []
+for root, dirs, files in os.walk("."):
+    dirs[:] = [d for d in dirs if d not in (".git", "node_modules", "docs")]
+    for fn in files:
+        if fn.endswith(".html"):
+            zone_html.append(os.path.normpath(os.path.join(root, fn)))
+for page in zone_html:
+    zone_fail(page, public_html_text(read(page)))
+for name in ("llms.txt", "llms-full.txt", "agents.md", "catalog.json", ".well-known/ucp", "sitemap.xml", "prices.json"):
+    zone_fail(name, read(name))
+zone_fail("i18n.js", js_customer_strings(read("i18n.js")))
+zone_fail("app.js", js_customer_strings(read("app.js")))
+
+# 12. Every HTML page includes the shared analytics script (home, products, valentines, 404, journal).
 html_pages = []
 for root, dirs, files in os.walk("."):
     dirs[:] = [d for d in dirs if d not in (".git", "node_modules")]
@@ -242,8 +392,12 @@ for root, dirs, files in os.walk("."):
         if fn.endswith(".html"):
             html_pages.append(os.path.normpath(os.path.join(root, fn)))
 for page in sorted(html_pages):
-    if not re.search(r'<script[^>]+src="[^"]*analytics\.js(?:\?[^"]*)?"', read(page)):
+    html = read(page)
+    if not re.search(r'<script[^>]+src="[^"]*analytics\.js(?:\?[^"]*)?"', html):
         fail("%s missing analytics.js" % page)
+    for bust in re.findall(r'\?v=([^"\']+)', html):
+        if bust != "20261209-v92":
+            fail("%s cache bust is %s" % (page, bust))
 
 print("OK: all static checks passed" if not fails else "%d check(s) failed" % len(fails))
 sys.exit(1 if fails else 0)
