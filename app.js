@@ -453,6 +453,17 @@ function applyShipRestrictions() {
   });
 }
 
+function bagAnalyticsItems() {
+  return state.bag.map((item) => ({
+    item_id: item.id,
+    item_name: item.name,
+    price: Number(item.priceEur),
+    quantity: Number(item.qty) || 1
+  }));
+}
+
+window.SOMNEVE_BAG_ITEMS = bagAnalyticsItems;
+
 function addToBag(productId, finishOverride, sizeOverride, openAfter = true) {
   const itemData =
     productId === SUITE_PRODUCT.id ? SUITE_PRODUCT : PRODUCTS.find((p) => p.id === productId);
@@ -678,7 +689,7 @@ function openReservationModal() {
           ${(window.SOMNEVE_EMEA_COUNTRIES || [{ code: "PT", name: "Portugal" }]).map((country) => `<option value="${country.code}"${country.code === "PT" ? " selected" : ""}>${country.name}</option>`).join("")}
         </select>
       </div>
-      <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Founding Reservation</button>
+      <button type="submit" class="btn btn-primary" data-analytics="reserve" style="width:100%;">Confirm Founding Reservation</button>
     </form>
   `;
 
@@ -764,6 +775,11 @@ async function handleCheckoutClick() {
     if (typeof window.createShopifyCheckout === "function") {
       const result = await window.createShopifyCheckout(state.bag, state.currency);
       if (result.mode === "shopify" && result.checkoutUrl) {
+        try {
+          if (window.SOMNEVE_ANALYTICS && typeof window.SOMNEVE_ANALYTICS.beginCheckout === "function") {
+            window.SOMNEVE_ANALYTICS.beginCheckout(bagAnalyticsItems());
+          }
+        } catch (ignore) {}
         window.location.href = result.checkoutUrl;
         return;
       }

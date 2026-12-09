@@ -225,5 +225,16 @@ for page in journal_pages:
         if re.search(r"OEKO-TEX", sentence) and re.search(r"SOMNÈVE|Nuage", sentence):
             fail("%s implies an OEKO-TEX claim: %s" % (page, sentence[:160]))
 
+# 10. Every HTML page includes the shared analytics script (home, products, valentines, 404, journal).
+html_pages = []
+for root, dirs, files in os.walk("."):
+    dirs[:] = [d for d in dirs if d not in (".git", "node_modules")]
+    for fn in files:
+        if fn.endswith(".html"):
+            html_pages.append(os.path.normpath(os.path.join(root, fn)))
+for page in sorted(html_pages):
+    if not re.search(r'<script[^>]+src="[^"]*analytics\.js(?:\?[^"]*)?"', read(page)):
+        fail("%s missing analytics.js" % page)
+
 print("OK: all static checks passed" if not fails else "%d check(s) failed" % len(fails))
 sys.exit(1 if fails else 0)
