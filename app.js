@@ -253,6 +253,12 @@ function getFinishImage(productId, finish, fallback) {
   return media ? media.fallback : fallback;
 }
 
+function getFinishThumb(productId, finish, fallback) {
+  const media = getFinishMedia(productId, finish);
+  if (media && media.base) return `${media.base}-320.jpg`;
+  return fallback;
+}
+
 function swapPictureToFinish(imgEl, productId, finish) {
   const media = getFinishMedia(productId, finish);
   if (!imgEl || !media) return;
@@ -758,11 +764,85 @@ function renderConcierge() {
 }
 
 /* Persistent Shopping Bag */
+const REACH_LABEL = "Tell me when it reaches me";
+
+function reachCountry() {
+  const geo = (document.documentElement.getAttribute("data-geo-country") || "").toUpperCase();
+  if (geo === "US" || geo === "CA") return geo;
+  if (geo) return "";
+  if (state.currency === "USD") return "US";
+  if (state.currency === "CAD") return "CA";
+  return "";
+}
+
+function primeWaitlistCountry(code) {
+  const form = document.getElementById("waitlist-form");
+  if (!form) return;
+  const country = String(code || "").toUpperCase();
+  let hidden = form.querySelector('input[type="hidden"][name="country"]');
+  if (!hidden) {
+    hidden = document.createElement("input");
+    hidden.type = "hidden";
+    hidden.name = "country";
+    hidden.id = "waitlist-country";
+    form.appendChild(hidden);
+  }
+  if (/^[A-Z]{2}$/.test(country)) hidden.value = country;
+  const region = document.getElementById("waitlist-region");
+  if (region && /^[A-Z]{2}$/.test(country) && region.querySelector(`option[value="${country}"]`)) {
+    region.value = country;
+  }
+}
+
+function openReachMe(country) {
+  const code = String(country || reachCountry() || "").toUpperCase();
+  try {
+    sessionStorage.setItem("somneve_notify_country", code);
+  } catch (e) {}
+  const form = document.getElementById("waitlist-form");
+  if (form) {
+    primeWaitlistCountry(code);
+    const section = document.getElementById("founding-edition") || form;
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
+    const email = document.getElementById("waitlist-email");
+    if (email) email.focus({ preventScroll: true });
+    return;
+  }
+  window.location.href = "/#founding-edition";
+}
+
+function consumeNotifyIntent() {
+  let code = "";
+  try {
+    code = sessionStorage.getItem("somneve_notify_country") || "";
+    if (code) sessionStorage.removeItem("somneve_notify_country");
+  } catch (e) {}
+  if (!code) return;
+  primeWaitlistCountry(code);
+  if (location.hash === "#founding-edition") {
+    const email = document.getElementById("waitlist-email");
+    if (email) window.setTimeout(() => email.focus(), 350);
+  }
+}
+
 function applyShipRestrictions() {
-  const blocked = marketIsUsOrCa();
+  const country = reachCountry();
+  const blocked = !country && marketIsUsOrCa();
   document.querySelectorAll("[data-ship-emea-only]").forEach((btn) => {
-    btn.disabled = blocked;
-    btn.setAttribute("aria-disabled", blocked ? "true" : "false");
+    if (!btn.dataset.labelOriginal) btn.dataset.labelOriginal = btn.textContent.trim();
+    if (country) {
+      btn.disabled = false;
+      btn.removeAttribute("aria-disabled");
+      btn.dataset.reachMe = country;
+      btn.textContent = REACH_LABEL;
+    } else {
+      delete btn.dataset.reachMe;
+      btn.disabled = blocked;
+      btn.setAttribute("aria-disabled", blocked ? "true" : "false");
+      if (btn.textContent.trim() === REACH_LABEL && btn.dataset.labelOriginal) {
+        btn.textContent = btn.dataset.labelOriginal;
+      }
+    }
   });
 }
 
@@ -971,12 +1051,21 @@ function openSpecModal(productId) {
   `;
 
   const modalAdd = document.getElementById("modal-add-btn");
+  const notifyCountry = reachCountry();
   if (!hasListedPrice(p.id)) {
-    modalAdd.disabled = true;
-    modalAdd.setAttribute("aria-disabled", "true");
-    modalAdd.textContent = emeaShipNote();
+    if (notifyCountry && EMEA_ONLY_IDS.has(p.id)) {
+      modalAdd.disabled = false;
+      modalAdd.removeAttribute("aria-disabled");
+      modalAdd.dataset.reachMe = notifyCountry;
+      modalAdd.textContent = REACH_LABEL;
+    } else {
+      modalAdd.disabled = true;
+      modalAdd.setAttribute("aria-disabled", "true");
+      modalAdd.textContent = emeaShipNote();
+    }
   }
   modalAdd.addEventListener("click", () => {
+    if (modalAdd.dataset.reachMe) return;
     if (!hasListedPrice(p.id)) return;
     closeOverlays();
     addToBag(p.id);
@@ -1419,13 +1508,22 @@ function preselectCurrencyFromGeo() {
   if (window.SOMNEVE_I18N && typeof window.SOMNEVE_I18N.detectGeoOnFirstVisit === "function") {
     window.SOMNEVE_I18N.detectGeoOnFirstVisit(({ currency, country, fromUser }) => {
       if (country) document.documentElement.setAttribute("data-geo-country", country);
-      if (!CURRENCIES[currency]) return;
-      if (fromUser) {
-        if (currency !== state.currency) setCurrency(currency, false, true);
+      if (country) primeWaitlistCountry(country);
+      if (!CURRENCIES[currency]) {
+        applyShipRestrictions();
         return;
       }
-      if (hasManualCurrency() || queryCurrency()) return;
+      if (fromUser) {
+        if (currency !== state.currency) setCurrency(currency, false, true);
+        else applyShipRestrictions();
+        return;
+      }
+      if (hasManualCurrency() || queryCurrency()) {
+        applyShipRestrictions();
+        return;
+      }
       if (currency !== state.currency) setCurrency(currency, false, false);
+      else applyShipRestrictions();
     });
     return;
   }
@@ -1599,12 +1697,21 @@ function initFoundingPanel() {
 window.somneveOnLangChange = function somneveOnLangChange() {
   syncDisplayedPrices();
   syncShippingCopy();
+  applyShipRestrictions();
   if (typeof window.__somneveRefreshCRO === "function") window.__somneveRefreshCRO();
   renderBag();
 };
 
 document.addEventListener("DOMContentLoaded", () => {
   fillUtmInputs(document.getElementById("waitlist-form"));
+  consumeNotifyIntent();
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-reach-me]");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openReachMe(btn.dataset.reachMe || reachCountry());
+  }, true);
   initFoundingBar();
   // Mid-scroll popup intentionally disabled for calm luxury browsing.
 
@@ -1716,9 +1823,11 @@ document.addEventListener("DOMContentLoaded", () => {
       const emailInput = document.getElementById("waitlist-email");
       const regionSelect = document.getElementById("waitlist-region");
       const button = waitlistForm.querySelector('button[type="submit"]');
+      const countryInput = waitlistForm.querySelector('input[name="country"]');
       const ok = await submitLead({
         email: emailInput.value.trim(),
         region: regionSelect.value,
+        country: countryInput ? countryInput.value : "",
         source: "founding-edition-waitlist"
       }, button);
       if (ok) emailInput.value = "";
@@ -1854,6 +1963,10 @@ function initAmbientVideos() {
 
 function selectionTotals(items, discount = 1) {
   const parts = items.map((p) => lineAmount(p.id, p.priceEur, 1));
+  if (parts.some((part) => !part)) {
+    const note = emeaShipNote();
+    return { rawText: note, finalText: note, saveText: "" };
+  }
   const currencies = [...new Set(parts.map((part) => part.currency))];
   if (currencies.length !== 1) {
     const lines = items.map((p) => ({ id: p.id, eur: p.priceEur, qty: 1 }));
@@ -1923,7 +2036,7 @@ function bagCompanionHtml() {
     <div class="bag-companion">
       <span class="eyebrow">Complete Your Bedside</span>
       <div class="bag-companion-row">
-        <img src="${resolveImg(img)}" alt="${prod.name}" width="64" height="48" decoding="async" />
+        <img src="${resolveImg(getFinishThumb(prod.id, finish, img))}" alt="${prod.name}" width="64" height="48" decoding="async" />
         <div class="bag-companion-info">
           <div class="font-serif" style="font-size:1rem;line-height:1.2;">${prod.name}</div>
           <div class="font-mono" style="font-size:0.68rem;color:var(--ink-muted);">${finish} · ${formatPrice(prod.priceEur, prod.id)}</div>
@@ -2035,7 +2148,7 @@ function initRitualFinder() {
         ${items
           .map((p) => {
             const fin = finishFor(p);
-            const img = getFinishImage(p.id, fin, p.image);
+            const img = getFinishThumb(p.id, fin, p.image);
             return `
               <div class="rf-res-item">
                 <img src="${resolveImg(img)}" alt="${p.name} in ${fin}" width="72" height="54" decoding="async" />
