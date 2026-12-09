@@ -1298,7 +1298,9 @@ function openReservationModal() {
   document.getElementById("spec-modal-body").innerHTML = `
     <p class="eyebrow">Email only. Priority Allocation (${total})</p>
     <p style="font-size:0.88rem;color:var(--ink-secondary);margin:0.65rem 0 1.25rem;">
-      Waitlist early access 1 February 2027. Public launch 2 February 2027. We dispatch from 1 February 2027, in small batches from our Lisbon and EU hub. Reserving takes only your email. Join by 2 February 2027 for 10% off your first order, once (Founding privilege). No payment or card is taken now. We email you before dispatch to complete your order. We ship across Europe, the UK, the Middle East and South Africa.
+      Waitlist early access 1 February 2027. Public launch 2 February 2027.
+      First dispatch is planned for around 26 February 2027, in small batches from our Lisbon and EU hub.
+      Reserving takes only your email. Join by 2 February 2027 for 10% off your first order, once (Founding privilege). No payment or card is taken now. We email you before dispatch to complete your order. We ship across Europe, the UK, the Middle East and South Africa.
     </p>
     <div style="padding:0.9rem;background:var(--bg-travertine);margin-bottom:1.25rem;font-family:var(--font-mono);font-size:0.72rem;">
       ${state.bag.map((i) => `<div>${i.qty} × ${i.name} (${i.finish}${i.size ? `, ${i.size}` : ""})</div>`).join("")}
