@@ -19,7 +19,7 @@ export async function onRequestPost(context) {
   try {
     const body = await request.json();
     const email = (body.email || "").trim().toLowerCase();
-    const region = (body.region || "EU").trim();
+    const region = (body.region || "PT").trim();
     const source = (body.source || "waitlist").trim();
     const items = Array.isArray(body.items) ? body.items : [];
 
