@@ -4046,6 +4046,11 @@ select.lang-select::-ms-expand {
   max-width: 680px;
 }
 
+.editorial-interlude .eyebrow {
+  margin: 0;
+  color: var(--accent-champagne-soft);
+}
+
 .editorial-interlude-quote {
   font-family: var(--font-serif);
   font-size: clamp(1.75rem, 3.2vw, 2.65rem);
