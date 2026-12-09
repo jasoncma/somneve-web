@@ -691,7 +691,9 @@ test("public address stays plain text and touched copy has no em or en dashes", 
     "analytics.js",
     "i18n.js",
     "docs/analytics.md",
-    "docs/shopify-meta-purchase-pixel.js",
+    "docs/somneve-meta-customer-event-pixel.js",
+    "measurement.js",
+    "functions/api/meta-capi.js",
     "functions/api/waitlist.js"
   ];
   for (const file of files) {
