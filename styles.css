@@ -1761,7 +1761,8 @@ input {
   background-color: var(--bg-surface);
 }
 
-.subtotal-row {
+.subtotal-row,
+.bag-ritual-discount {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
