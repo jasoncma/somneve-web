@@ -125,7 +125,7 @@ const PRODUCTS = [
       "Driver Quality": "Zero-flicker constant-current DC driver (verified 240fps flicker-free)",
       "Materials": "Hand-blown frosted alabaster glass dome, solid honed travertine, brushed brass",
       "Power": "USB-C rechargeable (5000 mAh, up to 14 nights). No plug adapter needed.",
-      "Certifications": "CE · UKCA · FCC · RoHS · UN38.3 · 2-Year Atelier Warranty"
+      "Warranty": "2-Year Atelier Warranty"
     }
   }
 ];

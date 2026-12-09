@@ -398,13 +398,7 @@
         "flicker_rating": "Zero-flicker constant-current DC driver",
         "materials": "Hand-blown frosted alabaster glass, honed travertine stone, brushed brass",
         "power": "Cordless USB-C rechargeable (5000 mAh, up to 14 evenings per charge)",
-        "global_compatibility": "5V USB-C. No plug adapter needed.",
-        "certifications": [
-          "CE",
-          "UKCA",
-          "FCC",
-          "RoHS"
-        ]
+        "global_compatibility": "5V USB-C. No plug adapter needed."
       },
       "finishes": [
         "Travertine & Brushed Brass"
