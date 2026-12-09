@@ -99,7 +99,7 @@ for needle in [
     "A gift for the quiet hours",
     "https://somneve.com/valentines",
     "https://somneve.com/downloads/valentines-reserved-card.pdf",
-    "We deliver across Europe, the Middle East and Africa, the United States and Canada. The Solis lamp ships within Europe, the Middle East and Africa for now.",
+    "We deliver across Europe, the Middle East, Africa, the United States and Canada. For now, the Solis lamp ships within Europe, the Middle East and Africa.",
     "<!-- CONFIRM: shipping notice exists -->",
     "<!-- CONFIRM: checkout applies the code to reservations -->",
     'width="1344"',

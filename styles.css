@@ -1,5 +1,4 @@
-/* ==========================================================================
-   SOMNÈVE Lisbon: Kinetic Luxe Editorial Design System (v2)
+/* ===================================================================   SOMNÈVE Lisbon: Kinetic Luxe Editorial Design System (v2)
    Tokens: Warm Alabaster #F6F2EB · Travertine #ECE5DA · Espresso #1C1917
    Motion: easeOutExpo cubic-bezier(0.16, 1, 0.3, 1) · 900 to 1200ms reveals
    ========================================================================== */
@@ -1846,8 +1845,7 @@ input {
 }
 
 
-/* ==========================================================================
-   v3 Additions: Dedicated Luxury Product Detail Pages (PDPs),
+/* ===================================================================   v3 Additions: Dedicated Luxury Product Detail Pages (PDPs),
    Size Pickers, 670nm Interactive Dimmer, & Founding Edition Correspondence
    ========================================================================== */
 
@@ -2168,8 +2166,7 @@ input {
   }
 }
 
-/* ==========================================================================
-   v4 Mobile Conversion & Touch Ergonomics Overhaul
+/* ===================================================================   v4 Mobile Conversion & Touch Ergonomics Overhaul
    ========================================================================== */
 
 html,
@@ -3041,9 +3038,7 @@ body.no-scroll {
   }
 }
 
-/* ==========================================================================
-   v6 Visual-First Quiet Luxury & Conversion Architecture
-   ========================================================================== */
+/* ===================================================================   ========================================================================== */
 
 @keyframes heroSilentDrift {
   0% {
