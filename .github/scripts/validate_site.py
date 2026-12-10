@@ -134,9 +134,9 @@ for root, dirs, files in os.walk("."):
         if re.search(r"shp(at|ss|ca|pa)_[A-Za-z0-9]{8,}", txt): fail("Shopify private token pattern in %s" % p)
 
 # 8. Founding bar, Valentine's page, and approved copy
-bar = "Join before 2 February and receive 10% off your first order."
+bar = "Join by 2 February 2027 for 10% off your first order, once (Founding privilege)."
 # The founding privilege line moved off the homepage hero into the announcement bar.
-hero = "Join by 2 February for the 10% Founding privilege."
+hero = "Join by 2 February 2027 for 10% off your first order, once (Founding privilege)."
 footer = "Silk, light and calm for the night. Designed in Lisbon."
 if hero not in read("index.html"): fail("index.html missing founding announcement")
 if footer not in read("index.html"): fail("index.html missing footer line")
@@ -395,8 +395,8 @@ for page in sorted(html_pages):
     html = read(page)
     if not re.search(r'<script[^>]+src="[^"]*analytics\.js(?:\?[^"]*)?"', html):
         fail("%s missing analytics.js" % page)
-    for bust in re.findall(r'\?v=([^"\']+)', html):
-        if bust != "20261210-v101":
+    for bust in re.findall(r'\?v=([A-Za-z0-9._-]+)', html):
+        if bust != "20261210-v102":
             fail("%s cache bust is %s" % (page, bust))
 
 print("OK: all static checks passed" if not fails else "%d check(s) failed" % len(fails))
