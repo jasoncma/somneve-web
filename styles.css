@@ -3340,6 +3340,12 @@ body.no-scroll {
   margin: 0.35rem 0 0.45rem;
 }
 
+@media (max-width: 1120px) {
+  .product-card.is-coming-soon .product-tagline {
+    min-height: 8.6em;
+  }
+}
+
 .product-card.is-coming-soon .product-actions {
   display: block;
   margin-top: 0;

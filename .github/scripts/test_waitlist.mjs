@@ -422,6 +422,57 @@ test("interest=silk_bed_set is stored from JSON and from the form", async () => 
   assert.equal(record.interest, "silk_bed_set");
 });
 
+test("interest=silk_evening_robe is stored from JSON and from the form", async () => {
+  let stored = "";
+  let imported = null;
+  globalThis.fetch = async (url, init) => {
+    if (String(url).includes("profile-import") && init && init.body) {
+      imported = JSON.parse(init.body);
+    }
+    return new Response("{}", { status: 202 });
+  };
+  const jsonRes = await post(jsonRequest({
+    email: "guest@example.com",
+    region: "PT",
+    source: "founding-edition-waitlist",
+    interest: "silk_evening_robe",
+    items: ["interest=silk_evening_robe"]
+  }), {
+    KLAVIYO_API_KEY: SECRET,
+    KLAVIYO_LIST_ID: "LIST123",
+    WAITLIST_KV: {
+      put: async (_key, value) => {
+        stored = value;
+      }
+    }
+  });
+  assert.equal(jsonRes.status, 200);
+  let record = JSON.parse(stored);
+  assert.equal(record.interest, "silk_evening_robe");
+  assert.deepEqual(record.items, ["interest=silk_evening_robe"]);
+  assert.equal(imported.data.attributes.properties.interest, "silk_evening_robe");
+
+  stored = "";
+  globalThis.fetch = async () => {
+    throw new Error("klaviyo should not be called");
+  };
+  const formRes = await post(formRequest({
+    email: "guest@example.com",
+    region: "PT",
+    source: "founding-edition-waitlist",
+    interest: "silk_evening_robe"
+  }), {
+    WAITLIST_KV: {
+      put: async (_key, value) => {
+        stored = value;
+      }
+    }
+  });
+  assert.equal(formRes.status, 200);
+  record = JSON.parse(stored);
+  assert.equal(record.interest, "silk_evening_robe");
+});
+
 test("form POST stores UTM fields from the hidden inputs", async () => {
   let stored = "";
   globalThis.fetch = async () => {
