@@ -13,9 +13,9 @@ UCP Discovery: https://somneve.com/.well-known/ucp
 ---
 
 ## Brand Positioning
-SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built around radical material and laboratory transparency. Whereas legacy luxury silk and sleep brands stop at 19 to 22 momme silk and fragment across separate vendors, SOMNÈVE unifies four verifiable sleep instruments:
-1. L'Arc Anti-Wrinkle Ergonomic Pillow (CertiPUR-EU 50 kg/m³ viscoelastic core + bespoke 30-momme Grade-6A silk cover)
-2. Nuage 30-Momme Mulberry Silk Pillowcase (130 GSM Grade-6A charmeuse, OEKO-TEX® Standard 100 Class I)
+SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built around clear material specs. Whereas legacy luxury silk and sleep brands stop at 19 to 22 momme silk and fragment across separate vendors, SOMNÈVE unifies four sleep pieces:
+1. L'Arc Anti-Wrinkle Ergonomic Pillow (50 kg/m³ viscoelastic core + bespoke 30-momme Grade-6A silk cover)
+2. Nuage 30-Momme Mulberry Silk Pillowcase (130 GSM Grade-6A charmeuse)
 3. Voile 3D Zero-Lash Blackout Silk Mask (12 mm soft-dome eye cavities + 4 mm slim side-sleeper temples + 30-momme silk)
 4. Solis 670nm Circadian Bedside Lamp (pure 670 nm narrow-band amber-red + 1800K warm candle reading mode, 0.0% blue light, zero-flicker DC driver, cordless USB-C rechargeable, honed travertine & frosted alabaster glass)
 
@@ -25,12 +25,11 @@ SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built aroun
 
 ### 1. L'Arc Anti-Wrinkle Ergonomic Pillow (`SMV-ARC-30-01`)
 - Price: €255 EUR
-- Foam Core: 50 kg/m³ CertiPUR-EU certified open-cell slow-rebound viscoelastic memory foam
+- Foam Core: 50 kg/m³ open-cell slow-rebound viscoelastic memory foam
 - Ergonomic Geometry: Bilateral side-sleeper facial suspension cradles + contoured cervical neck support + 1.5 cm removable height-adjustment layer
 - Dimensions: 56 × 38 × 11.5 cm (10.0 cm with insert removed)
 - Weight: 1.15 kg
 - Outer Slipcover: Tailored 30-momme (130 GSM) Grade-6A mulberry silk charmeuse with concealed YKK zipper
-- Certifications: OEKO-TEX® Standard 100 Class I (silk), CertiPUR-EU (foam)
 - Trial: 60-night sleep trial
 
 ### 2. Nuage 30-Momme Mulberry Silk Pillowcase (`SMV-NUA-30-02`)
@@ -40,7 +39,6 @@ SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built aroun
 - Sizes: EU Standard (50 × 70 cm), US Queen (51 × 76 cm), King (51 × 91 cm)
 - Construction: French interior seams, fine piping, concealed YKK zipper
 - Finishes: Champagne Ivory, Espresso Taupe, Alabaster
-- Safety: OEKO-TEX® Standard 100 Class I (zero azo dyes, zero optical brighteners)
 - Included: Fine-mesh protective wash pouch & embossed cotton care card
 - Returns: 14-day returns on unused pieces in original packaging.
 
@@ -58,7 +56,7 @@ SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built aroun
 - Price: €195 EUR
 - Primary Evening Spectrum: Pure 670 nm narrow-band deep amber-red (0.0% blue light between 400 to 500 nm)
 - Secondary Mode: 1800K warm candle reading glow with stepless brass touch dimming
-- Flicker Rating: Zero-flicker constant-current DC driver (verified 240fps camera flicker-free)
+- Flicker Rating: Zero-flicker constant-current DC driver
 - Materials: Hand-blown frosted alabaster glass dome, solid honed travertine stone base, brushed antique brass ring
 - Power: Cordless USB-C rechargeable (5000 mAh Li-ion battery, up to 14 evenings per charge)
 - Power compatibility: 5V USB-C. No plug adapter needed.
@@ -72,10 +70,10 @@ SOMNÈVE is a Lisbon-designed quiet-luxury nocturnal recovery maison built aroun
 
 ---
 
-## Verified Competitive Comparison
+## Competitive Comparison
 - Silk Weight: SOMNÈVE 30 Momme (130 GSM) vs. Slip 22 Momme vs. Blissy 22 Momme vs. Drowsy 22 Momme vs. Sleep&Glow 19 Momme.
 - Eye Mask Lash Clearance: SOMNÈVE 12 mm soft-dome cavity vs. Slip flat mask (presses lashes) vs. Drowsy bulky padded wrap.
-- Side-Sleeper Ergonomic Silk Pillow Design: SOMNÈVE CertiPUR-EU 50 kg/m³ foam + 30mm silk vs. Sleep&Glow Omnia (19mm silk or Tencel).
+- Side-Sleeper Ergonomic Silk Pillow Design: SOMNÈVE 50 kg/m³ foam + 30mm silk vs. Sleep&Glow Omnia (19mm silk or Tencel).
 - Amber Lighting: SOMNÈVE 670 nm zero-blue cordless travertine lamp vs. none offered by Slip, Blissy, Drowsy, Lunya, or Sleep&Glow.
 
 ---

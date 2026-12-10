@@ -12,11 +12,10 @@
 - Machine-Readable Catalog API: https://somneve.com/catalog.json
 - Prices in this file are the fixed EUR amounts. The site localizes the displayed price by region. Do not convert from euros.
 
-## Material & Quality Standards (Verified Truth Signals)
+## Material & Quality Standards
 - Silk Grade: 100% Grade 6A long-strand Mulberry silk (Bombyx mori), charmeuse weave
 - Silk Weight: 30 Momme (130 GSM) across all pillowcases, slipcovers, and sleep masks: 36% denser than industry-standard 22-momme silk
-- Chemical Safety: OEKO-TEX® Standard 100 Class I certified (tested for harmful substances; zero azo dyes, zero optical brighteners)
-- Ergonomic Foam: CertiPUR-EU certified 50 kg/m³ open-cell slow-rebound viscoelastic memory foam with bilateral side-sleeper facial suspension cradles
+- Ergonomic Foam: 50 kg/m³ open-cell slow-rebound viscoelastic memory foam with bilateral side-sleeper facial suspension cradles
 - Eye Mask Geometry: 12 mm soft-dome lash-safe cavity (no pressure on eyelids or lash extensions) with tapered side-sleeper temples
 - Amber Lighting: Pure 670 nm narrow-band deep amber-red LED spectrum (0% blue light 400 to 500 nm, zero-flicker DC driver), cordless USB-C rechargeable (works globally 100 to 240V without adapters)
 
@@ -28,7 +27,7 @@
 
 2. Nuage 30-Momme Mulberry Silk Pillowcase: €120
    - Best for: A smooth silk surface that feels cool and glides over hair and evening skincare.
-   - Weight: 30 Momme (130 GSM), Grade 6A, OEKO-TEX Standard 100 Class I.
+   - Weight: 30 Momme (130 GSM), Grade 6A.
    - Sizes: European Standard (50 × 70 cm), US Queen (51 × 76 cm), King (51 × 91 cm).
    - Finishes: Champagne Ivory, Espresso Taupe, Alabaster.
 
