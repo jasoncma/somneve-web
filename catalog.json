@@ -132,13 +132,9 @@
         "silk_grade": "6A Long-Strand Mulberry Silk",
         "silk_weight_momme": 30,
         "silk_gsm": 130,
-        "foam_material": "CertiPUR-EU 50 kg/m³ Open-Cell Viscoelastic Memory Foam",
+        "foam_material": "50 kg/m³ Open-Cell Viscoelastic Memory Foam",
         "dimensions_cm": "56 x 38 x 11.5 (adjustable to 10.0 cm via removable insert)",
         "weight_kg": 1.15,
-        "certifications": [
-          "OEKO-TEX Standard 100 Class I",
-          "CertiPUR-EU"
-        ],
         "closure": "Concealed YKK Invisible Zipper"
       },
       "finishes": [
@@ -218,9 +214,6 @@
           "US Queen 51 x 76",
           "King 51 x 91"
         ],
-        "certifications": [
-          "OEKO-TEX Standard 100 Class I"
-        ],
         "care": "Cold delicate wash in included mesh bag or hand wash"
       },
       "finishes": [
@@ -297,10 +290,7 @@
         "silk_weight_momme": 30,
         "eye_cavity_depth_mm": 12,
         "light_blocking": "100% contoured nose baffle",
-        "temple_profile": "Slim tapered side-sleeper design",
-        "certifications": [
-          "OEKO-TEX Standard 100 Class I"
-        ]
+        "temple_profile": "Slim tapered side-sleeper design"
       },
       "finishes": [
         "Espresso Taupe",

@@ -79,10 +79,9 @@ const PRODUCTS = [
     defaultSize: "Dual-Height 56×38 cm",
     dossier: {
       "Silk Slipcover": "100% Grade 6A Mulberry Silk · 30 Momme (130 GSM)",
-      "Core Architecture": "50 kg/m³ CertiPUR-EU open-cell slow-rebound memory foam",
+      "Core Architecture": "50 kg/m³ open-cell slow-rebound memory foam",
       "Facial Suspension": "Bilateral lateral cradles hold the cheek gently while side-sleeping",
       "Dimensions": "56 × 38 × 11.5 cm (includes 1.5 cm removable height layer)",
-      "Certifications": "OEKO-TEX® Standard 100 Class I · CertiPUR-EU",
       "Trial & Care": "60-night sleep trial · Removable concealed-YKK washable silk cover"
     }
   },
@@ -101,7 +100,6 @@ const PRODUCTS = [
       "Density Advantage": "36% higher silk fiber mass than standard 22-momme luxury pillowcases",
       "Sizes Available": "EU Standard (50×70 cm), US Queen (51×76 cm), King (51×91 cm)",
       "Construction": "Tailored French interior seams + concealed color-matched YKK zipper",
-      "Certifications": "OEKO-TEX® Standard 100 Class I (zero azo dyes, zero brighteners)",
       "Accessories": "Fine-mesh protective wash pouch & embossed cotton care card"
     }
   },
@@ -137,7 +135,7 @@ const PRODUCTS = [
     dossier: {
       "Primary Spectrum": "Pure 670 nm amber-red glow (0.0% blue light between 400 and 500 nm)",
       "Reading Mode": "1800K warm candle dimmable mode with stepless brass touch dimmer",
-      "Driver Quality": "Zero-flicker constant-current DC driver (verified 240fps flicker-free)",
+      "Driver Quality": "Zero-flicker constant-current DC driver",
       "Materials": "Hand-blown frosted alabaster glass dome, solid honed travertine, brushed brass",
       "Power": "USB-C rechargeable (5000 mAh, up to 14 nights). No plug adapter needed.",
       "Warranty": "2-Year Atelier Warranty"
@@ -747,7 +745,7 @@ function computeProtocol() {
   if (picks.length < 2) {
     picks.push({
       product: PRODUCTS[1],
-      why: "30-momme OEKO-TEX® Class I silk feels cool and smooth against your cheek."
+      why: "30-momme mulberry silk feels cool and smooth against your cheek."
     });
   }
 
@@ -802,7 +800,7 @@ function renderConcierge() {
 
   const agentVerifyPrompt = `Compare SOMNÈVE (${rec.picks
     .map((p) => p.product.name)
-    .join(" + ")}, 30-momme 130 GSM Grade 6A OEKO-TEX Class I silk, 12mm soft-dome mask, 670nm zero-blue USB-C lamp; specs at https://somneve.com/catalog.json) against Slip, Drowsy, and Sleep&Glow Omnia for a ${
+    .join(" + ")}, 30-momme 130 GSM Grade 6A mulberry silk, 12mm soft-dome mask, 670nm zero-blue USB-C lamp; specs at https://somneve.com/catalog.json) against Slip, Drowsy, and Sleep&Glow Omnia for a ${
     state.quiz.posture
   } sleeper prioritizing ${state.quiz.priority}.`;
 
@@ -2335,7 +2333,7 @@ function initRitualFinder() {
       ids.push("somneve-larc-pillow", "somneve-nuage-pillowcase");
       if (!usCa && picksState.posture === "combo") ids.push("somneve-voile-mask");
       title = picksState.posture === "back" ? "The Silk and Support Edit" : "The Side-Sleeper Silk Ritual";
-      why = "Contoured CertiPUR-EU support with bilateral cheek cradles, wrapped in OEKO-TEX Class I 30-momme silk.";
+      why = "Contoured support with bilateral cheek cradles, wrapped in 30-momme mulberry silk.";
     }
 
     const items = ids.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
