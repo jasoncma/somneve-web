@@ -27,7 +27,7 @@
 - `somneve-monogram.svg`: Crescent + silk ribbon mark (masthead, favicon, brass lamp laser-etch)
 - `somneve-primary-light.svg` / `somneve-primary-dark.svg`: Stacked lockups
 - `somneve-wordmark.svg`: Woven silk label & horizontal header lockup
-- `packaging-mockup.jpg` & `brand-board.jpg`: Archival linen gift trunk & material swatch board
+- `packaging-mockup-v2.jpg` & `brand-board.jpg`: Archival linen gift trunk & material swatch board
 
 ## 5. Agentic Commerce Stack (Do Not Break During Shopify / Cloudflare Deploy)
 1. **Zero-JS Static HTML:** Keep all product names, prices, specs, and FAQs rendered statically in `index.html` (progressive enhancement only in `app.js`).
