@@ -3335,6 +3335,53 @@ body.no-scroll {
   width: 100%;
 }
 
+.product-card.is-coming-soon .product-tagline {
+  display: block;
+  margin: 0.35rem 0 0.45rem;
+}
+
+@media (max-width: 1120px) {
+  .product-card.is-coming-soon .product-tagline {
+    min-height: 8.6em;
+  }
+}
+
+.product-card.is-coming-soon .product-actions {
+  display: block;
+  margin-top: 0;
+}
+
+.coming-soon-cta {
+  position: relative;
+  z-index: 3;
+  display: inline;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  border-bottom: 1px solid rgba(28, 25, 23, 0.35);
+  padding-bottom: 0.12rem;
+}
+
+.coming-soon-cta:hover {
+  color: var(--ink-primary);
+  border-bottom-color: var(--ink-primary);
+}
+
+.product-card.is-coming-soon .product-image-wrap img {
+  filter: saturate(0.78);
+}
+
+.waitlist-interest-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
 /* 3-Photo Visual Proof Triptych */
 .proof-triptych {
   display: grid;
