@@ -610,7 +610,7 @@
     var shopifyOn = !!(window.SOMNEVE_SHOPIFY_CONFIG && window.SOMNEVE_SHOPIFY_CONFIG.enabled === true);
     if (shopifyOn) { startCheckout("shopify"); return; }
     /* Reservation mode: count it only if app.js really opened the reservation form
-       (it refuses an empty bag and a US or Canada bag with EMEA only pieces). */
+       (it refuses an empty bag and a US or Canada bag that includes a region-limited piece). */
     setTimeout(function () {
       var modal = document.getElementById("spec-modal");
       if (modal && modal.classList.contains("open")) startCheckout("reservation");
